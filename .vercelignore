@@ -1,0 +1,12 @@
+# Nothing here is needed to SERVE the site — Vercel only needs index.html,
+# api/, knowledge/ and data/. Excluding the rest keeps deploys fast.
+src/
+sql/
+powerbi/
+outputs/
+docs/FINDINGS.md
+docs/DATA_SOURCES.md
+docs/GITHUB_SETUP.md
+data/raw/
+data/interim/
+*.bat
