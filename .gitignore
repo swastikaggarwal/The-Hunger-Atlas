@@ -29,11 +29,15 @@ venv/
 Thumbs.db
 desktop.ini
 
-# Scratch
+# Scratch — one-off debug and patch scripts, not part of the pipeline
 outputs/_check.js
 src/_*.py
+src/_*.js
 *.log
 *.tmp
+
+# Screenshots ARE committed (the README needs them)
+!docs/images/*.png
 
 # Power BI working files (the .pbix is a binary you rebuild from the guide)
 *.pbix

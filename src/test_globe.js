@@ -28,10 +28,16 @@ const payloadMatch = html.match(/<script id="payload" type="application\/json">(
 if (!payloadMatch) { console.error("FAIL: payload script tag not found"); process.exit(1); }
 const payloadText = payloadMatch[1];
 
-const after = html.slice(payloadMatch.index + payloadMatch[0].length);
-const codeMatch = after.match(/<script>([\s\S]*?)<\/script>/);
-if (!codeMatch) { console.error("FAIL: main script tag not found"); process.exit(1); }
-const code = codeMatch[1];
+// three script blocks now, run in document order: knowledge base, chat
+// orchestration, then the atlas itself
+function block(id) {
+  const m = html.match(new RegExp(`<script id="${id}"[^>]*>([\\s\\S]*?)<\\/script>`));
+  if (!m) { console.error(`FAIL: <script id="${id}"> not found`); process.exit(1); }
+  return m[1];
+}
+const kbCode = block("kb");
+const chatCode = block("chatjs");
+const code = block("atlas");
 
 // ---- 3. DOM shim ---------------------------------------------------------
 const asked = new Set();
@@ -87,15 +93,22 @@ const document = {
 };
 
 let rafCount = 0;
+let fetchCalls = 0;
 const sandbox = {
   document, console,
-  JSON, Math, Object, Array, String, Number, Boolean, Date, Set, Map, Proxy, isNaN, parseFloat, parseInt,
+  JSON, Math, Object, Array, String, Number, Boolean, Date, Set, Map, Proxy, RegExp,
+  Promise, Error, isNaN, parseFloat, parseInt, encodeURIComponent, decodeURIComponent,
   performance: { now: () => 0 },
   devicePixelRatio: 1,
   matchMedia: () => ({ matches: false, addEventListener: noop }),
   requestAnimationFrame: (fn) => { if (rafCount++ < 2) fn(0); return rafCount; },
   addEventListener: noop,
-  setTimeout: noop, clearTimeout: noop,
+  setTimeout: (fn) => { if (typeof fn === "function") fn(); return 0; },
+  clearTimeout: noop,
+  // No backend in the test harness. Rejecting here exercises the offline
+  // fallback path, which is the one that must never break.
+  fetch: () => { fetchCalls++; return Promise.reject(new Error("no backend in test")); },
+  AbortController: class { constructor() { this.signal = {}; } abort() {} },
 };
 sandbox.window = sandbox;
 sandbox.globalThis = sandbox;
@@ -104,6 +117,8 @@ sandbox.globalThis = sandbox;
 let failed = false;
 try {
   vm.createContext(sandbox);
+  new vm.Script(kbCode, { filename: "knowledge.js" }).runInContext(sandbox, { timeout: 20000 });
+  new vm.Script(chatCode, { filename: "chat.js" }).runInContext(sandbox, { timeout: 20000 });
   new vm.Script(code, { filename: "hunger_atlas.js" }).runInContext(sandbox, { timeout: 20000 });
 } catch (err) {
   console.error("\nFAIL: script threw at runtime");
@@ -182,6 +197,53 @@ if (!failed) {
     }
     if (title) console.log(`\n  title: "${before.title}"  ->  "${title.textContent}"`);
   }
+
+  // ---- 7. the ask layer, with NO backend (the fallback path) --------------
+  console.log("\n  --- ask anything (offline fallback) ---");
+  const answerEl = els["askAnswer"], stateEl = els["askState"], chipsEl = els["askChips"];
+  const askSubmit = listeners["askForm"] && listeners["askForm"]["submit"];
+  const askChecks = [];
+
+  askChecks.push(["knowledge base loaded", !!sandbox.window.HungerKB]);
+  askChecks.push(["chat orchestrator loaded", !!sandbox.window.HungerChat]);
+  askChecks.push(["preset chips rendered", chipsEl && chipsEl.innerHTML.includes("chipbtn")]);
+  askChecks.push(["submit handler bound", !!askSubmit]);
+
+  if (sandbox.window.HungerKB) {
+    const KB = sandbox.window.HungerKB;
+    const cases = [
+      ["what is this project about", /987,000|five public sources/i],
+      ["what techniques did you use", /standardised|VIF|k-means/i],
+      ["what are the data sources", /FAOSTAT|World Bank/i],
+      ["what steps did you follow", /Define the problem|seven steps/i],
+      ["why doesn't growing more food help", /0\.028|not significant/i],
+      ["what are the limitations", /[Cc]orrelational/],
+      ["what does pp mean", /percentage points/i],
+      ["explain it simply", /mothers problem|too thin/i],
+      ["what should be done", /production problem|before pregnancy/i],
+      ["is the global hunger index wrong", /anaemia is not|0\.552/i],
+      ["which season is worst", /November|56 pp/i],
+      ["tell me about the clusters", /Enough food, wrong food/i],
+    ];
+    let kbFail = 0;
+    for (const [q, re] of cases) {
+      const a = KB.answer(q, {});
+      const ok = a && !a.unmatched && re.test(a.html);
+      if (!ok) { kbFail++; console.log(`      MISS  "${q}"  -> ${a ? a.title : "null"}`); }
+    }
+    askChecks.push([`${cases.length} knowledge questions answered`, kbFail === 0]);
+
+    // an unanswerable question must say so, not invent
+    const nonsense = KB.answer("what is the airspeed velocity of an unladen swallow", {});
+    askChecks.push(["unknown question declines honestly",
+      nonsense && nonsense.unmatched === true && /won't invent/i.test(nonsense.html)]);
+  }
+
+  for (const [name, ok] of askChecks) {
+    console.log(`  ${ok ? "PASS" : "FAIL"}  ${name}`);
+    if (!ok) failed = true;
+  }
+  console.log(`\n  fetch attempts made: ${fetchCalls} (0 expected until a question is asked)`);
 }
 
 console.log(failed ? "\nSMOKE TEST FAILED" : "\nSMOKE TEST PASSED");

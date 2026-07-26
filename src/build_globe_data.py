@@ -254,10 +254,17 @@ def main() -> None:
     facts: dict[str, dict] = {}
     for iso3, grp in panel.groupby("iso3"):
         grp = grp.sort_values("year")
+        # .strip() again here as a belt-and-braces: World Bank region names
+        # arrive with inconsistent trailing whitespace, which silently breaks
+        # any grouping done on the raw string.
+        def _last(col):
+            s = grp[col].dropna()
+            return str(s.iloc[-1]).strip() if len(s) else None
+
         rec: dict = {
-            "name": grp.country_name.dropna().iloc[-1] if grp.country_name.notna().any() else iso3,
-            "region": grp.region.dropna().iloc[-1] if grp.region.notna().any() else None,
-            "income": grp.income_group.dropna().iloc[-1] if grp.income_group.notna().any() else None,
+            "name": _last("country_name") or iso3,
+            "region": _last("region"),
+            "income": _last("income_group"),
             "ind": {},
             "series": {},
         }
@@ -285,11 +292,18 @@ def main() -> None:
                 "u": unit,
                 "w": worse,
             }
-        # time series for the two headline child measures
+        # Trend series for the headline measures.
+        # For survey-based indicators keep ONLY real measurement years
+        # (age_yrs == 0). Carried-forward values would draw a flat run of
+        # points that were never measured, which contradicts the chart's own
+        # "survey years only" label.
         for code in ("wasting_u5_pct", "stunting_u5_pct", "undernourishment_pct"):
             if code not in grp.columns:
                 continue
-            s = grp[["year", code]].dropna()
+            age_col = f"{code}_age_yrs"
+            s = grp[["year", code] + ([age_col] if age_col in grp.columns else [])].dropna(subset=[code])
+            if age_col in s.columns:
+                s = s[s[age_col].fillna(0) == 0]
             if len(s) > 1:
                 rec["series"][code] = [[int(y), round(float(v), 2)]
                                        for y, v in zip(s.year, s[code])]

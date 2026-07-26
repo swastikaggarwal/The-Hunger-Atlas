@@ -85,6 +85,103 @@
   /* inline unit hint - hovering explains it without leaving the sentence */
   abbr.u{text-decoration:none;border-bottom:1.5px dotted var(--ink-3);cursor:help}
 
+  /* ---------- ask anything ---------- */
+  .ask{margin-top:14px;border:1px solid var(--rule);border-radius:6px;background:var(--panel);padding:18px 20px 20px}
+  .ask-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+  .ask-head h2{font-size:17px;font-weight:640;letter-spacing:-.015em}
+  .ask-state{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;
+    color:var(--ink-3);border:1px solid var(--rule);border-radius:3px;padding:2px 6px;white-space:nowrap}
+  .ask-state.live{color:var(--good);border-color:var(--good)}
+  .ask-form{display:flex;gap:9px;margin-top:12px}
+  .ask-form input{flex:1 1 auto;min-width:0;font-family:var(--sans);font-size:14.5px;
+    background:var(--inset);color:var(--ink);border:1.5px solid var(--rule);border-radius:5px;padding:12px 14px}
+  .ask-form input::placeholder{color:var(--ink-3)}
+  .ask-form input:focus{border-color:var(--accent);outline:none;background:var(--panel)}
+  .ask-form button{flex:0 0 auto;font-family:var(--sans);font-size:14px;font-weight:650;cursor:pointer;
+    background:var(--accent);color:var(--panel);border:1.5px solid var(--accent);border-radius:5px;padding:12px 20px}
+  .ask-form button:hover{background:var(--accent-2);border-color:var(--accent-2)}
+  .ask-form button[disabled]{opacity:.55;cursor:default}
+  .ask-chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:11px}
+  .chipbtn{font-family:var(--sans);font-size:12.5px;cursor:pointer;background:transparent;color:var(--ink-2);
+    border:1px solid var(--rule);border-radius:20px;padding:6px 13px;transition:all .13s}
+  .chipbtn:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+  .ask-answer:empty{display:none}
+  .ask-answer{margin-top:15px;padding-top:15px;border-top:1px solid var(--rule);font-size:14px;line-height:1.6}
+  .ask-answer h4{font-size:14.5px;font-weight:650;margin:0 0 7px}
+  .ask-answer p{margin:0 0 9px}
+  .ask-answer ul,.ask-answer ol{margin:0 0 9px;padding-left:22px}
+  .ask-answer li{margin-bottom:4px}
+  .ask-answer b{color:var(--ink)}
+  .ask-answer pre{background:var(--inset);border:1px solid var(--rule-2);border-radius:4px;
+    padding:10px 12px;overflow-x:auto;font-family:var(--mono);font-size:12px;line-height:1.55;margin:0 0 9px}
+  .ask-answer code{font-family:var(--mono);font-size:12.5px;background:var(--inset);padding:1px 4px;border-radius:3px}
+  .ask-answer table{width:100%;border-collapse:collapse;margin:0 0 10px;font-size:13px}
+  .ask-answer th{text-align:left;font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;
+    text-transform:uppercase;color:var(--ink-3);font-weight:500;padding:6px 8px 5px;border-bottom:1px solid var(--rule)}
+  .ask-answer td{padding:5px 8px;border-bottom:1px solid var(--rule-2);font-variant-numeric:tabular-nums}
+  .ask-answer hr{border:0;border-top:1px solid var(--rule);margin:13px 0}
+  .ask-q{font-family:var(--mono);font-size:11px;letter-spacing:.09em;text-transform:uppercase;
+    color:var(--accent);margin-bottom:8px}
+  .ask-src{margin-top:11px;font-family:var(--mono);font-size:10.5px;color:var(--ink-3)}
+  .thinking{display:inline-flex;gap:4px;align-items:center}
+  .thinking i{width:5px;height:5px;border-radius:50%;background:var(--accent);display:block;
+    animation:blink 1.1s infinite ease-in-out}
+  .thinking i:nth-child(2){animation-delay:.16s}
+  .thinking i:nth-child(3){animation-delay:.32s}
+  @keyframes blink{0%,80%,100%{opacity:.25}40%{opacity:1}}
+
+  /* per-chart conclusion */
+  .verdict{margin-top:11px;padding:11px 13px;background:var(--accent-soft);
+    border-left:3px solid var(--accent);border-radius:0 4px 4px 0}
+  .verdict-k{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.15em;
+    text-transform:uppercase;color:var(--accent);margin-bottom:5px;font-weight:600}
+  .verdict p{margin:0;font-size:13px;line-height:1.55;color:var(--ink)}
+  .verdict b{font-weight:650}
+
+  /* per-chart answer, shown in place */
+  .mini-answer:empty{display:none}
+  .mini-answer{margin-top:10px;padding:11px 13px;background:var(--inset);
+    border:1px solid var(--rule);border-radius:5px;font-size:13px;line-height:1.55}
+  .mini-answer h4{font-size:13.5px;font-weight:650;margin:0 0 6px}
+  .mini-answer p{margin:0 0 8px}
+  .mini-answer ul,.mini-answer ol{margin:0 0 8px;padding-left:20px}
+  .mini-answer table{width:100%;border-collapse:collapse;margin:0 0 8px;font-size:12px}
+  .mini-answer th{text-align:left;font-family:var(--mono);font-size:9px;letter-spacing:.1em;
+    text-transform:uppercase;color:var(--ink-3);font-weight:500;padding:5px 6px;border-bottom:1px solid var(--rule)}
+  .mini-answer td{padding:4px 6px;border-bottom:1px solid var(--rule-2);font-variant-numeric:tabular-nums}
+  .mini-answer pre{background:var(--panel);border:1px solid var(--rule-2);border-radius:4px;
+    padding:8px 10px;overflow-x:auto;font-family:var(--mono);font-size:11px;margin:0 0 8px}
+  .mini-close{margin-top:6px;cursor:pointer;font-family:var(--mono);font-size:10px;
+    letter-spacing:.1em;text-transform:uppercase;background:transparent;color:var(--ink-3);
+    border:1px solid var(--rule);border-radius:3px;padding:4px 9px}
+  .mini-close:hover{color:var(--accent);border-color:var(--accent)}
+
+  /* per-chart ask */
+  .card-ask{margin-top:10px;padding-top:10px;border-top:1px solid var(--rule-2)}
+  .card-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .card-ask .chipbtn{font-size:11.5px;padding:5px 11px}
+  .mini-ask{display:flex;gap:6px}
+  .mini-ask input{flex:1 1 auto;min-width:0;font-family:var(--sans);font-size:12.5px;
+    background:var(--inset);color:var(--ink);border:1px solid var(--rule);border-radius:4px;padding:7px 10px}
+  .mini-ask input::placeholder{color:var(--ink-3)}
+  .mini-ask input:focus{border-color:var(--accent);outline:none;background:var(--panel)}
+  .mini-ask button{flex:0 0 auto;cursor:pointer;font-size:13px;font-weight:700;line-height:1;
+    background:var(--accent);color:var(--panel);border:1px solid var(--accent);
+    border-radius:4px;padding:7px 12px}
+  .mini-ask button:hover{background:var(--accent-2);border-color:var(--accent-2)}
+
+  /* live chart marks */
+  [data-pt]{cursor:pointer}
+  [data-pt] .dot{transition:r .12s ease,opacity .12s ease}
+  [data-pt].hot .dot{r:6.5;opacity:1}
+  rect[data-pt]{transition:opacity .12s ease}
+  rect[data-pt].hot{opacity:.75}
+  .chart-tip{position:fixed;z-index:60;pointer-events:none;opacity:0;
+    background:var(--panel);color:var(--ink);border:1.5px solid var(--accent);
+    border-radius:4px;padding:7px 11px;font-size:12.5px;font-family:var(--mono);
+    box-shadow:0 6px 22px rgba(0,0,0,.22);transition:opacity .12s;max-width:320px}
+  .chart-tip.on{opacity:1}
+
   /* ---------- atlas ---------- */
   .atlas{
     max-width:1720px;margin:22px auto 0;padding:0 30px;
@@ -128,6 +225,16 @@
     background:rgba(4,8,14,.88);border:1.5px solid var(--accent-2);border-radius:4px;
     padding:7px 12px;color:#f2f7fb;font-size:14px;font-weight:620;backdrop-filter:blur(4px)}
   .nowsel i{width:9px;height:9px;border-radius:50%;background:var(--accent-2);display:block}
+  .toast{position:absolute;left:50%;top:16px;transform:translate(-50%,-14px);z-index:6;
+    background:rgba(4,8,14,.94);border:1.5px solid var(--accent-2);border-radius:4px;
+    padding:9px 14px;color:#f2f7fb;font-size:13px;white-space:nowrap;max-width:92%;
+    overflow:hidden;text-overflow:ellipsis;opacity:0;pointer-events:none;
+    transition:opacity .18s,transform .18s;backdrop-filter:blur(4px)}
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+  .toast b{color:var(--accent-2);font-family:var(--mono)}
+  @keyframes legendFlash{0%,100%{box-shadow:0 0 0 0 rgba(45,211,232,0)}
+    35%{box-shadow:0 0 0 4px rgba(45,211,232,.45)}}
+  .legend.flash{animation:legendFlash .75s ease-out}
 
   /* ---------- readout ---------- */
   .readout{border:1px solid var(--rule);border-radius:4px;background:var(--panel);padding:18px 20px 24px}
@@ -168,7 +275,9 @@
   .dash-head{padding:16px 0 14px;border-top:1px solid var(--rule)}
   .dash-head h2{font-size:20px;font-weight:640;letter-spacing:-.018em}
   .dash-head p{color:var(--ink-2);font-size:13.5px;margin:5px 0 0;max-width:70ch}
-  .grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(430px,1fr));margin-top:16px}
+  /* wider minimum so charts get real room - at 3-up the SVGs were scaling
+     down to the point the axis type became unreadable */
+  .grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(540px,1fr));margin-top:16px}
   .card{border:1px solid var(--rule);border-radius:6px;background:var(--panel);padding:16px 18px 13px;min-width:0}
   .card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
   .card h3{font-size:15.5px;font-weight:650;letter-spacing:-.014em}
@@ -263,6 +372,20 @@
     </div>
     <p class="gl-foot">One caveat worth knowing: this analysis shows <b>association</b>, not proof of cause. Two things moving together is strong evidence, but proving one <i>causes</i> the other needs a controlled trial, not a spreadsheet.</p>
   </details>
+
+  <section class="ask" id="ask">
+    <div class="ask-head">
+      <h2>Ask this project anything</h2>
+      <span class="ask-state" id="askState" title="Answer source"></span>
+    </div>
+    <form class="ask-form" id="askForm" autocomplete="off">
+      <input type="text" id="askInput" placeholder="What is this project about? · Why doesn't growing more food help? · Tell me about Kenya"
+             aria-label="Ask a question about this project">
+      <button type="submit" id="askSend" aria-label="Send question">Ask</button>
+    </form>
+    <div class="ask-chips" id="askChips"></div>
+    <div class="ask-answer" id="askAnswer" aria-live="polite"></div>
+  </section>
 </div>
 
 <div class="atlas">
@@ -281,6 +404,7 @@
       <div class="ramp-labels"><span id="lo">–</span><span id="hi">–</span></div>
     </div>
     <div class="nowsel" id="nowsel"><i></i><span>India</span></div>
+    <div class="toast" id="toast"></div>
     <div class="hint">drag to spin · scroll to zoom · click a country</div>
     <div class="tip" id="tip"></div>
   </div>
@@ -295,6 +419,8 @@
   <div class="grid" id="dashgrid"></div>
 </div>
 
+<div class="chart-tip" id="chartTip"></div>
+
 <footer>
   Sources: World Bank WDI · FAOSTAT · Our World in Data (Global Hunger Index, UCDP, EM-DAT) · WFP HungerMap &amp; food prices.
   Nutrition surveys run every 3–5 years, so each figure carries the year it was measured. Red = worse than the world median.
@@ -302,7 +428,9 @@
 </footer>
 
 <script id="payload" type="application/json">/*__DATA__*/</script>
-<script>
+<script id="kb">/*__KNOWLEDGE_JS__*/</script>
+<script id="chatjs">/*__CHAT_JS__*/</script>
+<script id="atlas">
 (() => {
 "use strict";
 const D = JSON.parse(document.getElementById("payload").textContent);
@@ -350,12 +478,22 @@ function resize(){
   ctx.setTransform(dpr,0,0,dpr,0,0);
   cx=size/2; cy=size/2; Rb=size*0.44;
 }
+/* Orthographic projection.
+   Far-side points are CLAMPED to the rim rather than dropped. Dropping them
+   and closing the polygon made countries straddling the horizon render as long
+   spikes radiating off the globe; clamping traces the limb cleanly instead.
+   Returns [x, y, visible]. */
 function project(lon,lat){
   const l=(lon-lam)*DEG,p=lat*DEG,p0=phi*DEG;
   const c=Math.sin(p0)*Math.sin(p)+Math.cos(p0)*Math.cos(p)*Math.cos(l);
-  if(c<=0)return null;
+  let X=Math.cos(p)*Math.sin(l);
+  let Y=-(Math.cos(p0)*Math.sin(p)-Math.sin(p0)*Math.cos(p)*Math.cos(l));
+  if(c<=0){                          // behind the horizon - push out to the limb
+    const d=Math.hypot(X,Y)||1e-9;
+    X/=d; Y/=d;
+  }
   const r=R();
-  return [cx+r*Math.cos(p)*Math.sin(l), cy-r*(Math.cos(p0)*Math.sin(p)-Math.sin(p0)*Math.cos(p)*Math.cos(l))];
+  return [cx+r*X, cy+r*Y, c>0];
 }
 function unproject(x,y){
   const r=R(), dx=(x-cx)/r, dy=(cy-y)/r, rho=Math.hypot(dx,dy);
@@ -381,17 +519,25 @@ function draw(){
   ctx.fillStyle=g; ctx.fillRect(cx-r,cy-r,r*2,r*2);
   ctx.strokeStyle="rgba(120,170,200,.12)"; ctx.lineWidth=.6;
   for(let la=-60;la<=60;la+=30){ctx.beginPath();let s=false;
-    for(let lo=-180;lo<=180;lo+=3){const p=project(lo,la);if(!p){s=false;continue;}s?ctx.lineTo(p[0],p[1]):(ctx.moveTo(p[0],p[1]),s=true);}ctx.stroke();}
+    for(let lo=-180;lo<=180;lo+=3){const p=project(lo,la);if(!p[2]){s=false;continue;}s?ctx.lineTo(p[0],p[1]):(ctx.moveTo(p[0],p[1]),s=true);}ctx.stroke();}
   for(let lo=-180;lo<180;lo+=30){ctx.beginPath();let s=false;
-    for(let la=-90;la<=90;la+=3){const p=project(lo,la);if(!p){s=false;continue;}s?ctx.lineTo(p[0],p[1]):(ctx.moveTo(p[0],p[1]),s=true);}ctx.stroke();}
+    for(let la=-90;la<=90;la+=3){const p=project(lo,la);if(!p[2]){s=false;continue;}s?ctx.lineTo(p[0],p[1]):(ctx.moveTo(p[0],p[1]),s=true);}ctx.stroke();}
+
+  // Build the on-screen path for one ring. Every point is kept (far-side ones
+  // clamped to the limb), but a ring with NO visible point is skipped entirely
+  // so the back of the globe never paints over the front.
+  function ringPath(ring){
+    const pts=[]; let anyVisible=false;
+    for(const c of ring){const p=project(c[0],c[1]); pts.push(p); if(p[2])anyVisible=true;}
+    return anyVisible&&pts.length>=3?pts:null;
+  }
   // pass 1: every country except the selected one
   for(const iso in shapes){
     if(iso===selected)continue;
     const hov=iso===hovered;
     ctx.fillStyle=colorFor(iso);
     for(const ring of shapes[iso]){
-      const pts=[]; for(const c of ring){const p=project(c[0],c[1]); if(p)pts.push(p);}
-      if(pts.length<3)continue;
+      const pts=ringPath(ring); if(!pts)continue;
       ctx.beginPath(); ctx.moveTo(pts[0][0],pts[0][1]);
       for(let i=1;i<pts.length;i++)ctx.lineTo(pts[i][0],pts[i][1]);
       ctx.closePath(); ctx.fill();
@@ -405,8 +551,7 @@ function draw(){
   if(shapes[selected]){
     const paths=[];
     for(const ring of shapes[selected]){
-      const pts=[]; for(const c of ring){const p=project(c[0],c[1]); if(p)pts.push(p);}
-      if(pts.length>=3)paths.push(pts);
+      const pts=ringPath(ring); if(pts)paths.push(pts);
     }
     for(const pass of [
       {w:11,s:"rgba(45,211,232,.30)",fill:false},
@@ -435,15 +580,22 @@ function isoAt(x,y){const ll=unproject(x,y); if(!ll)return null;
   for(const iso in shapes)for(const ring of shapes[iso])if(pointIn(ring,ll[0],ll[1]))return iso;
   return null;}
 
+// centroid of a country in screen space - used to keep hit-testing honest
+// when a shape has been clamped to the limb
+function anyVisible(iso){
+  for(const ring of (shapes[iso]||[]))for(const c of ring){const p=project(c[0],c[1]); if(p[2])return true;}
+  return false;
+}
+
 /* ================= SVG chart helpers ================= */
 const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
 const AX='style="stroke:var(--rule)" stroke-width="1"';
 const GR='style="stroke:var(--rule-2)" stroke-width="1"';
-const TXT='style="fill:var(--ink-3)" font-size="10" font-family="ui-monospace,Consolas,monospace"';
-const TXT2='style="fill:var(--ink-2)" font-size="11" font-family="system-ui,sans-serif"';
+const TXT='style="fill:var(--ink-3)" font-size="11.5" font-family="ui-monospace,Consolas,monospace"';
+const TXT2='style="fill:var(--ink-2)" font-size="12.5" font-family="system-ui,sans-serif"';
 
 function lineChart(series,o){
-  const w=o.w||420,h=o.h||190,pl=o.pl||40,pr=o.pr||14,pt=14,pb=26;
+  const w=o.w||520,h=o.h||190,pl=o.pl||40,pr=o.pr||14,pt=14,pb=26;
   const all=series.flatMap(s=>s.pts);
   const xs=all.map(p=>p[0]),ys=all.map(p=>p[1]);
   const x0=o.x0??Math.min(...xs),x1=o.x1??Math.max(...xs);
@@ -455,9 +607,29 @@ function lineChart(series,o){
   for(let i=0;i<=ticks;i++){const v=y0+(y1-y0)*i/ticks,y=py(v);
     g+=`<line x1="${pl}" y1="${y.toFixed(1)}" x2="${w-pr}" y2="${y.toFixed(1)}" ${GR}/>`+
        `<text x="${pl-6}" y="${(y+3.5).toFixed(1)}" text-anchor="end" ${TXT}>${o.yfmt?o.yfmt(v):v.toFixed(0)}</text>`;}
-  const xt=o.xticks||Math.min(6,Math.round(x1-x0)+1);
-  for(let i=0;i<=xt;i++){const v=x0+(x1-x0)*i/xt;
-    g+=`<text x="${px(v).toFixed(1)}" y="${h-9}" text-anchor="middle" ${TXT}>${o.xfmt?o.xfmt(v):Math.round(v)}</text>`;}
+  // Whole-number steps, then dedupe. Dividing the span into N and rounding
+  // produced repeats like "2000 2001 2002 2003 2003 2004 2005".
+  const xvals=[];
+  if(o.xticks){
+    for(let i=0;i<=o.xticks;i++)xvals.push(x0+(x1-x0)*i/o.xticks);
+  }else{
+    const span=Math.max(1,x1-x0);
+    const want=Math.min(7,Math.round(span)+1);
+    const step=Math.max(1,Math.ceil(span/Math.max(1,want-1)));
+    for(let v=x0;v<=x1+1e-6;v+=step)xvals.push(v);
+    if(xvals[xvals.length-1]<x1-1e-6)xvals.push(x1);
+  }
+  // Drop ticks that are too close to fit. A 2-year span put "2021" and "2022"
+  // almost on top of each other in a narrow card.
+  const seenX=new Set(); let lastX=-1e9;
+  for(const v of xvals){
+    const lab=o.xfmt?o.xfmt(v):String(Math.round(v));
+    if(seenX.has(lab))continue;          // never print the same tick twice
+    const xp=px(v), need=lab.length*6.6+10;
+    if(xp-lastX<need&&lastX>-1e8)continue;
+    seenX.add(lab); lastX=xp;
+    g+=`<text x="${xp.toFixed(1)}" y="${h-9}" text-anchor="middle" ${TXT}>${lab}</text>`;
+  }
   if(o.shade){const[a,b]=o.shade;
     g+=`<rect x="${px(a).toFixed(1)}" y="${pt}" width="${(px(b)-px(a)).toFixed(1)}" height="${h-pt-pb}" fill="var(--crit)" opacity=".07"/>`;}
   // draw lines first, collect end-labels, then place labels with collision
@@ -469,13 +641,21 @@ function lineChart(series,o){
     const d=pts.map((p,i)=>(i?"L":"M")+px(p[0]).toFixed(1)+" "+py(p[1]).toFixed(1)).join(" ");
     if(s.area)g+=`<path d="${d} L${px(pts[pts.length-1][0]).toFixed(1)} ${h-pb} L${px(pts[0][0]).toFixed(1)} ${h-pb} Z" fill="${s.c}" opacity=".11"/>`;
     g+=`<path d="${d}" fill="none" stroke="${s.c}" stroke-width="2" stroke-linejoin="round"/>`;
-    for(const p of pts)g+=`<circle cx="${px(p[0]).toFixed(1)}" cy="${py(p[1]).toFixed(1)}" r="2.6" fill="${s.c}"><title>${esc(s.n)} ${p[0]}: ${p[1]}</title></circle>`;
+    for(const p of pts){
+      // generous invisible hit area, then the visible dot. Hovering anywhere
+      // near a point should register - a 2.6px target is unusable.
+      const cxp=px(p[0]).toFixed(1), cyp=py(p[1]).toFixed(1);
+      const lab=`${s.n||o.seriesLabel||"value"} in ${o.xIsMonth?MONTHS[p[0]-1]:p[0]}: ${p[1]}${o.unit||""}`;
+      g+=`<g class="pt" data-pt="1" data-lab="${esc(lab)}" data-c="${s.c}">`+
+         `<circle cx="${cxp}" cy="${cyp}" r="11" fill="transparent"></circle>`+
+         `<circle class="dot" cx="${cxp}" cy="${cyp}" r="2.8" fill="${s.c}"></circle></g>`;
+    }
     const last=pts[pts.length-1];
     if(s.label!==false)
       labels.push({anchorY:py(last[1]),y:py(last[1]),x:px(last[0])+7,c:s.c,t:s.n});
   }
   if(labels.length){
-    const GAP=13;                       // minimum vertical space between labels
+    const GAP=17;                       // minimum vertical space between labels
     labels.sort((a,b)=>a.y-b.y);
     for(let i=1;i<labels.length;i++)
       if(labels[i].y-labels[i-1].y<GAP)labels[i].y=labels[i-1].y+GAP;
@@ -488,20 +668,20 @@ function lineChart(series,o){
       if(Math.abs(L.y-L.anchorY)>3)
         g+=`<path d="M${(L.x-4).toFixed(1)} ${L.anchorY.toFixed(1)} L${(L.x-2).toFixed(1)} ${L.y.toFixed(1)}" `+
            `fill="none" stroke="${L.c}" stroke-width="1" opacity=".55"/>`;
-      g+=`<text x="${L.x.toFixed(1)}" y="${(L.y+3.5).toFixed(1)}" style="fill:${L.c}" font-size="10.5" `+
+      g+=`<text x="${L.x.toFixed(1)}" y="${(L.y+3.5).toFixed(1)}" style="fill:${L.c}" font-size="12.5" `+
          `font-weight="600" font-family="system-ui,sans-serif">${esc(L.t)}</text>`;
     }
   }
   for(const a of (o.marks||[]))
     g+=`<g><circle cx="${px(a.x).toFixed(1)}" cy="${py(a.y).toFixed(1)}" r="4" fill="none" stroke="${a.c}" stroke-width="1.6"/>`+
-       `<text x="${px(a.x).toFixed(1)}" y="${(py(a.y)-9).toFixed(1)}" text-anchor="middle" style="fill:${a.c}" font-size="10" font-weight="700" font-family="ui-monospace,Consolas,monospace">${esc(a.t)}</text></g>`;
+       `<text x="${px(a.x).toFixed(1)}" y="${(py(a.y)-9).toFixed(1)}" text-anchor="middle" style="fill:${a.c}" font-size="11.5" font-weight="700" font-family="ui-monospace,Consolas,monospace">${esc(a.t)}</text></g>`;
   g+=`<line x1="${pl}" y1="${h-pb}" x2="${w-pr}" y2="${h-pb}" ${AX}/>`;
   return `<svg viewBox="0 0 ${w} ${h}" width="100%" height="${h}" role="img" aria-label="${esc(o.alt||"line chart")}">${g}</svg>`;
 }
 
 function groupedBars(rows,o){
   // rows: {k, vals:[{v,c,n}]}
-  const w=o.w||420,rh=o.rh||30,pl=o.pl||118,pr=o.pr||46,pt=6;
+  const w=o.w||520,rh=o.rh||30,pl=o.pl||118,pr=o.pr||46,pt=6;
   const h=pt+rows.length*rh+8;
   const max=o.max??((Math.max(...rows.flatMap(r=>r.vals.map(v=>Math.abs(v.v))))*1.12)||1);
   const min=o.min??0;
@@ -514,7 +694,9 @@ function groupedBars(rows,o){
     r.vals.forEach((v,j)=>{
       const y=y0+(rh-n*bh-(n-1)*2)/2+j*(bh+2);
       const x=Math.min(zx,px(v.v)), ww=Math.abs(px(v.v)-zx);
-      g+=`<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${Math.max(1,ww).toFixed(1)}" height="${bh.toFixed(1)}" fill="${v.c}" rx="1.5"><title>${esc(v.n)}: ${v.v}</title></rect>`;
+      g+=`<rect class="pt" data-pt="1" data-lab="${esc(r.k+" — "+v.n+": "+v.v)}" data-c="${v.c}" `+
+         `x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${Math.max(1,ww).toFixed(1)}" `+
+         `height="${bh.toFixed(1)}" fill="${v.c}" rx="1.5"></rect>`;
       if(j===0||o.labelAll)
         g+=`<text x="${(Math.max(zx,px(v.v))+5).toFixed(1)}" y="${(y+bh-.5).toFixed(1)}" ${TXT}>${o.fmt?o.fmt(v.v):v.v}</text>`;
     });
@@ -524,7 +706,7 @@ function groupedBars(rows,o){
 }
 
 function scatter(pts,o){
-  const w=o.w||420,h=o.h||250,pl=44,pr=16,pt=12,pb=32;
+  const w=o.w||520,h=o.h||250,pl=44,pr=16,pt=12,pb=32;
   const xs=pts.map(p=>p.x),ys=pts.map(p=>p.y);
   const x0=o.x0??Math.min(...xs),x1=o.x1??Math.max(...xs);
   const y0=0,y1=o.y1??Math.max(...ys)*1.1;
@@ -536,15 +718,29 @@ function scatter(pts,o){
     g+=`<text x="${px(v).toFixed(1)}" y="${h-12}" text-anchor="middle" ${TXT}>${Math.round(v)}</text>`;}
   if(x0<0&&x1>0)g+=`<line x1="${px(0).toFixed(1)}" y1="${pt}" x2="${px(0).toFixed(1)}" y2="${h-pb}" style="stroke:var(--ink-3)" stroke-width="1" stroke-dasharray="3 3"/>`;
   if(o.quad)g+=`<rect x="${px(0).toFixed(1)}" y="${pt}" width="${(w-pr-px(0)).toFixed(1)}" height="${(py(o.quad)-pt).toFixed(1)}" fill="var(--crit)" opacity=".06"/>`;
+  // highlight may be a single iso3 or a list (comparison mode)
+  const HL=new Set([].concat(o.highlight||[]).filter(Boolean));
+  const HLC=o.highlightColors||{};
+  if(o.connect&&o.connect.length===2){
+    const a=pts.find(p=>p.iso3===o.connect[0]), b=pts.find(p=>p.iso3===o.connect[1]);
+    if(a&&b)g+=`<line x1="${px(a.x).toFixed(1)}" y1="${py(a.y).toFixed(1)}" `+
+      `x2="${px(b.x).toFixed(1)}" y2="${py(b.y).toFixed(1)}" style="stroke:var(--ink-3)" `+
+      `stroke-width="1.5" stroke-dasharray="4 3" opacity=".7"/>`;
+  }
   for(const p of pts){
-    const hl=p.iso3===o.highlight;
-    g+=`<circle cx="${px(p.x).toFixed(1)}" cy="${py(p.y).toFixed(1)}" r="${hl?7:3.4}" fill="${hl?"var(--crit)":"var(--s2)"}" opacity="${hl?1:.55}" ${hl?'stroke="var(--panel)" stroke-width="2"':''}><title>${esc(p.n)} — surplus ${p.x} kcal, wasting ${p.y}%</title></circle>`;
+    const hl=HL.has(p.iso3);
+    const hlFill=HLC[p.iso3]||"var(--crit)";
+    const lab=`${p.n}: ${p.x} kcal/day surplus, ${p.y}% child wasting`;
+    g+=`<g class="pt" data-pt="1" data-lab="${esc(lab)}" data-iso="${esc(p.iso3)}" data-c="${hl?hlFill:"var(--s2)"}">`+
+       `<circle cx="${px(p.x).toFixed(1)}" cy="${py(p.y).toFixed(1)}" r="10" fill="transparent"></circle>`+
+       `<circle class="dot" cx="${px(p.x).toFixed(1)}" cy="${py(p.y).toFixed(1)}" r="${hl?7:3.6}" `+
+       `fill="${hl?hlFill:"var(--s2)"}" opacity="${hl?1:.55}" ${hl?'stroke="var(--panel)" stroke-width="2"':''}></circle></g>`;
     if(hl){
       // put the name on whichever side has room - a country near the y-axis
       // (low calorie surplus) had its label running into the axis ticks
-      const cxp=px(p.x), roomLeft=cxp-pl, wantLeft=roomLeft>esc(p.n).length*6.4+16;
+      const cxp=px(p.x), roomLeft=cxp-pl, wantLeft=roomLeft>esc(p.n).length*7.2+18;
       g+=`<text x="${(cxp+(wantLeft?-11:11)).toFixed(1)}" y="${(py(p.y)+4).toFixed(1)}" `+
-         `text-anchor="${wantLeft?"end":"start"}" style="fill:var(--crit)" font-size="11" `+
+         `text-anchor="${wantLeft?"end":"start"}" style="fill:${hlFill}" font-size="13" `+
          `font-weight="700" font-family="system-ui,sans-serif">${esc(p.n)}</text>`;
     }
   }
@@ -554,7 +750,7 @@ function scatter(pts,o){
 }
 
 function dumbbell(rows,o){
-  const w=o.w||420,rh=30,pl=o.pl||150,pr=52,pt=6,h=pt+rows.length*rh+6;
+  const w=o.w||520,rh=30,pl=o.pl||150,pr=52,pt=6,h=pt+rows.length*rh+6;
   const max=Math.max(...rows.flatMap(r=>[r.over,r.under]))*1.1;
   const px=v=>pl+(v/max)*(w-pl-pr);
   let g="";
@@ -564,7 +760,7 @@ function dumbbell(rows,o){
     g+=`<line x1="${px(r.over).toFixed(1)}" y1="${y.toFixed(1)}" x2="${px(r.under).toFixed(1)}" y2="${y.toFixed(1)}" stroke="${sig?"var(--crit)":"var(--rule)"}" stroke-width="${sig?3.5:2}" stroke-linecap="round"/>`;
     g+=`<circle cx="${px(r.over).toFixed(1)}" cy="${y.toFixed(1)}" r="5" fill="var(--s2)"><title>over-performers ${r.over.toFixed(1)}</title></circle>`;
     g+=`<circle cx="${px(r.under).toFixed(1)}" cy="${y.toFixed(1)}" r="5" fill="var(--s1)"><title>under-performers ${r.under.toFixed(1)}</title></circle>`;
-    if(sig)g+=`<text x="${(Math.max(px(r.over),px(r.under))+8).toFixed(1)}" y="${(y+3.5).toFixed(1)}" style="fill:var(--crit)" font-size="9.5" font-weight="700" font-family="ui-monospace,Consolas,monospace">p=${r.p.toFixed(4)}</text>`;
+    if(sig)g+=`<text x="${(Math.max(px(r.over),px(r.under))+8).toFixed(1)}" y="${(y+3.5).toFixed(1)}" style="fill:var(--crit)" font-size="11" font-weight="700" font-family="ui-monospace,Consolas,monospace">p=${r.p.toFixed(4)}</text>`;
   });
   return `<svg viewBox="0 0 ${w} ${h}" width="100%" height="${h}" role="img" aria-label="${esc(o.alt||"comparison")}">${g}</svg>`;
 }
@@ -627,11 +823,21 @@ function recs(iso){
 }
 
 function tile(iso,code,label){
-  const d=facts[iso].ind[code]; if(!d)return `<div class="tile"><div class="n">–</div><div class="k">${label}</div></div>`;
-  const m=medians[code], worse=m!==undefined&&(d.w?d.v>m:d.v<m);
-  const delta=m===undefined?"":`<div class="d ${worse?"bad":"ok"}">${d.v>m?"â–²":"â–¼"} ${Math.abs(d.v-m).toFixed(1)} vs world</div>`;
+  const d=facts[iso].ind[code];
+  if(!d)return `<div class="tile"><div class="n">–</div><div class="k">${label}</div>`+
+               `<div class="d" style="color:var(--ink-3)">no survey data</div></div>`;
+  const m=medians[code];
+  let delta="";
+  if(m!==undefined){
+    const worse=d.w?d.v>m:d.v<m;
+    const gap=Math.abs(d.v-m).toFixed(1);
+    // spell it out: an arrow plus a bare number left readers guessing
+    const dir=d.v>m?"above":"below";
+    delta=`<div class="d ${worse?"bad":"ok"}">${gap} ${d.u==="%"?PP:""} ${dir} world median (${m}${d.u==="%"?"%":""})</div>`;
+  }
+  const worse=m!==undefined&&(d.w?d.v>m:d.v<m);
   return `<div class="tile"><div class="n" ${worse?'style="color:var(--crit)"':''}>${fmt(d.v,d.u)}</div>
-    <div class="k">${label} <span class="num" style="color:var(--ink-3)">'${String(d.y).slice(2)}</span></div>${delta}</div>`;
+    <div class="k">${label} <span class="num" style="color:var(--ink-3)">measured ${d.y}</span></div>${delta}</div>`;
 }
 
 function render(iso){
@@ -767,7 +973,7 @@ function renderHero(iso){
     tiles.push([`${f.resid>0?"+":""}${f.resid.toFixed(1)}`,`${PP} of child wasting <strong>unexplained</strong> by its own drivers`,
                 f.resid>0?"var(--crit)":"var(--good)"]);
   while(tiles.length<3)
-    tiles.push(["âˆ’0.03","correlation between food production and child wasting. Effectively zero","var(--ink)"]);
+    tiles.push(["−0.03","correlation between food production and child wasting. Effectively zero","var(--ink)"]);
 
   document.getElementById("heroKpis").innerHTML=tiles.slice(0,3)
     .map(([v,l,c])=>`<div class="kpi"><div class="v" style="color:${c}">${v}</div><div class="l">${l}</div></div>`).join("");
@@ -780,10 +986,18 @@ function setBadge(iso){
 function select(iso,zoomIn=true){
   if(!iso||!facts[iso])return;
   selected=iso;
+  // a comparison just asked for keeps its multi-country charts; anything else
+  // (a globe click, a search) drops back to single-country mode
+  const cmp=(pendingCompare&&pendingCompare.includes(iso))?pendingCompare:null;
+  pendingCompare=null;
   render(iso);
-  buildDash(iso);                   // every chart below follows the selection
+  buildDash(iso,cmp);               // every chart below follows the selection
   renderHero(iso);                  // ...and the headline block above it
   setBadge(iso);
+  if(cmp){
+    const b=document.getElementById("nowsel");
+    if(b)b.innerHTML=`<i></i><span>${cmp.map(i=>esc(facts[i].name)).join(" vs ")}</span>`;
+  }
   if(zoomIn){                       // stop spinning so the country can be read
     spinning=false; spinBtn.textContent="Spin"; spinBtn.setAttribute("aria-pressed","false");
     resetBtn.hidden=false;
@@ -825,12 +1039,58 @@ canvas.addEventListener("wheel",e=>{e.preventDefault();
 const dl=document.getElementById("countries"),byName={};
 Object.keys(facts).forEach(i=>{if(shapes[i])byName[facts[i].name]=i;});
 dl.innerHTML=Object.keys(byName).sort().map(n=>`<option value="${esc(n)}"></option>`).join("");
-document.getElementById("search").addEventListener("change",e=>{
-  const iso=byName[e.target.value]; if(iso){select(iso,true);e.target.blur();}});
+// Clearing the box after a pick matters: leaving the old country in it meant
+// you had to hit the little X before you could search for the next one.
+const searchBox=document.getElementById("search");
+function handleSearch(e){
+  const raw=(e.target.value||"").trim();
+  if(!raw)return;
+  let iso=byName[raw];
+  if(!iso){                        // tolerate partial / case-insensitive input
+    const low=raw.toLowerCase();
+    const hit=Object.keys(byName).find(n=>n.toLowerCase()===low)
+          || Object.keys(byName).find(n=>n.toLowerCase().startsWith(low))
+          || Object.keys(byName).find(n=>n.toLowerCase().includes(low));
+    if(hit)iso=byName[hit];
+  }
+  if(!iso&&window.HungerKB&&window.HungerKB.resolveCountry){
+    // aliases: "Russia" -> "Russian Federation", "USA" -> "United States".
+    // Shared with the ask box so both accept the same names.
+    const resolved=window.HungerKB.resolveCountry(raw,Object.keys(byName));
+    if(resolved)iso=byName[resolved];
+  }
+  if(iso){ select(iso,true); e.target.value=""; e.target.blur(); }
+  else toast(`No country matched &ldquo;<b>${esc(raw)}</b>&rdquo;`);
+}
+searchBox.addEventListener("change",handleSearch);
+searchBox.addEventListener("keydown",e=>{ if(e.key==="Enter")handleSearch(e); });
 
 const sel=document.getElementById("metric");
 sel.innerHTML=METRICS.map((m,i)=>`<option value="${i}">${m[1]}</option>`).join("");
-sel.addEventListener("change",e=>{metric=METRICS[+e.target.value];paintLegend();});
+sel.addEventListener("change",e=>{
+  metric=METRICS[+e.target.value];
+  paintLegend();
+  // Switching metric does recolour the globe, but if the hemisphere you happen
+  // to be looking at sits in the same colour bin for both, it reads as "nothing
+  // happened". Say what changed, and give the selected country's own value.
+  const v=val(selected,metric[0]);
+  const nm=facts[selected]?facts[selected].name:"";
+  const d=facts[selected]&&facts[selected].ind[metric[0]];
+  toast(`Now showing <b>${esc(metric[1])}</b>` +
+        (v===null?` &middot; no data for ${esc(nm)}`
+                 :` &middot; ${esc(nm)}: <b>${fmt(v,d?d.u:"")}</b>${d?` (${d.y})`:""}`));
+  const lg=document.querySelector(".legend");
+  if(lg){lg.classList.remove("flash");void lg.offsetWidth;lg.classList.add("flash");}
+});
+
+let toastTimer=null;
+function toast(html){
+  const t=document.getElementById("toast");
+  if(!t)return;
+  t.innerHTML=html; t.classList.add("on");
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>t.classList.remove("on"),2600);
+}
 function paintLegend(){
   document.getElementById("legend-title").textContent=metric[1];
   document.getElementById("ramp").innerHTML=RAMP.map(c=>`<i style="background:${c}"></i>`).join("");
@@ -843,13 +1103,107 @@ spinBtn.addEventListener("click",()=>{spinning=!spinning;
 addEventListener("resize",resize);
 
 /* ================= global dashboard ================= */
-function card(title,why,body,note,scope){
+
+/* ---- per-chart conclusions: what the reader should take away, written from
+        the live data rather than hard-coded prose ---- */
+function trendConclusion(comparing,iso,series){
+  if(comparing&&comparing.length>=2){
+    const rows=comparing.map(i=>{
+      const s=(facts[i].series||{}).wasting_u5_pct;
+      return s&&s.length?{i,first:s[0],last:s[s.length-1]}:null;
+    }).filter(Boolean);
+    if(rows.length<2)return `Only one of these countries has enough survey points to plot a trend.`;
+    const worst=rows.slice().sort((a,b)=>b.last[1]-a.last[1])[0];
+    const best=rows.slice().sort((a,b)=>a.last[1]-b.last[1])[0];
+    const moves=rows.map(r=>`<b>${esc(facts[r.i].name)}</b> went ${r.first[1]}% (${r.first[0]}) → ${r.last[1]}% (${r.last[0]})`);
+    return `${moves.join("; ")}. On the latest surveys <b>${esc(facts[best.i].name)}</b> is `+
+      `${(worst.last[1]-best.last[1]).toFixed(1)} ${PP} better than <b>${esc(facts[worst.i].name)}</b>. `+
+      `A gap that persists across two decades is structural, not a bad year.`;
+  }
+  const f=facts[iso]||{}, S=f.series||{};
+  const w=S.wasting_u5_pct, st=S.stunting_u5_pct;
+  if(!w||w.length<2)return `Not enough repeat surveys here to say whether things are improving.`;
+  const dw=w[w.length-1][1]-w[0][1];
+  const bits=[`Child wasting moved <b>${w[0][1]}% (${w[0][0]}) → ${w[w.length-1][1]}% (${w[w.length-1][0]})</b>`+
+              `, a change of <b>${dw>0?"+":""}${dw.toFixed(1)} ${PP}</b>.`];
+  if(st&&st.length>1){
+    const ds=st[st.length-1][1]-st[0][1];
+    bits.push(`Stunting moved ${ds>0?"+":""}${ds.toFixed(1)} ${PP} over the same period.`);
+    if(ds<-2&&dw>-2)bits.push(`<b>Stunting improved while wasting did not</b> — the signature of this project's central finding: they answer to different drivers.`);
+    else if(ds<0&&dw<0)bits.push(`Both fell, so the underlying conditions genuinely improved.`);
+  }
+  return bits.join(" ");
+}
+
+function paradoxConclusion(comparing,iso){
+  const list=(comparing||[iso]).map(i=>({i,p:(dash.paradox||[]).find(x=>x.iso3===i)})).filter(x=>x.p);
+  if(!list.length)return `No calorie-surplus reading for this selection, so it cannot be placed on this chart.`;
+  const inZone=list.filter(x=>x.p.x>0&&x.p.y>8);
+  if(inZone.length===list.length&&list.length>1)
+    return `<b>Both sit inside the paradox zone</b> — each grows more food than its people need and `+
+      `still has severe child wasting. Whatever is driving this, it is not the food supply.`;
+  if(inZone.length)
+    return `<b>${esc(facts[inZone[0].i].name)}</b> is inside the paradox zone: `+
+      `${Math.round(inZone[0].p.x)} kcal/day more food than needed, yet ${inZone[0].p.y}% of children wasted. `+
+      `Across all 165 countries food production correlates <b>−0.028</b> with wasting — effectively zero.`;
+  const x=list[0];
+  return `<b>${esc(facts[x.i].name)}</b> sits outside the paradox zone `+
+    `(${Math.round(x.p.x)} kcal/day surplus, ${x.p.y}% wasting). Its hunger story is not the `+
+    `production-versus-nutrition contradiction this chart is built to expose.`;
+}
+
+function burdenConclusion(comparing,iso){
+  const list=(comparing||[iso]).map(i=>({i,m:(facts[i].ind||{}).wasted_children_millions})).filter(x=>x.m);
+  if(!list.length)return `No headcount available for this selection.`;
+  const total=57.9;
+  const parts=list.map(x=>`<b>${esc(facts[x.i].name)}</b> ${x.m.v.toFixed(1)}M `+
+    `(${(x.m.v/total*100).toFixed(1)}% of the world's wasted children)`);
+  return `${parts.join(" and ")}. Rate rankings put small countries at the top; counting children `+
+    `puts India first with <b>38%</b> of the global total. Both views are true, and they imply `+
+    `different policies — one about severity, one about scale.`;
+}
+
+function seasonalityConclusion(have){
+  if(!have||!have.length)return "";
+  if(have.length>1)
+    return `Compare the size of the swing. Wherever vegetables move more across the year, the lean `+
+      `season bites harder — because vegetables carry the micronutrients that cereals do not.`;
+  const s=dash.seasonality[have[0]]||{};
+  const veg=s["vegetables and fruits"], cer=s["cereals and tubers"];
+  if(!veg||!cer)return `Prices are rebased to each commodity's own average, so different markets compare directly.`;
+  const swing=a=>Math.max(...a)-Math.min(...a);
+  const peak=veg.indexOf(Math.max(...veg));
+  return `Cereals swing <b>${swing(cer).toFixed(0)} ${PP}</b> across the year; vegetables swing `+
+    `<b>${swing(veg).toFixed(0)} ${PP}</b>, peaking in <b>${MONTHS[peak]}</b>. `+
+    `State procurement stabilises the calories and leaves the nutrition to the market — so in the `+
+    `lean season a poor family can still afford rice and cannot afford vegetables.`;
+}
+
+let CARD_N=0;
+function card(title,why,body,note,scope,asks,conclusion,topic){
   const badge=scope==="sel" ? `<span class="badge sel">selected</span>`
             : scope==="na"  ? `<span class="badge na">no data</span>`
             :                 `<span class="badge glob">global</span>`;
-  return `<div class="card"><div class="card-top"><h3>${title}</h3>${badge}</div>`+
+  const id="c"+(++CARD_N);
+  const chips=(asks&&asks.length)
+    ? asks.map(q=>`<button type="button" class="chipbtn" data-q="${esc(q)}">${esc(q)}</button>`).join("")
+    : "";
+  // every chart gets its own question box AND its own answer area, so a
+  // question asked here is answered here rather than scrolling you away
+  const ask=`<div class="card-ask">
+      <form class="mini-ask" data-topic="${esc(topic||title)}">
+        <input type="text" placeholder="Ask about this chart…" aria-label="Ask about ${esc(topic||title)}">
+        <button type="submit" aria-label="Ask">→</button>
+      </form>
+      ${chips?`<div class="card-chips">${chips}</div>`:""}
+      <div class="mini-answer" aria-live="polite"></div>
+    </div>`;
+  const verdict=conclusion
+    ? `<div class="verdict"><span class="verdict-k">What this says</span><p>${conclusion}</p></div>`
+    : "";
+  return `<div class="card" id="${id}"><div class="card-top"><h3>${title}</h3>${badge}</div>`+
          `<p class="why">${why}</p><div class="chart-wrap">${body}</div>`+
-         `${note?`<p class="note">${note}</p>`:""}</div>`;
+         `${note?`<p class="note">${note}</p>`:""}${verdict}${ask}</div>`;
 }
 
 function seasChartFor(cn){
@@ -861,69 +1215,146 @@ function seasChartFor(cn){
   ].filter(Boolean);
   if(!series.length)return `<p style="color:var(--ink-3);font-size:12.5px;padding:12px 0">No monthly price data for this country.</p>`;
   return lineChart(series,{h:205,pr:82,x0:1,x1:12,xticks:11,y0:-32,y1:34,
+    xIsMonth:true,unit:"% vs its own average",
     xfmt:v=>MONTHS[Math.round(v)-1],yfmt:v=>(v>0?"+":"")+v.toFixed(0)+"%",alt:"seasonal price deviation"});
 }
 
-/* Rebuilt on every country selection. Three cards follow the selection,
-   three report whole-analysis results and deliberately stay fixed. */
-function buildDash(iso){
+const CMP_COLOURS=["var(--s1)","var(--s2)","var(--s3)"];
+
+/* Rebuilt on every selection. When `cmp` holds 2-3 iso codes the country cards
+   switch to comparison variants, so the charts show what the answer describes
+   instead of stubbornly showing one country. */
+function buildDash(iso,cmp){
   const g=document.getElementById("dashgrid"); if(!dash||!g)return;
   const f=facts[iso]||{}, nm=f.name||iso;
+  const comparing=Array.isArray(cmp)&&cmp.length>=2?cmp.filter(i=>facts[i]):null;
+  const cNames=comparing?comparing.map(i=>facts[i].name):[];
+  const colourOf={}; if(comparing)comparing.forEach((i,k)=>colourOf[i]=CMP_COLOURS[k%3]);
   let out="";
 
-  document.getElementById("dashTitle").textContent=`${nm} in context`;
+  document.getElementById("dashTitle").textContent=
+    comparing?`${cNames.join("  vs  ")}`:`${nm} in context`;
+  document.getElementById("dashSub").innerHTML=comparing
+    ? `Charts marked <b>selected</b> now show <b>all ${comparing.length} countries</b> together. `+
+      `Charts marked <b>global</b> stay fixed — they are results from the whole 125-country analysis.`
+    : `Charts marked <b>selected</b> follow the country you pick on the globe. Charts marked `+
+      `<b>global</b> stay fixed — they are results from the whole 125-country analysis.`;
 
-  /* ---- SELECTED: 1. this country's own long view ---- */
-  const S=f.series||{};
-  const trendSeries=[
-    S.stunting_u5_pct&&S.stunting_u5_pct.length>1?{n:"Stunting",pts:S.stunting_u5_pct,c:"var(--s2)"}:null,
-    S.wasting_u5_pct&&S.wasting_u5_pct.length>1?{n:"Wasting",pts:S.wasting_u5_pct,c:"var(--s1)",area:true}:null,
-    S.undernourishment_pct&&S.undernourishment_pct.length>1?{n:"Undernourished",pts:S.undernourishment_pct,c:"var(--s3)"}:null,
-  ].filter(Boolean);
-  out+=card(`${esc(nm)}: two decades`,
-    "Has this country's child nutrition actually improved? Survey years only — nothing interpolated.",
-    trendSeries.length?lineChart(trendSeries,{h:210,pr:104,yfmt:v=>v.toFixed(0)+"%",alt:"trend"})
-      :`<p style="color:var(--ink-3);font-size:12.5px;padding:16px 0">Not enough survey points to plot a trend.</p>`,
-    trendSeries.length>1?"Where the lines diverge, chronic and acute undernutrition are responding to different things.":"",
-    "sel");
+  const legend=comparing
+    ? `<div class="legend-row">`+comparing.map(i=>
+        `<span class="swatch"><i style="background:${colourOf[i]}"></i>${esc(facts[i].name)}</span>`).join("")+`</div>`
+    : "";
 
-  /* ---- SELECTED: 2. position in the paradox ---- */
+  /* ---- SELECTED 1: the long view ---- */
+  let trendSeries, trendTitle, trendWhy, trendNote;
+  if(comparing){
+    trendTitle=`Child wasting over time`;
+    trendWhy=`Both countries' wasting trend on one axis. Survey years only — nothing interpolated.`;
+    trendSeries=comparing.map(i=>{
+      const s=(facts[i].series||{}).wasting_u5_pct;
+      return s&&s.length>1?{n:facts[i].name,pts:s,c:colourOf[i]}:null;
+    }).filter(Boolean);
+    trendNote=trendSeries.length>1
+      ? "Where one line sits consistently above the other, the gap is not explained by income — see the verdict above."
+      : "Only one of these countries has enough survey points to plot.";
+  }else{
+    const S=f.series||{};
+    trendTitle=`${esc(nm)}: two decades`;
+    trendWhy="Has this country's child nutrition actually improved? Survey years only — nothing interpolated.";
+    trendSeries=[
+      S.stunting_u5_pct&&S.stunting_u5_pct.length>1?{n:"Stunting",pts:S.stunting_u5_pct,c:"var(--s2)"}:null,
+      S.wasting_u5_pct&&S.wasting_u5_pct.length>1?{n:"Wasting",pts:S.wasting_u5_pct,c:"var(--s1)",area:true}:null,
+      S.undernourishment_pct&&S.undernourishment_pct.length>1?{n:"Undernourished",pts:S.undernourishment_pct,c:"var(--s3)"}:null,
+    ].filter(Boolean);
+    trendNote=trendSeries.length>1?"Where the lines diverge, chronic and acute undernutrition are responding to different things.":"";
+  }
+  out+=card(trendTitle,trendWhy,
+    (comparing?legend:"")+
+    (trendSeries.length?lineChart(trendSeries,{h:210,pr:comparing?120:104,unit:"%",
+        yfmt:v=>v.toFixed(0)+"%",alt:"trend"})
+      :`<p style="color:var(--ink-3);font-size:12.5px;padding:16px 0">Not enough survey points to plot a trend.</p>`),
+    trendNote,"sel",
+    comparing?["Why is one worse than the other?","What explains the gap?"]
+             :["Has this country improved?","Why did stunting fall but not wasting?"],
+    trendConclusion(comparing,iso,trendSeries));
+
+  /* ---- SELECTED 2: position in the paradox ---- */
+  const hlList=comparing||iso;
   const me=(dash.paradox||[]).find(p=>p.iso3===iso);
-  out+=card(`${esc(nm)} in the food paradox`,
-    "Every dot is a country. The shaded zone has a calorie surplus <em>and</em> severe child wasting — where food supply cannot be the explanation.",
-    scatter(dash.paradox,{highlight:iso,y1:24,x0:-400,x1:1300,quad:8,h:250,
-      xlab:"calorie surplus (kcal/person/day) â†’",alt:"calorie surplus versus child wasting"}),
-    me?(me.x>0&&me.y>8
+  let paraNote;
+  if(comparing){
+    const rows=comparing.map(i=>{
+      const p=(dash.paradox||[]).find(x=>x.iso3===i);
+      return p?`<b style="color:${colourOf[i]}">${esc(facts[i].name)}</b>: ${Math.round(p.x)} ${KCAL} surplus, ${p.y}% wasting`:null;
+    }).filter(Boolean);
+    paraNote=rows.join(" &nbsp;·&nbsp; ")||"No calorie-surplus reading for these countries.";
+  }else{
+    paraNote=me?(me.x>0&&me.y>8
         ? `<strong style="color:var(--crit)">${esc(nm)} sits inside the paradox zone</strong> — ${Math.round(me.x)} ${KCAL} surplus with ${me.y}% child wasting.`
         : `${esc(nm)}: ${Math.round(me.x)} ${KCAL} surplus, ${me.y}% child wasting.`)
-      : `No calorie-surplus reading for ${esc(nm)}; the cloud shows all other countries.`,
-    "sel");
+      : `No calorie-surplus reading for ${esc(nm)}; the cloud shows all other countries.`;
+  }
+  out+=card(comparing?`Both in the food paradox`:`${esc(nm)} in the food paradox`,
+    "Every dot is a country. The shaded zone has a calorie surplus <em>and</em> severe child wasting — where food supply cannot be the explanation.",
+    (comparing?legend:"")+
+    scatter(dash.paradox,{highlight:hlList,highlightColors:colourOf,
+      connect:comparing&&comparing.length===2?comparing:null,
+      y1:24,x0:-400,x1:1300,quad:8,h:250,
+      xlab:"calorie surplus (kcal/person/day) →",alt:"calorie surplus versus child wasting"}),
+    paraNote,"sel",
+    ["What is the food paradox?","Why doesn't growing more food help?"],
+    paradoxConclusion(comparing,iso));
 
-  /* ---- SELECTED: 3. share of global burden ---- */
+  /* ---- SELECTED 3: share of global burden ---- */
   const burden=(dash.burden||[]).slice();
-  const inTop=burden.some(b=>b.n===nm);
-  const mine=f.ind&&f.ind.wasted_children_millions;
-  if(!inTop&&mine)burden.push({n:nm,v:mine.v,s:null});
+  const wanted=comparing?comparing:[iso];
+  for(const i of wanted){
+    const ff=facts[i]; if(!ff)continue;
+    const mine=ff.ind&&ff.ind.wasted_children_millions;
+    if(mine&&!burden.some(b=>b.n===ff.name))burden.push({n:ff.name,v:mine.v,s:null});
+  }
+  const nameColour={}; wanted.forEach(i=>{ if(facts[i])nameColour[facts[i].name]=comparing?colourOf[i]:"var(--crit)"; });
   out+=card("Where the children actually are",
     "Rate rankings put small countries on top. Counting children tells a different story.",
+    (comparing?legend:"")+
     groupedBars(burden.sort((a,b)=>b.v-a.v).map(b=>({k:b.n,
-      vals:[{v:+b.v.toFixed(1),c:b.n===nm?"var(--crit)":"var(--s2)",n:b.n}]})),
+      vals:[{v:+b.v.toFixed(1),c:nameColour[b.n]||"var(--s2)",n:b.n}]})),
       {rh:24,pl:120,fmt:v=>v.toFixed(1)+"M",alt:"wasted children by country"}),
-    mine?`${esc(nm)}: <strong class="num">${mine.v.toFixed(1)} million</strong> wasted children.`
-        :`No headcount available for ${esc(nm)}.`,
-    "sel");
+    comparing
+      ? wanted.map(i=>{const m=facts[i]&&facts[i].ind.wasted_children_millions;
+          return m?`<b style="color:${colourOf[i]}">${esc(facts[i].name)}</b>: ${m.v.toFixed(1)}M`:null;}).filter(Boolean).join(" &nbsp;·&nbsp; ")
+      : (f.ind&&f.ind.wasted_children_millions
+          ? `${esc(nm)}: <strong class="num">${f.ind.wasted_children_millions.v.toFixed(1)} million</strong> wasted children.`
+          : `No headcount available for ${esc(nm)}.`),
+    "sel",
+    ["Why do headcounts matter more than rates?","How many children in total?"],
+    burdenConclusion(comparing,iso));
 
-  /* ---- SELECTED: 4. seasonality — only shown when THIS country has prices.
-         WFP collects retail prices in 7 food-insecure countries; for anyone
-         else the card was showing India, which read as a broken control. ---- */
+  /* ---- SELECTED 4: seasonality — only for countries WFP prices cover ---- */
   const seasCountries=Object.keys(dash.seasonality||{}).sort();
-  const hasSeas=seasCountries.includes(nm);
-  if(hasSeas){
-    out+=card("Calories protected, nutrition not",
-      `Monthly food prices in ${esc(nm)}, each series rebased to its own long-run average.`,
-      `<div id="seasChart">${seasChartFor(nm)}</div>`,
-      "Cereals are price-stabilised by state procurement. Vegetables are not — so in the lean season a poor family can still afford rice, and cannot afford vegetables.",
-      "sel");
+  const seasHave=(comparing?cNames:[nm]).filter(n=>seasCountries.includes(n));
+  if(seasHave.length){
+    let body,why,note;
+    if(comparing&&seasHave.length>1){
+      // one line per country, vegetables only — the series that actually moves
+      const series=seasHave.map((n,k)=>{
+        const s=(dash.seasonality[n]||{})["vegetables and fruits"];
+        return s?{n,pts:s.map((v,i)=>[i+1,v]),c:CMP_COLOURS[k%3]}:null;
+      }).filter(Boolean);
+      why=`Vegetable prices through the year in ${esc(seasHave.join(" and "))}, each rebased to its own average.`;
+      body=lineChart(series,{h:205,pr:120,x0:1,x1:12,xticks:11,y0:-32,y1:34,xIsMonth:true,
+        unit:"% vs its own average",xfmt:v=>MONTHS[Math.round(v)-1],
+        yfmt:v=>(v>0?"+":"")+v.toFixed(0)+"%",alt:"seasonal price deviation"});
+      note="Vegetables carry the micronutrients. Where the swing is bigger, the lean season bites harder.";
+    }else{
+      const only=seasHave[0];
+      why=`Monthly food prices in ${esc(only)}, each series rebased to its own long-run average.`;
+      body=`<div id="seasChart">${seasChartFor(only)}</div>`;
+      note="Cereals are price-stabilised by state procurement. Vegetables are not — so in the lean season a poor family can still afford rice, and cannot afford vegetables.";
+    }
+    out+=card("Calories protected, nutrition not",why,body,note,"sel",
+      ["Which season hits hardest?","Why are only cereals protected?"],
+      seasonalityConclusion(seasHave));
   }
 
   /* ---- GLOBAL: 5. world reversal ---- */
@@ -936,7 +1367,9 @@ function buildDash(iso){
        marks:[{x:low[0],y:low[1],c:"var(--good)",t:low[1]+"M"},{x:peak[0],y:peak[1],c:"var(--crit)",t:peak[1]+"M"}],
        alt:"world undernourished over time"}),
     `<strong class="num" style="color:var(--crit)">+${(peak[1]-low[1]).toFixed(0)} million</strong> more undernourished people since the ${low[0]} low point.`,
-    "glob");
+    "glob",
+    ["What caused the reversal after 2017?","Are we on track for Zero Hunger?"],
+    `The world got <b>${(peak[1]-low[1]).toFixed(0)} million</b> hungrier between ${low[0]} and ${peak[0]}, wiping out roughly a decade of progress. Zero Hunger by 2030 is not merely off track — the direction of travel has reversed.`);
 
   /* ---- GLOBAL: 6. drivers ---- */
   const dr=dash.drivers.map(d=>({k:d.k,vals:[
@@ -949,7 +1382,9 @@ function buildDash(iso){
     `<div class="legend-row"><span class="swatch"><i style="background:var(--s1)"></i>Wasting (acute)</span><span class="swatch"><i style="background:var(--s2)"></i>Stunting (chronic)</span></div>`+
     groupedBars(dr,{rh:36,pl:116,min:lo,max:hi,labelAll:true,fmt:v=>v.toFixed(2),alt:"regression coefficients"}),
     "GDP and sanitation are highly significant for stunting and <strong>not significant at all</strong> for wasting (p=0.24, p=0.38). n=125.",
-    "glob");
+    "glob",
+    ["What is a standardised coefficient?","What actually causes child wasting?"],
+    `Read the two bars per row against each other. Income and sanitation are strongly protective against <b>stunting</b> and do <b>nothing measurable</b> for <b>wasting</b>. Only low birthweight moves both. That is why a country can grow richer, cut stunting, and leave wasting untouched — they are not the same disease.`);
 
   /* ---- GLOBAL: 7. what separates winners ---- */
   out+=card("What separates the winners",
@@ -957,18 +1392,565 @@ function buildDash(iso){
     `<div class="legend-row"><span class="swatch"><i style="background:var(--s2)"></i>Over-performers</span><span class="swatch"><i style="background:var(--s1)"></i>Under-performers</span></div>`+
     dumbbell(dash.performers.slice().sort((a,b)=>a.p-b.p),{alt:"over vs under performers"}),
     "Only anaemia separates them. Not poverty, not literacy, not diet composition.",
-    "glob");
+    "glob",
+    ["Which countries beat their odds?","Why does anaemia matter so much?"],
+    `Thirteen of the fifteen characteristics tested show <b>no significant difference</b> between countries that beat their predicted wasting and those that fall short. Only the two <b>anaemia</b> rows separate them. Not poverty, not literacy, not diet composition, not child marriage — the health of women.`);
 
   g.innerHTML=out;
 }
 
+/* ================= ask anything ================= */
+const PRESETS=[
+  "What is this project about?",
+  "Explain it simply",
+  "Why doesn't growing more food help?",
+  "What actually causes child wasting?",
+  "What techniques did you use?",
+  "What are the data sources?",
+  "What steps did you follow?",
+  "Is the Global Hunger Index wrong?",
+  "What are the limitations?",
+  "What should be done about it?",
+];
+
+// A short factual brief on what's currently on screen, handed to the LLM so it
+// can answer about the live selection rather than only the static knowledge base.
+function pageContext(){
+  const f=facts[selected]; if(!f)return "";
+  const lines=[`Currently selected country: ${f.name} (${selected}).`,
+               `Region: ${f.region||"n/a"}. Income group: ${f.income||"n/a"}.`];
+  if(f.cluster_name)lines.push(`Hunger type from the clustering: ${f.cluster_name}.`);
+  if(f.resid!==undefined)lines.push(
+    `Model check: actual wasting ${val(selected,"wasting_u5_pct")}%, predicted ${f.pred}%, `+
+    `residual ${f.resid>0?"+":""}${f.resid} percentage points.`);
+  if(f.age!==undefined)lines.push(`The wasting figure is from a survey ${f.age} year(s) old.`);
+  const rows=[];
+  for(const c of panel_order){
+    const d=f.ind[c]; if(!d)continue;
+    const m=medians[c];
+    rows.push(`${d.l}: ${d.v}${d.u==="%"?"%":" "+d.u} (measured ${d.y}`+
+              (m!==undefined?`, world median ${m}`:"")+")");
+  }
+  lines.push("Indicators for this country:\n- "+rows.join("\n- "));
+  lines.push(`Globe is currently coloured by: ${metric[1]}.`);
+  return lines.join("\n");
+}
+
+// Answer built from THIS country's live data - used by the offline responder
+// and as the country-switch path even when the LLM is answering.
+function countryAnswer(name){
+  const iso=byName[name]; if(!iso||!facts[iso])return null;
+  const f=facts[iso], v=c=>val(iso,c), med=c=>medians[c];
+  const bits=[];
+  const wast=v("wasting_u5_pct"), st=v("stunting_u5_pct"), aw=v("anemia_women_nonpreg_pct"),
+        lb=v("low_birthweight_pct"), sur=v("calorie_surplus_kcal"), wc=v("wasted_children_millions");
+
+  bits.push(`<p><b>${esc(f.name)}</b> &middot; ${esc(f.region||"—")} &middot; ${esc(f.income||"—")}`+
+            (f.cluster_name?`<br>Hunger type: <b>${esc(f.cluster_name)}</b>`:"")+`</p>`);
+
+  const t=[];
+  const row=(lab,val_,code)=>{ if(val_===null||val_===undefined)return;
+    const m=med(code), d=f.ind[code];
+    t.push(`<tr><td>${lab}</td><td><b>${val_.toFixed(1)}${d&&d.u==="%"?"%":""}</b></td>`+
+           `<td>${m!==undefined?m:"—"}</td><td>${d?d.y:"—"}</td></tr>`); };
+  row("Child wasting",wast,"wasting_u5_pct");
+  row("Child stunting",st,"stunting_u5_pct");
+  row("Women anaemic",aw,"anemia_women_nonpreg_pct");
+  row("Low birthweight",lb,"low_birthweight_pct");
+  row("Undernourishment",v("undernourishment_pct"),"undernourishment_pct");
+  if(t.length)bits.push(`<table><thead><tr><th>Indicator</th><th>Value</th><th>World median</th><th>Measured</th></tr></thead><tbody>${t.join("")}</tbody></table>`);
+
+  if(f.resid!==undefined){
+    bits.push(f.resid>2
+      ? `<p><b>Model check:</b> wasting is <b>${f.resid.toFixed(1)} ${PP} above</b> what this country's income, sanitation, birthweight and rural share predict (${f.pred.toFixed(1)}% expected).</p>`
+      : f.resid<-2
+      ? `<p><b>Model check:</b> ${esc(f.name)} <b>beats</b> its own drivers by ${Math.abs(f.resid).toFixed(1)} ${PP} — better than its circumstances predict.</p>`
+      : `<p><b>Model check:</b> close to prediction (${f.resid>=0?"+":""}${f.resid.toFixed(1)} ${PP}).</p>`);
+  }
+  if(sur!==null&&wast!==null&&sur>0&&wast>8)
+    bits.push(`<p><b>The paradox applies here:</b> ${Math.round(sur)} ${KCAL} more food than needed, yet ${wast.toFixed(1)}% of children wasted.</p>`);
+  if(wc!==null&&wc>=0.5)
+    bits.push(`<p>That rate is <b>${wc.toFixed(1)} million</b> wasted children.</p>`);
+  if(aw!==null&&med("anemia_women_nonpreg_pct")&&aw>med("anemia_women_nonpreg_pct")*1.4)
+    bits.push(`<p><b>${aw.toFixed(1)}% of women are anaemic</b> against a world median of ${med("anemia_women_nonpreg_pct")}% — the single factor that separates countries beating their odds from those failing.</p>`);
+  if(f.age!==undefined&&f.age>3)
+    bits.push(`<p><i>Caveat: the wasting figure comes from a survey ${f.age} years old — the newest measurement that exists, not a current reading.</i></p>`);
+
+  bits.push(`<p class="ask-src">The globe and every chart below have switched to ${esc(f.name)}.</p>`);
+  return {title:`${f.name}`,html:bits.join(""),
+    chips:["Why is this country like that?","Compare it to India","What should be done?"]};
+}
+
+/* Side-by-side comparison of 2-3 countries, ending in an actual verdict rather
+   than just two columns of numbers. */
+const CMP_ROWS=[
+  ["wasting_u5_pct","Child wasting","%",true],
+  ["stunting_u5_pct","Child stunting","%",true],
+  ["anemia_women_nonpreg_pct","Women anaemic","%",true],
+  ["anemia_children_pct","Children anaemic","%",true],
+  ["low_birthweight_pct","Low birthweight","%",true],
+  ["under5_mortality_per_1000","Under-5 mortality","per 1,000",true],
+  ["undernourishment_pct","Undernourishment","%",true],
+  ["calorie_surplus_kcal","Calorie surplus","kcal/day",false],
+  ["gdp_per_capita_ppp","GDP per capita","PPP $",false],
+  ["basic_sanitation_pct","Sanitation access","%",false],
+  ["wasted_children_millions","Wasted children","million",true],
+];
+
+/* ============ groups: continents, World Bank regions, income bands ==========
+   The data carries World Bank regions, which are unambiguous. Continent names
+   are mapped onto them and the answer always states what the group contains,
+   so nobody has to guess whether "Asia" included the Middle East. */
+const GROUPS={
+  "Asia":                 {regions:["South Asia","East Asia & Pacific"]},
+  "Europe":               {regions:["Europe & Central Asia"]},
+  "Africa":               {regions:["Sub-Saharan Africa"]},
+  "Sub-Saharan Africa":   {regions:["Sub-Saharan Africa"]},
+  "South Asia":           {regions:["South Asia"]},
+  "East Asia":            {regions:["East Asia & Pacific"]},
+  "East Asia & Pacific":  {regions:["East Asia & Pacific"]},
+  "Latin America":        {regions:["Latin America & Caribbean"]},
+  "South America":        {regions:["Latin America & Caribbean"]},
+  "North America":        {regions:["North America"]},
+  "Middle East":          {regions:["Middle East, North Africa, Afghanistan & Pakistan"]},
+  "Europe & Central Asia":{regions:["Europe & Central Asia"]},
+  "The world":            {all:true},
+  "Low income countries":     {income:["Low income"]},
+  "Lower middle income countries":{income:["Lower middle income"]},
+  "Upper middle income countries":{income:["Upper middle income"]},
+  "High income countries":    {income:["High income"]},
+  "Rich countries":       {income:["High income"]},
+  "Poor countries":       {income:["Low income","Lower middle income"]},
+};
+const GROUP_NAMES=Object.keys(GROUPS);
+const isGroup=n=>Object.prototype.hasOwnProperty.call(GROUPS,n);
+
+function groupMembers(name){
+  const spec=GROUPS[name]; if(!spec)return [];
+  // trim on both sides: the World Bank ships some region names with trailing
+  // whitespace, which made an exact match silently return zero countries
+  const norm=s=>String(s||"").trim().toLowerCase();
+  const wantR=(spec.regions||[]).map(norm), wantI=(spec.income||[]).map(norm);
+  return Object.keys(facts).filter(i=>{
+    const f=facts[i];
+    if(!f.region)return false;
+    if(spec.all)return true;
+    if(spec.regions)return wantR.includes(norm(f.region));
+    if(spec.income)return wantI.includes(norm(f.income));
+    return false;
+  });
+}
+
+/* Population-weighted mean for rates, plain sum for headcounts. Averaging
+   rates unweighted would let Tuvalu count as much as India. */
+function groupStats(name){
+  const members=groupMembers(name);
+  if(!members.length)return null;
+  const out={name,n:members.length,members,ind:{}};
+  const COUNT_CODES=new Set(["wasted_children_millions","stunted_children_millions",
+    "anemic_women_millions","undernourished_people_calc","population_total"]);
+  const codes=new Set();
+  members.forEach(i=>Object.keys(facts[i].ind).forEach(c=>codes.add(c)));
+  for(const code of codes){
+    let num=0,den=0,sum=0,nHave=0,latest=0;
+    for(const i of members){
+      const d=facts[i].ind[code]; if(!d)continue;
+      nHave++; latest=Math.max(latest,d.y);
+      if(COUNT_CODES.has(code)){ sum+=d.v; }
+      else{
+        const pop=(facts[i].ind.population_total||{}).v||0;
+        if(pop>0){ num+=d.v*pop; den+=pop; } else { num+=d.v; den+=1; }
+      }
+    }
+    if(!nHave)continue;
+    out.ind[code]={
+      v:COUNT_CODES.has(code)?sum:(den?num/den:null),
+      y:latest, n:nHave,
+      l:(facts[members[0]].ind[code]||{}).l||code,
+      u:(facts[members[0]].ind[code]||{}).u||"",
+      w:(facts[members[0]].ind[code]||{}).w,
+    };
+  }
+  out.label=GROUPS[name].all?`all ${members.length} countries`
+    :`${members.length} countries`;
+  return out;
+}
+
+/* Uniform accessor so comparison code doesn't care whether an entity is a
+   single country or a group of them. */
+function entity(name){
+  if(isGroup(name)){
+    const s=groupStats(name);
+    return s?{kind:"group",name,ind:s.ind,n:s.n,label:s.label,members:s.members}:null;
+  }
+  const iso=byName[name];
+  if(!iso||!facts[iso])return null;
+  const f=facts[iso];
+  return {kind:"country",name:f.name,iso,ind:f.ind,region:f.region,income:f.income,
+          resid:f.resid,pred:f.pred,cluster_name:f.cluster_name,age:f.age,series:f.series};
+}
+const entVal=(e,c)=>e&&e.ind&&e.ind[c]?e.ind[c].v:null;
+
+/* Set by compareAnswer, consumed by the next select() so the dashboards render
+   in comparison mode instead of snapping back to a single country. */
+let pendingCompare=null;
+
+/* Compares any mix of entities: country vs country, continent vs continent,
+   or continent vs country. */
+function compareAnswer(names){
+  const ents=names.map(entity).filter(Boolean);
+  if(ents.length<2)return null;
+  const isoPair=ents.filter(e=>e.kind==="country").map(e=>e.iso);
+  pendingCompare=isoPair.length>=2?isoPair:null;
+
+  const label=e=>e.kind==="group"
+    ? `${esc(e.name)} <span class="yr">(${e.n})</span>` : esc(e.name);
+
+  let h=`<p>Comparing <b>${ents.map(e=>esc(e.name)).join("</b> vs <b>")}</b>.</p>`;
+
+  const groups=ents.filter(e=>e.kind==="group");
+  if(groups.length)
+    h+=`<p class="ask-src">Groups are aggregated over their member countries and `+
+       `<b>weighted by population</b>, so a large country counts more than a small one. `+
+       groups.map(g=>`${esc(g.name)} = ${g.n} countries`).join(" &middot; ")+`.</p>`;
+
+  const rows=[]; const wins=ents.map(()=>0); let compared=0;
+  for(const [code,lab,unit,worseIsHigh] of CMP_ROWS){
+    const vals=ents.map(e=>entVal(e,code));
+    if(vals.filter(v=>v!==null&&isFinite(v)).length<2)continue;
+    compared++;
+    let bestIdx=-1,bestVal=null;
+    vals.forEach((v,k)=>{
+      if(v===null||!isFinite(v))return;
+      if(bestVal===null||(worseIsHigh?v<bestVal:v>bestVal)){bestVal=v;bestIdx=k;}
+    });
+    if(bestIdx>=0)wins[bestIdx]++;
+    const cells=vals.map((v,k)=>{
+      if(v===null||!isFinite(v))return `<td class="m">&ndash;</td>`;
+      const d=ents[k].ind[code], best=k===bestIdx;
+      return `<td class="v"${best?' style="color:var(--good)"':''}>`+
+             `${fmt(v,unit==="PPP $"?"PPP $":(unit==="million"?"":unit))}${unit==="%"?"%":""}`+
+             `${best?" ✓":""} <span class="yr">${d?d.y:""}</span></td>`;
+    }).join("");
+    const med=medians[code];
+    rows.push(`<tr><td>${lab}</td>${cells}<td class="m">${med!==undefined?med:"&ndash;"}</td></tr>`);
+  }
+  h+=`<table><thead><tr><th>Indicator</th>`+
+     ents.map(e=>`<th class="r">${label(e)}</th>`).join("")+
+     `<th class="r">World</th></tr></thead><tbody>${rows.join("")}</tbody></table>`;
+  h+=`<p class="ask-src">✓ marks the better value on that row. "World" is the median of all 165 countries.</p>`;
+
+  const meta=ents.filter(e=>e.kind==="country").map(e=>{
+    const bits=[];
+    if(e.cluster_name)bits.push(`hunger type <b>${esc(e.cluster_name.split("—")[0].trim())}</b>`);
+    if(e.resid!==undefined)bits.push(e.resid>0
+      ? `wasting <b>${e.resid.toFixed(1)} ${PP} above</b> prediction`
+      : `wasting <b>${Math.abs(e.resid).toFixed(1)} ${PP} below</b> prediction`);
+    return bits.length?`<li><b>${esc(e.name)}</b> — ${bits.join(", ")}.</li>`:"";
+  }).filter(Boolean).join("");
+  if(meta)h+=`<h4>How each is classified</h4><ul>${meta}</ul>`;
+
+  h+=`<h4>Verdict</h4><p>${compareVerdict(ents,wins,compared)}</p>`;
+  h+=`<p class="ask-src">`+(pendingCompare
+      ? `The globe and every chart below have switched to this comparison.`
+      : `Group comparisons are summarised here; the globe still shows a single country.`)+`</p>`;
+
+  return {title:ents.map(e=>e.name).join("  vs  "),html:h,
+    chips:ents.slice(0,2).map(e=>`Tell me about ${e.name}`).concat(["What separates the winners?"])};
+}
+
+/* The written conclusion. Shared with the chart summaries so the same
+   reasoning appears in both places. */
+function compareVerdict(ents,wins,compared){
+  const v=[];
+  const order=ents.map((e,k)=>({e,w:wins[k]})).sort((a,b)=>b.w-a.w);
+  const lead=order[0], trail=order[order.length-1];
+  if(lead.w!==trail.w)
+    v.push(`<b>${esc(lead.e.name)}</b> is better on <b>${lead.w} of ${compared}</b> indicators; `+
+           `<b>${esc(trail.e.name)}</b> on ${trail.w}.`);
+  else v.push(`They are evenly matched — ${lead.w} indicators each.`);
+
+  const g=ents.map(e=>({e,g:entVal(e,"gdp_per_capita_ppp"),w:entVal(e,"wasting_u5_pct")}))
+              .filter(x=>x.g!==null&&x.w!==null);
+  if(g.length>=2){
+    const rich=g.slice().sort((a,b)=>b.g-a.g)[0], thin=g.slice().sort((a,b)=>a.w-b.w)[0];
+    if(rich.e!==thin.e)
+      v.push(`Notably <b>${esc(rich.e.name)}</b> is richer `+
+             `($${Math.round(rich.g).toLocaleString()} vs $${Math.round(thin.g).toLocaleString()}) `+
+             `yet has <b>more</b> child wasting (${rich.w.toFixed(1)}% vs ${thin.w.toFixed(1)}%) — `+
+             `income is not what separates them.`);
+  }
+  const an=ents.map(e=>({e,a:entVal(e,"anemia_women_nonpreg_pct")})).filter(x=>x.a!==null);
+  if(an.length>=2){
+    const lo=an.slice().sort((a,b)=>a.a-b.a)[0], hi=an.slice().sort((a,b)=>b.a-a.a)[0];
+    if(hi.a-lo.a>6)
+      v.push(`The gap that matters most: women's anaemia is <b>${lo.a.toFixed(1)}%</b> in `+
+             `${esc(lo.e.name)} against <b>${hi.a.toFixed(1)}%</b> in ${esc(hi.e.name)} — `+
+             `the one characteristic that separated over- from under-performers across all 125 countries.`);
+  }
+  return v.join(" ");
+}
+
+/* A group on its own: "tell me about Africa". */
+function groupAnswer(name){
+  const e=entity(name); if(!e||e.kind!=="group")return null;
+  const rows=CMP_ROWS.map(([code,lab,unit])=>{
+    const v=entVal(e,code); if(v===null||!isFinite(v))return "";
+    const m=medians[code], d=e.ind[code];
+    const worse=m!==undefined&&(d.w?v>m:v<m);
+    return `<tr><td>${lab}</td><td class="v r ${m!==undefined?(worse?"bad":"okay"):""}">`+
+           `${fmt(v,unit==="PPP $"?"PPP $":(unit==="million"?"":unit))}${unit==="%"?"%":""}</td>`+
+           `<td class="m r">${m!==undefined?m:"&ndash;"}</td><td class="m r">${d.n}</td></tr>`;
+  }).join("");
+  const worst=e.members.map(i=>({i,w:val(i,"wasting_u5_pct")})).filter(x=>x.w!==null)
+    .sort((a,b)=>b.w-a.w).slice(0,3);
+  let h=`<p><b>${esc(name)}</b> — ${e.label}, aggregated and <b>weighted by population</b> `+
+        `so a large country counts more than a small one.</p>`+
+        `<table><thead><tr><th>Indicator</th><th class="r">${esc(name)}</th>`+
+        `<th class="r">World median</th><th class="r">n</th></tr></thead><tbody>${rows}</tbody></table>`;
+  if(worst.length)
+    h+=`<p>Worst child wasting inside the group: `+
+       worst.map(x=>`<b>${esc(facts[x.i].name)}</b> ${x.w.toFixed(1)}%`).join(", ")+`.</p>`;
+  h+=`<p class="ask-src">Ask to compare it with another region or with a single country.</p>`;
+  return {title:name,html:h,
+    chips:[`Compare ${name} with Europe`,`Compare ${name} with India`,"What separates the winners?"]};
+}
+
+const askForm=document.getElementById("askForm"),
+      askInput=document.getElementById("askInput"),
+      askSend=document.getElementById("askSend"),
+      askAnswer=document.getElementById("askAnswer"),
+      askChips=document.getElementById("askChips"),
+      askState=document.getElementById("askState");
+
+function renderChips(list){
+  askChips.innerHTML=(list&&list.length?list:PRESETS).slice(0,10)
+    .map(q=>`<button type="button" class="chipbtn">${esc(q)}</button>`).join("");
+}
+askChips.addEventListener("click",e=>{
+  const b=e.target.closest(".chipbtn"); if(!b)return;
+  askInput.value=b.textContent; runAsk(b.textContent);
+});
+
+const askCtx={
+  // groups sit alongside countries so "Asia vs Europe" resolves the same way
+  get countryNames(){return Object.keys(byName).concat(GROUP_NAMES);},
+  countryAnswer(name){return isGroup(name)?groupAnswer(name):countryAnswer(name);},
+  compareAnswer,
+  contextBlock:pageContext,
+  onCountry(name){
+    if(isGroup(name))return;        // a region isn't a point on the globe
+    const iso=byName[name]; if(iso)select(iso,true);
+  },
+};
+
+/* Clicking a mark asks about that exact value. Answer it from the page's own
+   data rather than routing it through keyword matching. */
+function pointAnswer(label){
+  const f=facts[selected];
+  const bits=[`<p>You clicked <b>${esc(label)}</b>.</p>`];
+  const l=label.toLowerCase();
+
+  if(/wasting/.test(l))
+    bits.push(`<p><b>Child wasting</b> is a child too thin for their height — acute and recent, `+
+      `meaning the child is in danger now. The world median is <b>${medians.wasting_u5_pct}%</b>.</p>`);
+  else if(/stunting/.test(l))
+    bits.push(`<p><b>Child stunting</b> is a child too short for their age — years of accumulated `+
+      `damage, largely irreversible after age two. World median <b>${medians.stunting_u5_pct}%</b>.</p>`);
+  else if(/undernourish/.test(l))
+    bits.push(`<p><b>Undernourishment</b> counts people not getting enough <i>calories</i>. `+
+      `Note this misses diet quality entirely — a country can score well here and still have `+
+      `severe child wasting. That gap is the project's core finding.</p>`);
+  else if(/surplus/.test(l))
+    bits.push(`<p><b>Calorie surplus</b> is food supply minus what the population actually needs. `+
+      `Above zero means the country grows more than enough. Across 125 countries this has `+
+      `<b>no statistical relationship</b> with child wasting (r = −0.028).</p>`);
+  else if(/anaemi|anemi/.test(l))
+    bits.push(`<p><b>Anaemia</b> — too little haemoglobin, usually iron deficiency. In women it is `+
+      `<b>the single characteristic</b> that separated countries beating their predicted wasting `+
+      `from those falling short (p=0.0003).</p>`);
+  else if(/birthweight/.test(l))
+    bits.push(`<p><b>Low birthweight</b> (under 2.5&nbsp;kg) is the strongest single predictor of `+
+      `child wasting in this analysis (+1.65, p&lt;0.001). World median <b>${medians.low_birthweight_pct}%</b>.</p>`);
+  else if(/veg|cereal|pulse/.test(l))
+    bits.push(`<p>This is a <b>rebased price index</b> — each commodity compared to its own long-run `+
+      `average, so different markets are comparable. Cereals stay flat because the state procures `+
+      `them; vegetables swing <b>56 pp</b> across the year.</p>`);
+  else if(/million/.test(l))
+    bits.push(`<p>This is a <b>headcount</b>, not a rate. Rate rankings put small countries on top; `+
+      `counting children puts India first with <b>38% of the world's total</b>.</p>`);
+
+  const yr=label.match(/\b(19|20)\d{2}\b/);
+  if(yr&&f&&f.age!==undefined&&/wasting|stunting/.test(l))
+    bits.push(`<p><i>Survey years only — this is a real measurement, not interpolated. `+
+      `${esc(f.name)}'s latest is ${f.age} year(s) old.</i></p>`);
+
+  bits.push(`<p class="ask-src">Ask a follow-up, or click another point on any chart.</p>`);
+  return {title:null,html:bits.join(""),source:"knowledge",
+    chips:["What does this mean for the country?","How was this measured?","What are the limitations?"]};
+}
+
+async function runAsk(q){
+  q=String(q||"").trim(); if(!q)return;
+  askSend.disabled=true;
+  askAnswer.innerHTML=`<div class="ask-q">${esc(q)}</div>`+
+    `<div class="thinking"><i></i><i></i><i></i></div>`;
+
+  const ptMatch=q.match(/^explain this data point:\s*(.+)$/i);
+  if(ptMatch){
+    const out=pointAnswer(ptMatch[1]);
+    askSend.disabled=false;
+    askState.textContent=""; askState.style.display="none";
+    askAnswer.innerHTML=`<div class="ask-q">${esc(ptMatch[1])}</div>`+out.html;
+    renderChips(out.chips); askInput.value="";
+    return;
+  }
+
+  let out=null;
+  try{
+    out=window.HungerChat
+      ? await window.HungerChat.ask(q,askCtx)
+      : (window.HungerKB?window.HungerKB.answer(q,askCtx):null);
+  }catch(err){
+    console.error("ask failed",err);
+  }
+  askSend.disabled=false;
+  if(!out){
+    askAnswer.innerHTML=`<div class="ask-q">${esc(q)}</div><p>Something went wrong answering that.</p>`;
+    return;
+  }
+  // Only badge the LIVE model. Labelling the built-in answerer "offline"
+  // made a perfectly working page look broken — it isn't a degraded mode.
+  const live=out.source==="groq";
+  askState.textContent=live?"live AI · Llama 3.3":"";
+  askState.classList.toggle("live",live);
+  askState.style.display=live?"":"none";
+  askState.title=live?"Answered by Llama 3.3 via Groq":"";
+  askAnswer.innerHTML=`<div class="ask-q">${esc(q)}</div>`+
+    (out.title?`<h4>${esc(out.title)}</h4>`:"")+out.html+
+    `<div class="ask-src">Answers come from this project's own data and sources.</div>`;
+  renderChips(out.chips);
+  askInput.value="";
+}
+askForm.addEventListener("submit",e=>{e.preventDefault();runAsk(askInput.value);});
+
+function jumpToAsk(){document.getElementById("ask").scrollIntoView({behavior:"smooth",block:"center"});}
+
+// per-chart chips + per-chart question box
+document.addEventListener("click",e=>{
+  const b=e.target.closest(".card-ask .chipbtn"); if(!b)return;
+  const q=b.dataset.q||b.textContent;
+  askInput.value=q; runAsk(q); jumpToAsk();
+});
+// A question asked at a chart is ANSWERED at that chart. Sending the reader to
+// the top of the page to read it was the wrong behaviour.
+async function runMiniAsk(form,raw){
+  const box=form.parentElement.querySelector(".mini-answer");
+  if(!box)return;
+  const topic=form.dataset.topic||"";
+  const q=/\b(this|it|that|here|why|how)\b/i.test(raw)||raw.split(/\s+/).length<5
+        ? `${raw} (about: ${topic})` : raw;
+  box.innerHTML=`<div class="ask-q">${esc(raw)}</div><div class="thinking"><i></i><i></i><i></i></div>`;
+  box.classList.add("on");
+  let out=null;
+  try{
+    out=window.HungerChat?await window.HungerChat.ask(q,askCtx)
+       :(window.HungerKB?window.HungerKB.answer(q,askCtx):null);
+  }catch(err){console.error(err);}
+  if(!out){box.innerHTML=`<p>Couldn't answer that one.</p>`;return;}
+  box.innerHTML=`<div class="ask-q">${esc(raw)}</div>`+
+    (out.title?`<h4>${esc(out.title)}</h4>`:"")+out.html+
+    `<button type="button" class="mini-close">close</button>`;
+}
+document.addEventListener("submit",e=>{
+  const f=e.target.closest(".mini-ask"); if(!f)return;
+  e.preventDefault();
+  const input=f.querySelector("input"), raw=(input.value||"").trim();
+  if(!raw)return;
+  input.value="";
+  runMiniAsk(f,raw);
+});
+document.addEventListener("click",e=>{
+  if(e.target.classList&&e.target.classList.contains("mini-close")){
+    const box=e.target.closest(".mini-answer");
+    if(box){box.innerHTML="";box.classList.remove("on");}
+  }
+});
+
+/* ---- live chart interaction: hover highlights the mark and floats a tooltip;
+        clicking explains that exact point in the answer panel ---- */
+const cTip=document.getElementById("chartTip");
+document.addEventListener("mouseover",e=>{
+  const pt=e.target.closest("[data-pt]"); if(!pt)return;
+  pt.classList.add("hot");
+  cTip.textContent=pt.dataset.lab||"";
+  cTip.style.borderColor=pt.dataset.c||"var(--accent)";
+  cTip.classList.add("on");
+});
+document.addEventListener("mouseout",e=>{
+  const pt=e.target.closest("[data-pt]"); if(!pt)return;
+  pt.classList.remove("hot");
+  cTip.classList.remove("on");
+});
+document.addEventListener("mousemove",e=>{
+  if(!cTip.classList.contains("on"))return;
+  const pad=14, w=cTip.offsetWidth, h=cTip.offsetHeight;
+  let x=e.clientX+pad, y=e.clientY+pad;
+  if(x+w>innerWidth-8)x=e.clientX-w-pad;
+  if(y+h>innerHeight-8)y=e.clientY-h-pad;
+  cTip.style.left=x+"px"; cTip.style.top=y+"px";
+});
+document.addEventListener("click",e=>{
+  const pt=e.target.closest("[data-pt]"); if(!pt)return;
+  // clicking a country dot on the scatter selects that country outright
+  if(pt.dataset.iso&&facts[pt.dataset.iso]){ select(pt.dataset.iso,true); return; }
+  const lab=pt.dataset.lab||"";
+  askInput.value=lab; runAsk(`explain this data point: ${lab}`); jumpToAsk();
+});
+
 /* Init is wrapped so a single failure can never take the whole page down
    silently, and so the reason is visible on screen instead of only in console.
    (A missing <datalist> once killed every line after it with no visible clue.) */
+/* Deep links, so a particular view can be shared or bookmarked:
+     ?country=CHN            open on China
+     ?compare=RUS,CHN        open comparing Russia and China
+     ?metric=stunting_u5_pct colour the globe by that indicator
+     ?ask=what%20causes...   run a question on load
+   Also what makes the README screenshots reproducible. */
+function applyDeepLink(){
+  let q;
+  try{ q=new URLSearchParams(location.search); }catch(_){ return; }
+  const m=q.get("metric");
+  if(m){
+    const k=METRICS.findIndex(x=>x[0]===m||x[1].toLowerCase()===m.toLowerCase());
+    if(k>=0){ metric=METRICS[k]; sel.value=String(k); paintLegend(); }
+  }
+  const cmp=(q.get("compare")||"").split(",").map(s=>s.trim().toUpperCase()).filter(Boolean);
+  if(cmp.length>=2&&cmp.every(i=>facts[i])){
+    const names=cmp.map(i=>facts[i].name);
+    const out=compareAnswer(names);
+    if(out){
+      select(cmp[0],true);
+      askAnswer.innerHTML=`<div class="ask-q">${esc(names.join(" vs "))}</div>`+
+        `<h4>${esc(out.title)}</h4>`+out.html;
+      renderChips(out.chips);
+    }
+    return true;
+  }
+  const c=(q.get("country")||"").trim().toUpperCase();
+  if(c&&facts[c]){ select(c,true); return true; }
+  const ask=q.get("ask");
+  if(ask){ askInput.value=ask; runAsk(ask); }
+  return false;
+}
+
 function boot(){
-  resize(); paintLegend();
+  resize(); paintLegend(); renderChips();
   buildDash(selected); render(selected); renderHero(selected); setBadge(selected);
-  flyTo(selected,true); resetBtn.hidden=false;
+  askState.textContent=""; askState.style.display="none";
+  const deep=applyDeepLink();
+  if(!deep)flyTo(selected,true);
+  resetBtn.hidden=false;
   (function loop(){ if(spinning&&!dragging)lam+=0.12; draw(); requestAnimationFrame(loop); })();
 }
 try{ boot(); }

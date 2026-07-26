@@ -128,6 +128,17 @@ def build_country_dim() -> pd.DataFrame:
         }
     )[["iso3", "iso2", "country_name", "region", "income_group", "capital", "lon", "lat"]]
 
+    # DQ #9: the World Bank API returns some region names with trailing
+    # whitespace ('Sub-Saharan Africa ', 'Latin America & Caribbean ') while
+    # others have none. Any grouping or join on the raw string silently misses
+    # those regions entirely, so strip every text field here.
+    for col in ("country_name", "region", "income_group", "capital"):
+        before = dim[col].astype(str)
+        dim[col] = before.str.strip()
+        n = int((before != dim[col]).sum())
+        if n:
+            print(f"  stripped whitespace from {n} values in '{col}'")
+
     dim["is_aggregate"] = dim["region"] == "Aggregates"
     dim["lat"] = pd.to_numeric(dim["lat"], errors="coerce")
     dim["lon"] = pd.to_numeric(dim["lon"], errors="coerce")

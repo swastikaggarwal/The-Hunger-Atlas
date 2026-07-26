@@ -22,8 +22,12 @@ const html = fs.readFileSync(FILE, "utf8");
 const realIds = new Set([...html.matchAll(/\sid="([^"]+)"/g)].map(m => m[1]));
 const payload = html.match(/<script id="payload" type="application\/json">([\s\S]*?)<\/script>/)[1];
 const DATA = JSON.parse(payload);
-const after = html.slice(html.indexOf('</script>', html.indexOf('id="payload"')));
-const code = after.match(/<script>([\s\S]*?)<\/script>/)[1];
+const grab = (id) => {
+  const m = html.match(new RegExp(`<script id="${id}"[^>]*>([\\s\\S]*?)<\\/script>`));
+  if (!m) { console.error(`FAIL: <script id="${id}"> not found`); process.exit(1); }
+  return m[1];
+};
+const kbCode = grab("kb"), chatCode = grab("chatjs"), code = grab("atlas");
 
 // ---------------------------------------------------------------- DOM shim
 const els = {}, listeners = {};
@@ -57,15 +61,22 @@ const document = {
 };
 let raf = 0;
 const sandbox = {
-  document, console: { log: noop, error: console.error, warn: noop },
+  document, console: { log: noop, error: console.error, warn: noop, info: noop },
   JSON, Math, Object, Array, String, Number, Boolean, Date, Set, Map, Proxy, isNaN, parseFloat, parseInt, RegExp,
+  Promise, Error, encodeURIComponent, decodeURIComponent,
   performance: { now: () => 0 }, devicePixelRatio: 1,
   matchMedia: () => ({ matches: false, addEventListener: noop }),
   requestAnimationFrame: (fn) => { if (raf++ < 2) fn(0); return raf; },
-  addEventListener: noop, setTimeout: noop, clearTimeout: noop,
+  addEventListener: noop,
+  setTimeout: (fn) => { if (typeof fn === "function") fn(); return 0; },
+  clearTimeout: noop,
+  fetch: () => Promise.reject(new Error("no backend")),
+  AbortController: class { constructor() { this.signal = {}; } abort() {} },
 };
 sandbox.window = sandbox; sandbox.globalThis = sandbox;
 vm.createContext(sandbox);
+new vm.Script(kbCode, { filename: "knowledge.js" }).runInContext(sandbox, { timeout: 30000 });
+new vm.Script(chatCode, { filename: "chat.js" }).runInContext(sandbox, { timeout: 30000 });
 new vm.Script(code, { filename: "atlas.js" }).runInContext(sandbox, { timeout: 30000 });
 
 // ---------------------------------------------------------------- helpers
