@@ -1,5 +1,16 @@
 # Deploy — same stack as the portfolio
 
+> ## ✅ This project is already deployed
+>
+> **Live:** https://the-hunger-atlas.vercel.app
+> **AI:** Llama 3.3 via Groq, answering from `knowledge/hunger-atlas.md`
+> **Cost:** ₹0 — Groq free tier + Vercel Hobby
+> **Auto-deploy:** every push to `main` on
+> [github.com/swastikaggarwal/The-Hunger-Atlas](https://github.com/swastikaggarwal/The-Hunger-Atlas)
+>
+> The rest of this file is the walkthrough for deploying your own copy, or for
+> re-doing any step.
+
 ```
 hunger-atlas-site/
   index.html                  the whole page, self-contained (743 KB)

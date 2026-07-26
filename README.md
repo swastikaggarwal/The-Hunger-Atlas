@@ -6,12 +6,27 @@ An end-to-end data analytics project — **987,000 records**, **five public sour
 **165 countries**, SQL Server, Python, Power BI, and an interactive website with an
 AI that answers questions about its own findings.
 
+## ### 🌍 &nbsp;[**Open the live site → the-hunger-atlas.vercel.app**](https://the-hunger-atlas.vercel.app)
+
+[![Live site](https://img.shields.io/badge/Live-the--hunger--atlas.vercel.app-000000?logo=vercel&logoColor=white)](https://the-hunger-atlas.vercel.app)
+[![AI](https://img.shields.io/badge/AI-Llama%203.3%20via%20Groq-F55036?logo=meta&logoColor=white)](https://console.groq.com)
 [![Made with Python](https://img.shields.io/badge/Python-3.14-3776AB?logo=python&logoColor=white)](https://python.org)
 [![SQL Server](https://img.shields.io/badge/SQL%20Server-2022-CC2927?logo=microsoftsqlserver&logoColor=white)](https://www.microsoft.com/sql-server)
 [![Power BI](https://img.shields.io/badge/Power%20BI-F2C811?logo=powerbi&logoColor=black)](https://powerbi.microsoft.com)
 [![Licence: MIT](https://img.shields.io/badge/Licence-MIT-blue.svg)](LICENSE)
 
-![The Hunger Atlas](docs/images/01-overview.png)
+[![The Hunger Atlas](docs/images/01-overview.png)](https://the-hunger-atlas.vercel.app)
+
+### Try it straight away
+
+| Link | What it shows |
+|---|---|
+| [**Open on India**](https://the-hunger-atlas.vercel.app/?country=IND) | The country with 38% of the world's wasted children |
+| [**Russia vs China**](https://the-hunger-atlas.vercel.app/?compare=RUS,CHN) | Side-by-side comparison with a written verdict |
+| [**India vs Bangladesh**](https://the-hunger-atlas.vercel.app/?compare=IND,BGD) | The poorer country wins — and the page says why |
+| [**Globe by women's anaemia**](https://the-hunger-atlas.vercel.app/?metric=anemia_women_nonpreg_pct) | The single strongest separator in the analysis |
+| [**Ask it something**](https://the-hunger-atlas.vercel.app/?ask=why%20doesn%27t%20growing%20more%20food%20help) | *"Why doesn't growing more food help?"* |
+| [**Public JSON API**](https://the-hunger-atlas.vercel.app/data/processed/globe_data.json) | 165 countries, CORS-enabled |
 
 ---
 
@@ -691,8 +706,23 @@ node train_knowledge.js
 
 Everything except `build_sql.py` and `run_sql_analysis.py` runs without SQL Server.
 
-### Deploying the AI
-See **[DEPLOY.md](DEPLOY.md)** — free Groq key, push, set `GROQ_API_KEY` on Vercel. ~10 min, ₹0.
+### Deployment
+
+Already live at **[the-hunger-atlas.vercel.app](https://the-hunger-atlas.vercel.app)** —
+Vercel Hobby tier, with `api/chat.js` running as a serverless function and `GROQ_API_KEY`
+held as an environment variable. Every push to `main` redeploys automatically.
+
+Verified end to end:
+
+```
+site          200 · 791,260 bytes · charset ok · no encoding corruption
+data endpoint 200 · 626,005 bytes · CORS-enabled
+AI backend    200 · llama-3.3-70b-versatile responding from knowledge/hunger-atlas.md
+```
+
+Total running cost: **₹0** — Groq free tier plus Vercel Hobby.
+
+To deploy your own copy, see **[DEPLOY.md](DEPLOY.md)**.
 
 ---
 
