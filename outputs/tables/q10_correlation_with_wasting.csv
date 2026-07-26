@@ -1,0 +1,13 @@
+driver,n,pearson_r_with_wasting
+sanitation_pct,67,-0.653
+surplus_kcal,47,-0.627
+low_birthweight_pct,130,0.621
+female_literacy_pct,117,-0.496
+cereal_share_pct,35,0.469
+animal_protein_share,35,-0.456
+consumption_ineq_cv,60,0.441
+gdp_per_capita,153,-0.388
+poverty_pct,117,0.374
+conflict_per_100k,161,0.075
+gini,117,-0.044
+food_production_idx,43,-0.028

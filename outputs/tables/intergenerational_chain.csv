@@ -1,0 +1,8 @@
+link,n,pearson_r
+teen pregnancy -> maternal anaemia,154,0.637
+maternal anaemia -> low birthweight,124,0.517
+low birthweight -> child wasting,130,0.622
+low birthweight -> child stunting,129,0.598
+child anaemia -> child wasting,158,0.551
+women anaemic -> children anaemic,157,0.817
+child marriage -> low birthweight,75,0.512

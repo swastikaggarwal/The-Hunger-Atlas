@@ -1,0 +1,13 @@
+indicator_code,category,total_rows,measured_rows,carried_forward_rows,avg_age_yrs,max_age_yrs
+exclusive_breastfeeding_pct,Child Nutrition,2563,564,1999,2.21,6.0
+underweight_u5_pct,Child Nutrition,2962,826,2136,2.02,6.0
+wasting_u5_pct,Child Nutrition,2998,850,2148,1.99,6.0
+stunting_u5_pct,Child Nutrition,2992,851,2141,1.98,6.0
+female_literacy_pct,WASH & Education,2770,934,1836,1.85,6.0
+births_attended_skilled_pct,WASH & Education,4481,2244,2237,1.42,6.0
+poverty_215_pct,Economic,3527,1862,1665,1.28,6.0
+gini_index,Economic,3527,1862,1665,1.28,6.0
+female_lower_sec_educ_pct,WASH & Education,3416,1785,1631,1.23,6.0
+anemia_children_pct,Micronutrient,4940,3800,1140,0.81,6.0
+low_birthweight_pct,Child Nutrition,4030,3255,775,0.58,5.0
+anemia_women_nonpreg_pct,Micronutrient,4992,4608,384,0.12,2.0

@@ -1,0 +1,982 @@
+<title>The Hunger Atlas — why the world is solving the wrong problem</title>
+<style>
+  :root {
+    color-scheme: light;
+    --ocean:#071320; --ocean-lit:#12283c; --land-null:#334455;
+
+    --bg:#e7ebf0; --panel:#ffffff; --panel-2:#f2f5f8; --inset:#edf1f5;
+    --ink:#080e15; --ink-2:#3b4854; --ink-3:#6f7d8a;
+    --rule:#ccd5de; --rule-2:#e3e9ef;
+    --accent:#00707f; --accent-2:#00919f; --accent-soft:rgba(0,112,127,.12);
+    --good:#0a7a2f; --warn:#a5680b; --crit:#c0271c;
+    --s1:#d9401f; --s2:#0e6ba8; --s3:#a8790c;
+    --mono:ui-monospace,"Cascadia Mono","Cascadia Code",Consolas,"SF Mono",Menlo,monospace;
+    --sans:system-ui,-apple-system,"Segoe UI",sans-serif;
+  }
+  @media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])){
+    color-scheme:dark;
+    --bg:#04080d; --panel:#0b1219; --panel-2:#111a23; --inset:#0e1720;
+    --ink:#f2f7fb; --ink-2:#a9b8c4; --ink-3:#6f7f8c;
+    --rule:#1f2c38; --rule-2:#17222c;
+    --accent:#2dd3e8; --accent-2:#5fe4f4; --accent-soft:rgba(45,211,232,.15);
+    --good:#3ad066; --warn:#f0b429; --crit:#ff5c4d;
+    --s1:#ff6a45; --s2:#4aa8e0; --s3:#e0b040;
+  }}
+  :root[data-theme="dark"]{
+    color-scheme:dark;
+    --bg:#04080d; --panel:#0b1219; --panel-2:#111a23; --inset:#0e1720;
+    --ink:#f2f7fb; --ink-2:#a9b8c4; --ink-3:#6f7f8c;
+    --rule:#1f2c38; --rule-2:#17222c;
+    --accent:#2dd3e8; --accent-2:#5fe4f4; --accent-soft:rgba(45,211,232,.15);
+    --good:#3ad066; --warn:#f0b429; --crit:#ff5c4d;
+    --s1:#ff6a45; --s2:#4aa8e0; --s3:#e0b040;
+  }
+
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.5;-webkit-font-smoothing:antialiased}
+  h1,h2,h3{text-wrap:balance;margin:0}
+  .eyebrow{font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-3)}
+  .num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+  svg{display:block;max-width:100%}
+
+  /* ---------- masthead + thesis ---------- */
+  .top{padding:26px 30px 0;max-width:1560px;margin:0 auto}
+  .top h1{font-size:27px;font-weight:660;letter-spacing:-.022em}
+  .top .tag{color:var(--ink-2);font-size:14.5px;margin-top:5px;max-width:66ch}
+  .thesis{
+    margin:22px 0 0;padding:20px 22px;border:1px solid var(--rule);border-radius:4px;
+    background:var(--panel);display:grid;gap:18px;
+    grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);
+  }
+  @media(max-width:860px){.thesis{grid-template-columns:1fr}}
+  .thesis .claim{font-size:17px;line-height:1.45;font-weight:520;letter-spacing:-.01em}
+  .thesis .claim em{font-style:normal;color:var(--crit);font-weight:640}
+  .thesis .sub{color:var(--ink-2);font-size:13.5px;margin-top:9px}
+  .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .kpi{background:var(--inset);border:1px solid var(--rule-2);border-radius:3px;padding:11px 12px}
+  .kpi .v{font-family:var(--mono);font-size:23px;font-weight:640;letter-spacing:-.02em;line-height:1.1}
+  .kpi .l{font-size:11.5px;color:var(--ink-2);margin-top:4px;line-height:1.35}
+
+  /* ---------- glossary ---------- */
+  .glossary{margin-top:12px;border:1px solid var(--rule);border-radius:6px;background:var(--panel);
+    padding:0 18px;overflow:hidden}
+  .glossary summary{cursor:pointer;list-style:none;padding:13px 0;font-size:13.5px;font-weight:560;
+    display:flex;align-items:center;gap:9px;color:var(--ink)}
+  .glossary summary::-webkit-details-marker{display:none}
+  .glossary summary b{flex:0 0 auto;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;
+    background:var(--accent);color:var(--panel);font-size:12px;font-weight:700}
+  .glossary summary span{color:var(--ink-3);font-size:11.5px;font-family:var(--mono);margin-left:auto}
+  .glossary[open] summary{border-bottom:1px solid var(--rule);margin-bottom:14px}
+  .glossary[open] summary span::before{content:"tap to close"}
+  .glossary[open] summary span{font-size:0}
+  .glossary[open] summary span::before{font-size:11.5px}
+  .gl-grid{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));padding-bottom:6px}
+  .gl-group h4{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--ink-3);font-weight:500;margin-bottom:9px;padding-bottom:6px;border-bottom:1px solid var(--rule-2)}
+  .gl-group dl{margin:0}
+  .gl-group dt{font-family:var(--mono);font-size:12.5px;font-weight:650;color:var(--accent);margin-top:11px}
+  .gl-group dt:first-child{margin-top:0}
+  .gl-group dt i{font-style:normal;font-family:var(--sans);font-weight:400;color:var(--ink-3);font-size:11.5px}
+  .gl-group dd{margin:3px 0 0;font-size:12.5px;color:var(--ink-2);line-height:1.5}
+  .gl-group dd b{color:var(--ink)}
+  .gl-foot{margin:16px 0 16px;padding-top:12px;border-top:1px solid var(--rule-2);
+    font-size:12.5px;color:var(--ink-2)}
+  .gl-foot b{color:var(--ink)}
+  /* inline unit hint - hovering explains it without leaving the sentence */
+  abbr.u{text-decoration:none;border-bottom:1.5px dotted var(--ink-3);cursor:help}
+
+  /* ---------- atlas ---------- */
+  .atlas{
+    max-width:1720px;margin:22px auto 0;padding:0 30px;
+    display:grid;gap:20px;grid-template-columns:minmax(0,1.62fr) minmax(0,1fr);
+    align-items:start;
+  }
+  @media(max-width:1180px){.atlas{grid-template-columns:1fr}}
+
+  .globe-card{position:relative;border:1px solid var(--rule);border-radius:6px;overflow:hidden;
+    background:radial-gradient(ellipse at 50% 42%,#0f2136 0%,#04080e 76%);
+    min-height:780px;display:flex;align-items:center;justify-content:center}
+  @media(max-width:1180px){.globe-card{min-height:620px}}
+  canvas{display:block;cursor:grab;touch-action:none}
+  canvas.dragging{cursor:grabbing}
+
+  .bar{position:absolute;top:0;left:0;right:0;display:flex;flex-wrap:wrap;gap:9px;align-items:center;
+    padding:14px 16px;background:linear-gradient(180deg,rgba(4,8,14,.95) 30%,rgba(4,8,14,0));z-index:4}
+  input[type="search"],select,button{font-family:var(--sans);font-size:13.5px;font-weight:550;
+    background:#12202e;color:#f2f7fb;border:1.5px solid #2c4257;
+    border-radius:4px;padding:9px 12px;transition:border-color .14s,background .14s}
+  select{cursor:pointer;padding-right:8px}
+  select option{background:#12202e;color:#f2f7fb}
+  input[type="search"]::placeholder{color:#8299ad}
+  button{cursor:pointer;background:var(--accent-2);border-color:var(--accent-2);color:#04121a;font-weight:650}
+  button:hover{background:#7ceffc;border-color:#7ceffc}
+  select:hover,input:hover{border-color:var(--accent-2);background:#17293a}
+  button[hidden]{display:none}
+  :focus-visible{outline:2.5px solid var(--accent-2);outline-offset:2px}
+
+  .legend{position:absolute;left:16px;bottom:16px;background:rgba(4,8,14,.9);
+    border:1.5px solid #2c4257;border-radius:4px;padding:10px 13px;color:#e8f0f7;backdrop-filter:blur(4px)}
+  .legend .eyebrow{color:#8fa6ba}
+  .ramp{display:flex;margin:6px 0 4px}.ramp i{width:26px;height:11px;display:block}
+  .ramp-labels{display:flex;justify-content:space-between;font-size:10.5px;font-family:var(--mono);color:#b9cad8}
+  .tip{position:absolute;pointer-events:none;z-index:9;background:#0b1219;color:#f2f7fb;
+    border:1.5px solid var(--accent-2);border-radius:4px;padding:7px 10px;font-size:13px;
+    white-space:nowrap;opacity:0;transition:opacity .12s;box-shadow:0 4px 18px rgba(0,0,0,.55)}
+  .tip.on{opacity:1}.tip b{font-family:var(--mono);color:var(--accent-2)}
+  .hint{position:absolute;right:16px;bottom:16px;color:#7d93a6;font-size:11.5px;font-family:var(--mono)}
+  .nowsel{position:absolute;left:16px;top:64px;z-index:4;display:flex;align-items:center;gap:8px;
+    background:rgba(4,8,14,.88);border:1.5px solid var(--accent-2);border-radius:4px;
+    padding:7px 12px;color:#f2f7fb;font-size:14px;font-weight:620;backdrop-filter:blur(4px)}
+  .nowsel i{width:9px;height:9px;border-radius:50%;background:var(--accent-2);display:block}
+
+  /* ---------- readout ---------- */
+  .readout{border:1px solid var(--rule);border-radius:4px;background:var(--panel);padding:18px 20px 24px}
+  .rhead{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+  .rhead h2{font-size:24px;font-weight:650;letter-spacing:-.022em;margin-top:2px}
+  .chip{display:inline-flex;align-items:center;gap:4px;font-family:var(--mono);font-size:10px;
+    letter-spacing:.06em;padding:3px 6px;border-radius:2px;border:1px solid currentColor;
+    text-transform:uppercase;white-space:nowrap}
+  .chip.good{color:var(--good)}.chip.warn{color:var(--warn)}.chip.crit{color:var(--crit)}
+
+  .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0 4px}
+  @media(max-width:560px){.tiles{grid-template-columns:repeat(2,1fr)}}
+  .tile{background:var(--inset);border:1px solid var(--rule-2);border-radius:3px;padding:9px 10px}
+  .tile .n{font-family:var(--mono);font-size:19px;font-weight:640;letter-spacing:-.02em;line-height:1.15}
+  .tile .k{font-size:10.5px;color:var(--ink-2);margin-top:2px;line-height:1.3}
+  .tile .d{font-family:var(--mono);font-size:10px;margin-top:5px}
+  .tile .d.bad{color:var(--crit)}.tile .d.ok{color:var(--good)}
+
+  .block{margin-top:18px}
+  .block h3{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--ink-3);font-weight:500;padding-bottom:6px;border-bottom:1px solid var(--rule);margin-bottom:10px;
+    display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+  .block h3 span{text-transform:none;letter-spacing:0;font-size:10.5px}
+
+  .insight{display:flex;gap:9px;padding:8px 0;font-size:13px;border-bottom:1px solid var(--rule-2)}
+  .insight:last-child{border-bottom:0}
+  .insight .m{flex:0 0 auto;width:3px;border-radius:2px;background:var(--accent)}
+  .insight.crit .m{background:var(--crit)}.insight.good .m{background:var(--good)}.insight.warn .m{background:var(--warn)}
+  .insight p{margin:0}.insight strong{font-family:var(--mono);font-variant-numeric:tabular-nums}
+  .rec{counter-reset:r;list-style:none;padding:0;margin:0}
+  .rec li{counter-increment:r;position:relative;padding:8px 0 8px 27px;font-size:13px;border-bottom:1px solid var(--rule-2)}
+  .rec li:last-child{border-bottom:0}
+  .rec li::before{content:counter(r);position:absolute;left:0;top:8px;font-family:var(--mono);font-size:10px;
+    color:var(--accent);border:1px solid var(--accent);border-radius:2px;width:18px;height:18px;display:grid;place-items:center}
+
+  /* ---------- global dashboard ---------- */
+  .dash{max-width:1560px;margin:30px auto 0;padding:0 30px 46px}
+  .dash-head{padding:16px 0 14px;border-top:1px solid var(--rule)}
+  .dash-head h2{font-size:20px;font-weight:640;letter-spacing:-.018em}
+  .dash-head p{color:var(--ink-2);font-size:13.5px;margin:5px 0 0;max-width:70ch}
+  .grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(430px,1fr));margin-top:16px}
+  .card{border:1px solid var(--rule);border-radius:6px;background:var(--panel);padding:16px 18px 13px;min-width:0}
+  .card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+  .card h3{font-size:15.5px;font-weight:650;letter-spacing:-.014em}
+  .card .why{color:var(--ink-2);font-size:12.5px;margin:5px 0 11px}
+  .badge{flex:0 0 auto;font-family:var(--mono);font-size:9px;letter-spacing:.13em;text-transform:uppercase;
+    padding:3px 7px;border-radius:3px;font-weight:600;white-space:nowrap}
+  .badge.sel{background:var(--accent-soft);color:var(--accent);border:1px solid var(--accent)}
+  .badge.glob{background:transparent;color:var(--ink-3);border:1px solid var(--rule)}
+  .badge.na{background:transparent;color:var(--warn);border:1px solid var(--warn)}
+  .card .why .nodata{color:var(--warn);font-weight:600}
+  .dash-head b{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;
+    padding:2px 6px;border-radius:3px;font-weight:600}
+  .dash-head b:first-of-type{background:var(--accent-soft);color:var(--accent);border:1px solid var(--accent)}
+  .dash-head b:last-of-type{color:var(--ink-3);border:1px solid var(--rule)}
+  .card .note{color:var(--ink-3);font-size:11.5px;margin-top:8px;padding-top:8px;border-top:1px solid var(--rule-2)}
+  .chart-wrap{overflow-x:auto}
+  .swatch{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;color:var(--ink-2);margin-right:12px}
+  .swatch i{width:9px;height:9px;border-radius:2px;display:block}
+  .legend-row{display:flex;flex-wrap:wrap;margin-bottom:6px}
+
+  footer{max-width:1560px;margin:0 auto;padding:18px 30px 40px;border-top:1px solid var(--rule);
+    color:var(--ink-3);font-size:12px}
+  @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="top">
+  <h1>The Hunger Atlas</h1>
+  <p class="tag">987,000 records from five sources, asking one question: if a country grows enough food, why are its children still starving?</p>
+
+  <div class="thesis">
+    <div>
+      <p class="claim" id="heroClaim"></p>
+      <p class="sub" id="heroSub"></p>
+    </div>
+    <div class="kpis" id="heroKpis"></div>
+  </div>
+
+  <details class="glossary">
+    <summary><b>?</b> What do these terms and units mean? <span>tap to open</span></summary>
+    <div class="gl-grid">
+      <div class="gl-group">
+        <h4>Units you'll see</h4>
+        <dl>
+          <dt>pp <i>percentage points</i></dt>
+          <dd>The plain gap between two percentages. Going from 10% to 15% is a rise of <b>5 pp</b> — not 5%, and not 50%. Used whenever two percentages are subtracted.</dd>
+          <dt>%</dt>
+          <dd>Share out of every 100 people. "18.7% of children are wasted" means roughly 19 in every 100.</dd>
+          <dt>M</dt>
+          <dd>Million people. <b>22.2M</b> = 22,200,000.</dd>
+          <dt>kcal/day</dt>
+          <dd>Kilocalories per person per day — everyday "calories". A typical adult needs about <b>2,300</b>.</dd>
+          <dt>PPP $</dt>
+          <dd>Dollars adjusted for local cost of living, so $1 buys the same amount everywhere. Makes rich and poor countries fairly comparable.</dd>
+          <dt>per 1,000 · per 100k</dt>
+          <dd>A rate per that many people, used when raw counts would be tiny. "26 per 1,000" means 26 out of every thousand.</dd>
+        </dl>
+      </div>
+
+      <div class="gl-group">
+        <h4>What's being measured</h4>
+        <dl>
+          <dt>Wasting</dt>
+          <dd>A child who is <b>too thin for their height</b>. Recent and acute — it means the child is in danger now.</dd>
+          <dt>Stunting</dt>
+          <dd>A child who is <b>too short for their age</b>. Slow damage built up over years, and largely permanent after age two.</dd>
+          <dt>Anaemia</dt>
+          <dd>Too little haemoglobin in the blood — usually iron deficiency. Causes exhaustion, and in pregnancy it produces small babies.</dd>
+          <dt>Low birthweight</dt>
+          <dd>A baby born under <b>2.5 kg</b>. Starts life already behind.</dd>
+          <dt>Undernourishment</dt>
+          <dd>Not getting enough calories to meet daily energy needs. Note this counts <i>calories only</i> — a person can eat enough and still be badly nourished.</dd>
+          <dt>Calorie surplus</dt>
+          <dd>Food supply <b>minus</b> what the population actually needs. Above zero means the country has more food than it requires.</dd>
+        </dl>
+      </div>
+
+      <div class="gl-group">
+        <h4>Statistics terms</h4>
+        <dl>
+          <dt>r <i>correlation</i></dt>
+          <dd>How tightly two things move together, from &minus;1 to +1. <b>0</b> means no relationship at all; <b>+0.8</b> means they rise together closely. Our food-production figure is <b>&minus;0.03</b> — essentially nothing.</dd>
+          <dt>p <i>p-value</i></dt>
+          <dd>The chance a result is a coincidence. <b>p&lt;0.05</b> means under a 1-in-20 chance of being a fluke, so it's treated as real. <b>ns</b> = not significant, meaning it could easily be chance.</dd>
+          <dt>Predicted vs actual</dt>
+          <dd>We estimate what a country's wasting <i>should</i> be given its income, sanitation and birthweight. The gap between that and reality is the <b>unexplained</b> part — the interesting bit.</dd>
+          <dt>World median</dt>
+          <dd>The middle country when all are ranked, so half sit above and half below. More honest than an average, which a few extreme countries can drag around.</dd>
+          <dt>Rebased to 100</dt>
+          <dd>Used on the price charts. Each commodity is compared to <i>its own</i> yearly average, so a market in Bihar and one in Kerala can be read on the same scale. <b>+28%</b> means 28% dearer than that item's normal price.</dd>
+        </dl>
+      </div>
+    </div>
+    <p class="gl-foot">One caveat worth knowing: this analysis shows <b>association</b>, not proof of cause. Two things moving together is strong evidence, but proving one <i>causes</i> the other needs a controlled trial, not a spreadsheet.</p>
+  </details>
+</div>
+
+<div class="atlas">
+  <div class="globe-card" id="gw">
+    <canvas id="globe" width="640" height="640"></canvas>
+    <div class="bar">
+      <input type="search" id="search" placeholder="Search country…" aria-label="Search for a country" list="countries" autocomplete="off">
+      <datalist id="countries"></datalist>
+      <select id="metric" aria-label="Colour the globe by"></select>
+      <button id="spin" aria-pressed="true">Pause</button>
+      <button id="reset" hidden>Reset view</button>
+    </div>
+    <div class="legend">
+      <div class="eyebrow" id="legend-title">Child wasting</div>
+      <div class="ramp" id="ramp"></div>
+      <div class="ramp-labels"><span id="lo">–</span><span id="hi">–</span></div>
+    </div>
+    <div class="nowsel" id="nowsel"><i></i><span>India</span></div>
+    <div class="hint">drag to spin · scroll to zoom · click a country</div>
+    <div class="tip" id="tip"></div>
+  </div>
+  <aside class="readout" id="readout"></aside>
+</div>
+
+<div class="dash">
+  <div class="dash-head">
+    <h2 id="dashTitle">India in context</h2>
+    <p id="dashSub">Charts marked <b>selected</b> follow the country you pick on the globe. Charts marked <b>global</b> stay fixed — they are results from the whole 125-country analysis.</p>
+  </div>
+  <div class="grid" id="dashgrid"></div>
+</div>
+
+<footer>
+  Sources: World Bank WDI · FAOSTAT · Our World in Data (Global Hunger Index, UCDP, EM-DAT) · WFP HungerMap &amp; food prices.
+  Nutrition surveys run every 3–5 years, so each figure carries the year it was measured. Red = worse than the world median.
+  Correlational analysis — strong association, not proof of cause.
+</footer>
+
+<script id="payload" type="application/json">/*__DATA__*/</script>
+<script>
+(() => {
+"use strict";
+const D = JSON.parse(document.getElementById("payload").textContent);
+const {shapes, facts, medians, region_medians, panel_order, dash} = D;
+
+// bold heat ramp: light straw -> deep oxblood. Reads as severity against the
+// cold ocean and never collides with the cyan selection halo.
+// hoverable unit hints, so a reader never meets a unit without an explanation
+const PP='<abbr class="u" title="percentage points — the plain gap between two percentages. 10% to 15% is a rise of 5 pp.">pp</abbr>';
+const KCAL='<abbr class="u" title="kilocalories per person per day — everyday calories. A typical adult needs about 2,300.">kcal/day</abbr>';
+
+const RAMP=["#ffe9ad","#ffc85a","#ff9c2b","#f26a15","#d33a0e","#9c1608"];
+const NULLLAND="#334455";
+const MONTHS=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+
+const METRICS=[
+ ["wasting_u5_pct","Child wasting (%)",[0,20],true],
+ ["stunting_u5_pct","Child stunting (%)",[0,50],true],
+ ["undernourishment_pct","Undernourishment (%)",[0,50],true],
+ ["anemia_children_pct","Children anaemic (%)",[0,70],true],
+ ["anemia_women_nonpreg_pct","Women anaemic (%)",[0,55],true],
+ ["low_birthweight_pct","Low birthweight (%)",[0,28],true],
+ ["under5_mortality_per_1000","Under-5 mortality",[0,100],true],
+ ["wasted_children_millions","Wasted children (m)",[0,22],true],
+ ["gdp_per_capita_ppp","GDP per capita (PPP $)",[0,60000],false],
+];
+
+const canvas=document.getElementById("globe"), ctx=canvas.getContext("2d");
+const tip=document.getElementById("tip"), readout=document.getElementById("readout");
+const resetBtn=document.getElementById("reset"), spinBtn=document.getElementById("spin");
+let metric=METRICS[0];
+let lam=78, phi=14, zoom=1, Rb=290, cx=320, cy=320;
+let spinning=!matchMedia("(prefers-reduced-motion: reduce)").matches;
+let selected="IND", hovered=null;
+let dragging=false, moved=false, lx=0, ly=0;
+const DEG=Math.PI/180;
+const R=()=>Rb*zoom;
+
+function resize(){
+  const w=document.getElementById("gw");
+  const size=Math.max(300,Math.min(w.clientWidth-24,Math.max(500,w.clientHeight-24)));
+  const dpr=Math.min(devicePixelRatio||1,2);
+  canvas.width=size*dpr; canvas.height=size*dpr;
+  canvas.style.width=size+"px"; canvas.style.height=size+"px";
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  cx=size/2; cy=size/2; Rb=size*0.44;
+}
+function project(lon,lat){
+  const l=(lon-lam)*DEG,p=lat*DEG,p0=phi*DEG;
+  const c=Math.sin(p0)*Math.sin(p)+Math.cos(p0)*Math.cos(p)*Math.cos(l);
+  if(c<=0)return null;
+  const r=R();
+  return [cx+r*Math.cos(p)*Math.sin(l), cy-r*(Math.cos(p0)*Math.sin(p)-Math.sin(p0)*Math.cos(p)*Math.cos(l))];
+}
+function unproject(x,y){
+  const r=R(), dx=(x-cx)/r, dy=(cy-y)/r, rho=Math.hypot(dx,dy);
+  if(rho>1)return null;
+  const c=Math.asin(rho), p0=phi*DEG;
+  if(rho===0)return[lam,phi];
+  const lat=Math.asin(Math.cos(c)*Math.sin(p0)+dy*Math.sin(c)*Math.cos(p0)/rho);
+  const lon=lam+Math.atan2(dx*Math.sin(c),rho*Math.cos(c)*Math.cos(p0)-dy*Math.sin(c)*Math.sin(p0))/DEG;
+  return [((lon+540)%360)-180, lat/DEG];
+}
+const val=(iso,c)=>{const f=facts[iso];return f&&f.ind&&f.ind[c]?f.ind[c].v:null;};
+function colorFor(iso){
+  const v=val(iso,metric[0]); if(v===null)return NULLLAND;
+  const[lo,hi]=metric[2]; let t=(v-lo)/(hi-lo); if(!metric[3])t=1-t;
+  return RAMP[Math.floor(Math.max(0,Math.min(.999,t))*RAMP.length)];
+}
+function draw(){
+  const r=R();
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  ctx.save(); ctx.beginPath(); ctx.arc(cx,cy,r,0,6.2832); ctx.clip();
+  const g=ctx.createRadialGradient(cx-r*.3,cy-r*.35,r*.06,cx,cy,r);
+  g.addColorStop(0,"#16283a"); g.addColorStop(1,"#0a1420");
+  ctx.fillStyle=g; ctx.fillRect(cx-r,cy-r,r*2,r*2);
+  ctx.strokeStyle="rgba(120,170,200,.12)"; ctx.lineWidth=.6;
+  for(let la=-60;la<=60;la+=30){ctx.beginPath();let s=false;
+    for(let lo=-180;lo<=180;lo+=3){const p=project(lo,la);if(!p){s=false;continue;}s?ctx.lineTo(p[0],p[1]):(ctx.moveTo(p[0],p[1]),s=true);}ctx.stroke();}
+  for(let lo=-180;lo<180;lo+=30){ctx.beginPath();let s=false;
+    for(let la=-90;la<=90;la+=3){const p=project(lo,la);if(!p){s=false;continue;}s?ctx.lineTo(p[0],p[1]):(ctx.moveTo(p[0],p[1]),s=true);}ctx.stroke();}
+  // pass 1: every country except the selected one
+  for(const iso in shapes){
+    if(iso===selected)continue;
+    const hov=iso===hovered;
+    ctx.fillStyle=colorFor(iso);
+    for(const ring of shapes[iso]){
+      const pts=[]; for(const c of ring){const p=project(c[0],c[1]); if(p)pts.push(p);}
+      if(pts.length<3)continue;
+      ctx.beginPath(); ctx.moveTo(pts[0][0],pts[0][1]);
+      for(let i=1;i<pts.length;i++)ctx.lineTo(pts[i][0],pts[i][1]);
+      ctx.closePath(); ctx.fill();
+      ctx.lineWidth=hov?2:.5;
+      ctx.strokeStyle=hov?"#ffffff":"rgba(4,10,18,.62)";
+      ctx.stroke();
+    }
+  }
+  // pass 2: the selected country last, so its outline is never overdrawn.
+  // Three strokes build a halo -> wide glow, dark separator, bright core.
+  if(shapes[selected]){
+    const paths=[];
+    for(const ring of shapes[selected]){
+      const pts=[]; for(const c of ring){const p=project(c[0],c[1]); if(p)pts.push(p);}
+      if(pts.length>=3)paths.push(pts);
+    }
+    for(const pass of [
+      {w:11,s:"rgba(45,211,232,.30)",fill:false},
+      {w:6, s:"rgba(45,211,232,.55)",fill:false},
+      {w:3.4,s:"#04121a",fill:true},
+      {w:1.8,s:"#7ceffc",fill:false},
+    ]){
+      for(const pts of paths){
+        ctx.beginPath(); ctx.moveTo(pts[0][0],pts[0][1]);
+        for(let i=1;i<pts.length;i++)ctx.lineTo(pts[i][0],pts[i][1]);
+        ctx.closePath();
+        if(pass.fill){ctx.fillStyle=colorFor(selected);ctx.fill();}
+        ctx.lineWidth=pass.w; ctx.strokeStyle=pass.s; ctx.lineJoin="round"; ctx.stroke();
+      }
+    }
+  }
+  ctx.restore();
+  ctx.beginPath(); ctx.arc(cx,cy,r,0,6.2832); ctx.strokeStyle="#16283a"; ctx.lineWidth=1.1; ctx.stroke();
+}
+function pointIn(ring,lon,lat){let i2=false;
+  for(let i=0,j=ring.length-1;i<ring.length;j=i++){
+    const xi=ring[i][0],yi=ring[i][1],xj=ring[j][0],yj=ring[j][1];
+    if((yi>lat)!==(yj>lat)&&lon<((xj-xi)*(lat-yi))/(yj-yi)+xi)i2=!i2;}
+  return i2;}
+function isoAt(x,y){const ll=unproject(x,y); if(!ll)return null;
+  for(const iso in shapes)for(const ring of shapes[iso])if(pointIn(ring,ll[0],ll[1]))return iso;
+  return null;}
+
+/* ================= SVG chart helpers ================= */
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
+const AX='style="stroke:var(--rule)" stroke-width="1"';
+const GR='style="stroke:var(--rule-2)" stroke-width="1"';
+const TXT='style="fill:var(--ink-3)" font-size="10" font-family="ui-monospace,Consolas,monospace"';
+const TXT2='style="fill:var(--ink-2)" font-size="11" font-family="system-ui,sans-serif"';
+
+function lineChart(series,o){
+  const w=o.w||420,h=o.h||190,pl=o.pl||40,pr=o.pr||14,pt=14,pb=26;
+  const all=series.flatMap(s=>s.pts);
+  const xs=all.map(p=>p[0]),ys=all.map(p=>p[1]);
+  const x0=o.x0??Math.min(...xs),x1=o.x1??Math.max(...xs);
+  const y0=o.y0??0,y1=o.y1??Math.max(...ys)*1.15;
+  const px=v=>pl+((v-x0)/Math.max(1e-9,x1-x0))*(w-pl-pr);
+  const py=v=>h-pb-((v-y0)/Math.max(1e-9,y1-y0))*(h-pt-pb);
+  let g="";
+  const ticks=o.yticks||4;
+  for(let i=0;i<=ticks;i++){const v=y0+(y1-y0)*i/ticks,y=py(v);
+    g+=`<line x1="${pl}" y1="${y.toFixed(1)}" x2="${w-pr}" y2="${y.toFixed(1)}" ${GR}/>`+
+       `<text x="${pl-6}" y="${(y+3.5).toFixed(1)}" text-anchor="end" ${TXT}>${o.yfmt?o.yfmt(v):v.toFixed(0)}</text>`;}
+  const xt=o.xticks||Math.min(6,Math.round(x1-x0)+1);
+  for(let i=0;i<=xt;i++){const v=x0+(x1-x0)*i/xt;
+    g+=`<text x="${px(v).toFixed(1)}" y="${h-9}" text-anchor="middle" ${TXT}>${o.xfmt?o.xfmt(v):Math.round(v)}</text>`;}
+  if(o.shade){const[a,b]=o.shade;
+    g+=`<rect x="${px(a).toFixed(1)}" y="${pt}" width="${(px(b)-px(a)).toFixed(1)}" height="${h-pt-pb}" fill="var(--crit)" opacity=".07"/>`;}
+  // draw lines first, collect end-labels, then place labels with collision
+  // avoidance - series whose final values are close otherwise overprint
+  const labels=[];
+  for(const s of series){
+    const pts=s.pts.filter(p=>p[1]!==null);
+    if(pts.length<2)continue;
+    const d=pts.map((p,i)=>(i?"L":"M")+px(p[0]).toFixed(1)+" "+py(p[1]).toFixed(1)).join(" ");
+    if(s.area)g+=`<path d="${d} L${px(pts[pts.length-1][0]).toFixed(1)} ${h-pb} L${px(pts[0][0]).toFixed(1)} ${h-pb} Z" fill="${s.c}" opacity=".11"/>`;
+    g+=`<path d="${d}" fill="none" stroke="${s.c}" stroke-width="2" stroke-linejoin="round"/>`;
+    for(const p of pts)g+=`<circle cx="${px(p[0]).toFixed(1)}" cy="${py(p[1]).toFixed(1)}" r="2.6" fill="${s.c}"><title>${esc(s.n)} ${p[0]}: ${p[1]}</title></circle>`;
+    const last=pts[pts.length-1];
+    if(s.label!==false)
+      labels.push({anchorY:py(last[1]),y:py(last[1]),x:px(last[0])+7,c:s.c,t:s.n});
+  }
+  if(labels.length){
+    const GAP=13;                       // minimum vertical space between labels
+    labels.sort((a,b)=>a.y-b.y);
+    for(let i=1;i<labels.length;i++)
+      if(labels[i].y-labels[i-1].y<GAP)labels[i].y=labels[i-1].y+GAP;
+    // if pushing down overflowed the plot, shift the whole stack back up
+    const over=labels[labels.length-1].y-(h-pb);
+    if(over>0)for(const L of labels)L.y-=over;
+    for(const L of labels){
+      L.y=Math.max(pt+8,L.y);
+      // leader line when a label had to move away from its series end
+      if(Math.abs(L.y-L.anchorY)>3)
+        g+=`<path d="M${(L.x-4).toFixed(1)} ${L.anchorY.toFixed(1)} L${(L.x-2).toFixed(1)} ${L.y.toFixed(1)}" `+
+           `fill="none" stroke="${L.c}" stroke-width="1" opacity=".55"/>`;
+      g+=`<text x="${L.x.toFixed(1)}" y="${(L.y+3.5).toFixed(1)}" style="fill:${L.c}" font-size="10.5" `+
+         `font-weight="600" font-family="system-ui,sans-serif">${esc(L.t)}</text>`;
+    }
+  }
+  for(const a of (o.marks||[]))
+    g+=`<g><circle cx="${px(a.x).toFixed(1)}" cy="${py(a.y).toFixed(1)}" r="4" fill="none" stroke="${a.c}" stroke-width="1.6"/>`+
+       `<text x="${px(a.x).toFixed(1)}" y="${(py(a.y)-9).toFixed(1)}" text-anchor="middle" style="fill:${a.c}" font-size="10" font-weight="700" font-family="ui-monospace,Consolas,monospace">${esc(a.t)}</text></g>`;
+  g+=`<line x1="${pl}" y1="${h-pb}" x2="${w-pr}" y2="${h-pb}" ${AX}/>`;
+  return `<svg viewBox="0 0 ${w} ${h}" width="100%" height="${h}" role="img" aria-label="${esc(o.alt||"line chart")}">${g}</svg>`;
+}
+
+function groupedBars(rows,o){
+  // rows: {k, vals:[{v,c,n}]}
+  const w=o.w||420,rh=o.rh||30,pl=o.pl||118,pr=o.pr||46,pt=6;
+  const h=pt+rows.length*rh+8;
+  const max=o.max??((Math.max(...rows.flatMap(r=>r.vals.map(v=>Math.abs(v.v))))*1.12)||1);
+  const min=o.min??0;
+  const zx=pl+((0-min)/(max-min))*(w-pl-pr);
+  const px=v=>pl+((v-min)/(max-min))*(w-pl-pr);
+  let g="";
+  rows.forEach((r,i)=>{
+    const y0=pt+i*rh, n=r.vals.length, bh=Math.min(9,(rh-9)/n);
+    g+=`<text x="${pl-8}" y="${(y0+rh/2+3.5).toFixed(1)}" text-anchor="end" ${TXT2}>${esc(r.k)}</text>`;
+    r.vals.forEach((v,j)=>{
+      const y=y0+(rh-n*bh-(n-1)*2)/2+j*(bh+2);
+      const x=Math.min(zx,px(v.v)), ww=Math.abs(px(v.v)-zx);
+      g+=`<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${Math.max(1,ww).toFixed(1)}" height="${bh.toFixed(1)}" fill="${v.c}" rx="1.5"><title>${esc(v.n)}: ${v.v}</title></rect>`;
+      if(j===0||o.labelAll)
+        g+=`<text x="${(Math.max(zx,px(v.v))+5).toFixed(1)}" y="${(y+bh-.5).toFixed(1)}" ${TXT}>${o.fmt?o.fmt(v.v):v.v}</text>`;
+    });
+  });
+  if(min<0)g+=`<line x1="${zx.toFixed(1)}" y1="${pt}" x2="${zx.toFixed(1)}" y2="${h-6}" ${AX}/>`;
+  return `<svg viewBox="0 0 ${w} ${h}" width="100%" height="${h}" role="img" aria-label="${esc(o.alt||"bar chart")}">${g}</svg>`;
+}
+
+function scatter(pts,o){
+  const w=o.w||420,h=o.h||250,pl=44,pr=16,pt=12,pb=32;
+  const xs=pts.map(p=>p.x),ys=pts.map(p=>p.y);
+  const x0=o.x0??Math.min(...xs),x1=o.x1??Math.max(...xs);
+  const y0=0,y1=o.y1??Math.max(...ys)*1.1;
+  const px=v=>pl+((v-x0)/(x1-x0))*(w-pl-pr), py=v=>h-pb-((v-y0)/(y1-y0))*(h-pt-pb);
+  let g="";
+  for(let i=0;i<=4;i++){const v=y0+(y1-y0)*i/4,y=py(v);
+    g+=`<line x1="${pl}" y1="${y.toFixed(1)}" x2="${w-pr}" y2="${y.toFixed(1)}" ${GR}/><text x="${pl-6}" y="${(y+3.5).toFixed(1)}" text-anchor="end" ${TXT}>${v.toFixed(0)}</text>`;}
+  for(let i=0;i<=4;i++){const v=x0+(x1-x0)*i/4;
+    g+=`<text x="${px(v).toFixed(1)}" y="${h-12}" text-anchor="middle" ${TXT}>${Math.round(v)}</text>`;}
+  if(x0<0&&x1>0)g+=`<line x1="${px(0).toFixed(1)}" y1="${pt}" x2="${px(0).toFixed(1)}" y2="${h-pb}" style="stroke:var(--ink-3)" stroke-width="1" stroke-dasharray="3 3"/>`;
+  if(o.quad)g+=`<rect x="${px(0).toFixed(1)}" y="${pt}" width="${(w-pr-px(0)).toFixed(1)}" height="${(py(o.quad)-pt).toFixed(1)}" fill="var(--crit)" opacity=".06"/>`;
+  for(const p of pts){
+    const hl=p.iso3===o.highlight;
+    g+=`<circle cx="${px(p.x).toFixed(1)}" cy="${py(p.y).toFixed(1)}" r="${hl?7:3.4}" fill="${hl?"var(--crit)":"var(--s2)"}" opacity="${hl?1:.55}" ${hl?'stroke="var(--panel)" stroke-width="2"':''}><title>${esc(p.n)} — surplus ${p.x} kcal, wasting ${p.y}%</title></circle>`;
+    if(hl){
+      // put the name on whichever side has room - a country near the y-axis
+      // (low calorie surplus) had its label running into the axis ticks
+      const cxp=px(p.x), roomLeft=cxp-pl, wantLeft=roomLeft>esc(p.n).length*6.4+16;
+      g+=`<text x="${(cxp+(wantLeft?-11:11)).toFixed(1)}" y="${(py(p.y)+4).toFixed(1)}" `+
+         `text-anchor="${wantLeft?"end":"start"}" style="fill:var(--crit)" font-size="11" `+
+         `font-weight="700" font-family="system-ui,sans-serif">${esc(p.n)}</text>`;
+    }
+  }
+  g+=`<line x1="${pl}" y1="${h-pb}" x2="${w-pr}" y2="${h-pb}" ${AX}/>`;
+  g+=`<text x="${(pl+(w-pl-pr)/2).toFixed(1)}" y="${h-1}" text-anchor="middle" ${TXT}>${esc(o.xlab||"")}</text>`;
+  return `<svg viewBox="0 0 ${w} ${h}" width="100%" height="${h}" role="img" aria-label="${esc(o.alt||"scatter plot")}">${g}</svg>`;
+}
+
+function dumbbell(rows,o){
+  const w=o.w||420,rh=30,pl=o.pl||150,pr=52,pt=6,h=pt+rows.length*rh+6;
+  const max=Math.max(...rows.flatMap(r=>[r.over,r.under]))*1.1;
+  const px=v=>pl+(v/max)*(w-pl-pr);
+  let g="";
+  rows.forEach((r,i)=>{
+    const y=pt+i*rh+rh/2, sig=r.p<0.05;
+    g+=`<text x="${pl-8}" y="${(y+3.5).toFixed(1)}" text-anchor="end" ${TXT2}>${esc(r.k)}</text>`;
+    g+=`<line x1="${px(r.over).toFixed(1)}" y1="${y.toFixed(1)}" x2="${px(r.under).toFixed(1)}" y2="${y.toFixed(1)}" stroke="${sig?"var(--crit)":"var(--rule)"}" stroke-width="${sig?3.5:2}" stroke-linecap="round"/>`;
+    g+=`<circle cx="${px(r.over).toFixed(1)}" cy="${y.toFixed(1)}" r="5" fill="var(--s2)"><title>over-performers ${r.over.toFixed(1)}</title></circle>`;
+    g+=`<circle cx="${px(r.under).toFixed(1)}" cy="${y.toFixed(1)}" r="5" fill="var(--s1)"><title>under-performers ${r.under.toFixed(1)}</title></circle>`;
+    if(sig)g+=`<text x="${(Math.max(px(r.over),px(r.under))+8).toFixed(1)}" y="${(y+3.5).toFixed(1)}" style="fill:var(--crit)" font-size="9.5" font-weight="700" font-family="ui-monospace,Consolas,monospace">p=${r.p.toFixed(4)}</text>`;
+  });
+  return `<svg viewBox="0 0 ${w} ${h}" width="100%" height="${h}" role="img" aria-label="${esc(o.alt||"comparison")}">${g}</svg>`;
+}
+
+function bullet(actual,predicted,max,label){
+  const w=420,h=64,pl=8,pr=52;
+  const px=v=>pl+(v/max)*(w-pl-pr);
+  let g=`<rect x="${pl}" y="20" width="${w-pl-pr}" height="16" fill="var(--inset)" rx="2"/>`;
+  g+=`<rect x="${pl}" y="20" width="${(px(predicted)-pl).toFixed(1)}" height="16" fill="var(--s2)" opacity=".45" rx="2"/>`;
+  g+=`<rect x="${pl}" y="24" width="${(px(actual)-pl).toFixed(1)}" height="8" fill="var(--crit)" rx="1.5"/>`;
+  g+=`<line x1="${px(predicted).toFixed(1)}" y1="16" x2="${px(predicted).toFixed(1)}" y2="40" style="stroke:var(--ink)" stroke-width="2"/>`;
+  g+=`<text x="${px(predicted).toFixed(1)}" y="12" text-anchor="middle" ${TXT}>predicted ${predicted.toFixed(1)}%</text>`;
+  g+=`<text x="${(px(actual)+6).toFixed(1)}" y="${actual>predicted?54:54}" style="fill:var(--crit)" font-size="10.5" font-weight="700" font-family="ui-monospace,Consolas,monospace">actual ${actual.toFixed(1)}%</text>`;
+  return `<svg viewBox="0 0 ${w} ${h}" width="100%" height="${h}" role="img" aria-label="${esc(label)}">${g}</svg>`;
+}
+
+/* ================= readout ================= */
+const fmt=(v,u)=>{
+  if(v===null||v===undefined)return "–";
+  if(u==="people")return v>=1e9?(v/1e9).toFixed(2)+"bn":(v/1e6).toFixed(1)+"m";
+  if(u==="PPP $")return "$"+Math.round(v).toLocaleString();
+  if(Math.abs(v)>=1000)return Math.round(v).toLocaleString();
+  return v.toFixed(1);};
+
+function insights(iso){
+  const f=facts[iso],out=[],v=c=>val(iso,c),med=c=>medians[c],nm=f.name;
+  if(f.resid!==undefined){
+    const r=f.resid;
+    if(r>2)out.push(["crit",`Wasting is <strong>${r.toFixed(1)} ${PP} above</strong> what this country's income, sanitation, birthweight and rural share predict.`]);
+    else if(r<-2)out.push(["good",`${nm} <strong>beats</strong> its own drivers by ${Math.abs(r).toFixed(1)} ${PP} — it is doing better than its circumstances.`]);
+  }
+  const s=v("calorie_surplus_kcal"),wa=v("wasting_u5_pct");
+  if(s!==null&&wa!==null&&s>0&&wa>8)
+    out.push(["crit",`<strong>The paradox:</strong> ${Math.round(s)} kcal/day more food than needed, yet <strong>${wa.toFixed(1)}%</strong> of children wasted.`]);
+  const aw=v("anemia_women_nonpreg_pct");
+  if(aw!==null&&med("anemia_women_nonpreg_pct")&&aw>med("anemia_women_nonpreg_pct")*1.4)
+    out.push(["crit",`<strong>${aw.toFixed(1)}%</strong> of women anaemic vs ${med("anemia_women_nonpreg_pct")}% world median — the one factor that separates countries beating their odds.`]);
+  const lb=v("low_birthweight_pct");
+  if(lb!==null&&med("low_birthweight_pct")&&lb>med("low_birthweight_pct")*1.5)
+    out.push(["crit",`<strong>${lb.toFixed(1)}%</strong> of babies born underweight. The damage begins before birth.`]);
+  if(f.age!==undefined&&f.age>3)
+    out.push(["warn",`Wasting comes from a survey <strong>${f.age} years old</strong> — the newest that exists, not a current reading.`]);
+  if(!out.length)out.push(["good",`${nm} shows no major red flags in this dataset.`]);
+  return out.slice(0,4);
+}
+function recs(iso){
+  const v=c=>val(iso,c),r=[];
+  const aw=v("anemia_women_nonpreg_pct"),lb=v("low_birthweight_pct"),sa=v("basic_sanitation_pct"),
+        wa=v("wasting_u5_pct"),st=v("stunting_u5_pct"),ce=v("cereal_share_of_energy_pct"),
+        su=v("calorie_surplus_kcal"),ob=v("obesity_adult_pct");
+  if(aw!==null&&aw>35)r.push("Treat maternal anaemia as the primary lever — iron-folate supplementation reaches the child through the mother, before birth.");
+  if(lb!==null&&lb>15)r.push("Target birthweight directly: antenatal nutrition, weight-gain monitoring in pregnancy, maternal diet quality.");
+  if(su!==null&&su>0&&wa!==null&&wa>8)r.push("Shift policy from calorie sufficiency to diet quality — supply is adequate, composition is not.");
+  if(ce!==null&&ce>55)r.push("Diversify away from cereal-dominated diets toward pulses, eggs, dairy and vegetables.");
+  if(sa!==null&&sa<70)r.push("Sanitation is the strongest structural driver of stunting — infection prevents absorption of whatever is eaten.");
+  if(ob!==null&&ob>12)r.push("Plan for the double burden — obesity and undernutrition need one integrated policy, not two.");
+  if(st!==null&&st>25)r.push("Protect the first 1,000 days — stunting after age two is largely irreversible.");
+  if(!r.length)r.push("Maintain nutrition programmes and keep survey cadence tight enough to detect reversals early.");
+  return r.slice(0,4);
+}
+
+function tile(iso,code,label){
+  const d=facts[iso].ind[code]; if(!d)return `<div class="tile"><div class="n">–</div><div class="k">${label}</div></div>`;
+  const m=medians[code], worse=m!==undefined&&(d.w?d.v>m:d.v<m);
+  const delta=m===undefined?"":`<div class="d ${worse?"bad":"ok"}">${d.v>m?"â–²":"â–¼"} ${Math.abs(d.v-m).toFixed(1)} vs world</div>`;
+  return `<div class="tile"><div class="n" ${worse?'style="color:var(--crit)"':''}>${fmt(d.v,d.u)}</div>
+    <div class="k">${label} <span class="num" style="color:var(--ink-3)">'${String(d.y).slice(2)}</span></div>${delta}</div>`;
+}
+
+function render(iso){
+  const f=facts[iso];
+  if(!f){readout.innerHTML=`<div style="color:var(--ink-3);padding:30px 0">No data for that territory.</div>`;return;}
+  const wa=val(iso,"wasting_u5_pct");
+  const chip=f.age===undefined?"":`<span class="chip ${f.age===0?"good":f.age<=2?"warn":"crit"}">${f.age===0?"measured this year":f.age+"y old survey"}</span>`;
+
+  // trend
+  const sw=(f.series&&f.series.wasting_u5_pct)||[], ss=(f.series&&f.series.stunting_u5_pct)||[];
+  const trend=(sw.length>1||ss.length>1)?lineChart(
+    [ss.length>1?{n:"Stunting",pts:ss,c:"var(--s2)"}:null,
+     sw.length>1?{n:"Wasting",pts:sw,c:"var(--s1)",area:true}:null].filter(Boolean),
+    {h:170,pr:74,alt:"stunting and wasting over time",yfmt:v=>v.toFixed(0)+"%"}
+  ):`<p style="color:var(--ink-3);font-size:12.5px">Not enough survey points for a trend.</p>`;
+
+  // benchmark vs region + world
+  const bench=["wasting_u5_pct","stunting_u5_pct","anemia_children_pct","anemia_women_nonpreg_pct","low_birthweight_pct","basic_sanitation_pct"];
+  const rmed=(region_medians&&region_medians[f.region])||{};
+  const rows=bench.filter(c=>f.ind[c]).map(c=>({
+    k:f.ind[c].l,
+    vals:[{v:f.ind[c].v,c:"var(--s1)",n:f.name},
+          rmed[c]!==undefined?{v:rmed[c],c:"var(--s2)",n:"region median"}:null,
+          medians[c]!==undefined?{v:medians[c],c:"var(--s3)",n:"world median"}:null].filter(Boolean)
+  }));
+
+  const model=(f.resid!==undefined&&wa!==null)
+    ? bullet(wa,f.pred,Math.max(wa,f.pred)*1.35,"actual vs predicted wasting")
+    +`<p style="color:var(--ink-2);font-size:12.5px;margin:2px 0 0">${f.resid>0?`<strong class="num" style="color:var(--crit)">+${f.resid.toFixed(1)} ${PP}</strong> worse than predicted`:`<strong class="num" style="color:var(--good)">${f.resid.toFixed(1)} ${PP}</strong> better than predicted`} by income, sanitation, birthweight and rural share.</p>`
+    : `<p style="color:var(--ink-3);font-size:12.5px">Not in the modelling set.</p>`;
+
+  readout.innerHTML=`
+   <div class="rhead">
+     <div><div class="eyebrow">${esc(f.region||"—")} · ${esc(f.income||"—")}</div><h2>${esc(f.name)}</h2></div>${chip}
+   </div>
+   ${f.cluster_name?`<div style="margin-top:8px;font-size:12.5px;color:var(--ink-2)"><span class="eyebrow">Hunger type</span> · ${esc(f.cluster_name)}</div>`:""}
+
+   <div class="tiles">
+     ${tile(iso,"wasting_u5_pct","Child wasting")}
+     ${tile(iso,"stunting_u5_pct","Child stunting")}
+     ${tile(iso,"anemia_women_nonpreg_pct","Women anaemic")}
+     ${tile(iso,"low_birthweight_pct","Low birthweight")}
+   </div>
+
+   <div class="block"><h3>Trend <span>survey years only</span></h3>${trend}</div>
+
+   <div class="block"><h3>Benchmark</h3>
+     <div class="legend-row">
+       <span class="swatch"><i style="background:var(--s1)"></i>${esc(f.name)}</span>
+       <span class="swatch"><i style="background:var(--s2)"></i>Region median</span>
+       <span class="swatch"><i style="background:var(--s3)"></i>World median</span>
+     </div>
+     ${rows.length?groupedBars(rows,{rh:34,pl:112,fmt:v=>v.toFixed(1)}):"<p style='color:var(--ink-3);font-size:12.5px'>No comparable indicators.</p>"}
+   </div>
+
+   <div class="block"><h3>Model check <span>actual vs predicted</span></h3>${model}</div>
+   <div class="block"><h3>What the data says</h3>${insights(iso).map(([k,t])=>`<div class="insight ${k}"><div class="m"></div><p>${t}</p></div>`).join("")}</div>
+   <div class="block"><h3>Where to act</h3><ol class="rec">${recs(iso).map(t=>`<li>${t}</li>`).join("")}</ol></div>`;
+}
+
+/* ================= zoom + selection ================= */
+function bboxOf(iso){
+  let a=180,b=-180,c=90,d=-90;
+  for(const ring of (shapes[iso]||[]))for(const p of ring){
+    a=Math.min(a,p[0]);b=Math.max(b,p[0]);c=Math.min(c,p[1]);d=Math.max(d,p[1]);}
+  return [a,b,c,d];
+}
+function flyTo(iso,doZoom){
+  const rings=shapes[iso]; if(!rings||!rings.length)return;
+  let sx=0,sy=0,n=0;
+  for(const ring of rings)for(const p of ring){sx+=p[0];sy+=p[1];n++;}
+  const tl=sx/n, tp=sy/n;
+  const [a,b,c,d]=bboxOf(iso);
+  const span=Math.max(b-a,d-c,4);
+  const tz=doZoom?Math.max(1.15,Math.min(5.2,62/span)):1;
+  const l0=lam,p0=phi,z0=zoom;
+  let dl=tl-l0; while(dl>180)dl-=360; while(dl<-180)dl+=360;
+  const dur=matchMedia("(prefers-reduced-motion: reduce)").matches?0:760;
+  const t0=performance.now();
+  (function step(now){
+    const k=dur===0?1:Math.min(1,(now-t0)/dur), e=1-Math.pow(1-k,3);
+    lam=l0+dl*e; phi=p0+(tp-p0)*e; zoom=z0+(tz-z0)*e;
+    if(k<1)requestAnimationFrame(step);
+  })(t0);
+}
+/* The hero headline is written from the selected country's own numbers.
+   The paragraph under it is the project's finding across all 125 countries,
+   so it deliberately stays constant - the finding does not change per country. */
+const FINDING="Across 125 countries, income and sanitation reduce <strong>stunting</strong> "+
+  "(chronic, too short) but have <strong>no measurable effect</strong> on <strong>wasting</strong> "+
+  "(acute, too thin). What predicts wasting is the mother: her anaemia, and her baby's birthweight. "+
+  "Hunger is inherited, not annual — and we have been solving the wrong problem.";
+
+function renderHero(iso){
+  const f=facts[iso]; if(!f)return;
+  const nm=esc(f.name), v=c=>val(iso,c), med=c=>medians[c];
+  const wast=v("wasting_u5_pct"), sur=v("calorie_surplus_kcal"), lbw=v("low_birthweight_pct");
+  const wc=v("wasted_children_millions"), aw=v("anemia_women_nonpreg_pct");
+
+  // headline: pick the most striking true statement about this country
+  let claim;
+  if(sur!==null&&wast!==null&&sur>0&&wast>8)
+    claim=`${nm} grows <em>more food than its people need</em> — and still has <em>${wast.toFixed(1)}% of its children wasted</em>. Both are true at once.`;
+  else if(f.resid!==undefined&&f.resid>2)
+    claim=`${nm} has <em>${f.resid.toFixed(1)} ${PP} more child wasting</em> than its income, sanitation and birthweight predict. Money is not the missing piece.`;
+  else if(f.resid!==undefined&&f.resid<-2)
+    claim=`${nm} <em>beats its own circumstances</em> — child wasting is ${Math.abs(f.resid).toFixed(1)} ${PP} lower than its income and infrastructure predict.`;
+  else if(aw!==null&&med("anemia_women_nonpreg_pct")&&aw>med("anemia_women_nonpreg_pct")*1.4)
+    claim=`In ${nm}, <em>${aw.toFixed(1)}% of women are anaemic</em> — the single factor that separates countries beating their odds from those failing.`;
+  else if(wast!==null&&med("wasting_u5_pct")&&wast<med("wasting_u5_pct"))
+    claim=`${nm} sits <em>below the world median</em> for child wasting, at ${wast.toFixed(1)}%. The pressure here is elsewhere in the life course.`;
+  else
+    claim=`${nm} — ${wast!==null?`${wast.toFixed(1)}% of children wasted`:"no recent wasting survey"}. Explore how it compares below.`;
+
+  document.getElementById("heroClaim").innerHTML=claim;
+  document.getElementById("heroSub").innerHTML=FINDING;
+
+  // three tiles, chosen from what this country actually has data for
+  const tiles=[];
+  if(wc!==null){
+    const share=wc/57.9*100;   // FAO global total across the countries reporting
+    tiles.push([`${wc.toFixed(1)}M`,`wasted children in ${nm} — <strong>${share.toFixed(0)}%</strong> of the world's total`,"var(--crit)"]);
+  }else if(wast!==null){
+    tiles.push([`${wast.toFixed(1)}%`,`of children under 5 in ${nm} are <strong>wasted</strong>`,wast>med("wasting_u5_pct")?"var(--crit)":"var(--ink)"]);
+  }
+  if(lbw!==null)
+    tiles.push([`${lbw.toFixed(1)}%`,`of babies born underweight vs <strong>${med("low_birthweight_pct")}%</strong> world median`,
+                lbw>med("low_birthweight_pct")?"var(--crit)":"var(--good)"]);
+  if(aw!==null)
+    tiles.push([`${aw.toFixed(1)}%`,`of women anaemic vs <strong>${med("anemia_women_nonpreg_pct")}%</strong> world median`,
+                aw>med("anemia_women_nonpreg_pct")?"var(--crit)":"var(--good)"]);
+  if(f.resid!==undefined&&tiles.length<3)
+    tiles.push([`${f.resid>0?"+":""}${f.resid.toFixed(1)}`,`${PP} of child wasting <strong>unexplained</strong> by its own drivers`,
+                f.resid>0?"var(--crit)":"var(--good)"]);
+  while(tiles.length<3)
+    tiles.push(["âˆ’0.03","correlation between food production and child wasting. Effectively zero","var(--ink)"]);
+
+  document.getElementById("heroKpis").innerHTML=tiles.slice(0,3)
+    .map(([v,l,c])=>`<div class="kpi"><div class="v" style="color:${c}">${v}</div><div class="l">${l}</div></div>`).join("");
+}
+
+function setBadge(iso){
+  const b=document.getElementById("nowsel");
+  if(b&&facts[iso])b.innerHTML=`<i></i><span>${esc(facts[iso].name)}</span>`;
+}
+function select(iso,zoomIn=true){
+  if(!iso||!facts[iso])return;
+  selected=iso;
+  render(iso);
+  buildDash(iso);                   // every chart below follows the selection
+  renderHero(iso);                  // ...and the headline block above it
+  setBadge(iso);
+  if(zoomIn){                       // stop spinning so the country can be read
+    spinning=false; spinBtn.textContent="Spin"; spinBtn.setAttribute("aria-pressed","false");
+    resetBtn.hidden=false;
+  }
+  flyTo(iso,zoomIn);
+}
+resetBtn.addEventListener("click",()=>{
+  zoom=1; resetBtn.hidden=true;
+  spinning=true; spinBtn.textContent="Pause"; spinBtn.setAttribute("aria-pressed","true");
+});
+
+canvas.addEventListener("pointerdown",e=>{dragging=true;moved=false;lx=e.clientX;ly=e.clientY;
+  canvas.classList.add("dragging");canvas.setPointerCapture(e.pointerId);});
+canvas.addEventListener("pointermove",e=>{
+  const r=canvas.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+  if(dragging){
+    const dx=e.clientX-lx,dy=e.clientY-ly;
+    if(Math.abs(dx)+Math.abs(dy)>3)moved=true;
+    lam-=dx*0.32/zoom; phi=Math.max(-85,Math.min(85,phi+dy*0.32/zoom));
+    lx=e.clientX;ly=e.clientY;tip.classList.remove("on");return;}
+  const iso=isoAt(x,y); hovered=iso;
+  if(iso&&facts[iso]){
+    const v=val(iso,metric[0]);
+    tip.innerHTML=`${esc(facts[iso].name)} &nbsp;<b>${v===null?"no data":fmt(v,(facts[iso].ind[metric[0]]||{}).u)}</b>`;
+    tip.style.left=(x+14)+"px";tip.style.top=(y+14)+"px";tip.classList.add("on");
+    canvas.style.cursor="pointer";
+  }else{tip.classList.remove("on");canvas.style.cursor="grab";}
+});
+const end=()=>{dragging=false;canvas.classList.remove("dragging");};
+canvas.addEventListener("pointerup",e=>{end(); if(moved)return;
+  const r=canvas.getBoundingClientRect();
+  const iso=isoAt(e.clientX-r.left,e.clientY-r.top); if(iso)select(iso,true);});
+canvas.addEventListener("pointercancel",end);
+canvas.addEventListener("pointerleave",()=>{tip.classList.remove("on");hovered=null;});
+canvas.addEventListener("wheel",e=>{e.preventDefault();
+  zoom=Math.max(1,Math.min(6,zoom*(e.deltaY<0?1.12:0.89)));
+  resetBtn.hidden=zoom<=1.02;},{passive:false});
+
+const dl=document.getElementById("countries"),byName={};
+Object.keys(facts).forEach(i=>{if(shapes[i])byName[facts[i].name]=i;});
+dl.innerHTML=Object.keys(byName).sort().map(n=>`<option value="${esc(n)}"></option>`).join("");
+document.getElementById("search").addEventListener("change",e=>{
+  const iso=byName[e.target.value]; if(iso){select(iso,true);e.target.blur();}});
+
+const sel=document.getElementById("metric");
+sel.innerHTML=METRICS.map((m,i)=>`<option value="${i}">${m[1]}</option>`).join("");
+sel.addEventListener("change",e=>{metric=METRICS[+e.target.value];paintLegend();});
+function paintLegend(){
+  document.getElementById("legend-title").textContent=metric[1];
+  document.getElementById("ramp").innerHTML=RAMP.map(c=>`<i style="background:${c}"></i>`).join("");
+  const[lo,hi]=metric[2];
+  document.getElementById("lo").textContent=metric[3]?lo:hi.toLocaleString();
+  document.getElementById("hi").textContent=metric[3]?hi.toLocaleString():lo;
+}
+spinBtn.addEventListener("click",()=>{spinning=!spinning;
+  spinBtn.textContent=spinning?"Pause":"Spin";spinBtn.setAttribute("aria-pressed",String(spinning));});
+addEventListener("resize",resize);
+
+/* ================= global dashboard ================= */
+function card(title,why,body,note,scope){
+  const badge=scope==="sel" ? `<span class="badge sel">selected</span>`
+            : scope==="na"  ? `<span class="badge na">no data</span>`
+            :                 `<span class="badge glob">global</span>`;
+  return `<div class="card"><div class="card-top"><h3>${title}</h3>${badge}</div>`+
+         `<p class="why">${why}</p><div class="chart-wrap">${body}</div>`+
+         `${note?`<p class="note">${note}</p>`:""}</div>`;
+}
+
+function seasChartFor(cn){
+  const s=(dash.seasonality||{})[cn]||{}, pts=a=>a?a.map((v,i)=>[i+1,v]):[];
+  const series=[
+    s["vegetables and fruits"]?{n:"Veg & fruit",pts:pts(s["vegetables and fruits"]),c:"var(--s1)"}:null,
+    s["pulses and nuts"]?{n:"Pulses",pts:pts(s["pulses and nuts"]),c:"var(--s3)"}:null,
+    s["cereals and tubers"]?{n:"Cereals",pts:pts(s["cereals and tubers"]),c:"var(--s2)"}:null,
+  ].filter(Boolean);
+  if(!series.length)return `<p style="color:var(--ink-3);font-size:12.5px;padding:12px 0">No monthly price data for this country.</p>`;
+  return lineChart(series,{h:205,pr:82,x0:1,x1:12,xticks:11,y0:-32,y1:34,
+    xfmt:v=>MONTHS[Math.round(v)-1],yfmt:v=>(v>0?"+":"")+v.toFixed(0)+"%",alt:"seasonal price deviation"});
+}
+
+/* Rebuilt on every country selection. Three cards follow the selection,
+   three report whole-analysis results and deliberately stay fixed. */
+function buildDash(iso){
+  const g=document.getElementById("dashgrid"); if(!dash||!g)return;
+  const f=facts[iso]||{}, nm=f.name||iso;
+  let out="";
+
+  document.getElementById("dashTitle").textContent=`${nm} in context`;
+
+  /* ---- SELECTED: 1. this country's own long view ---- */
+  const S=f.series||{};
+  const trendSeries=[
+    S.stunting_u5_pct&&S.stunting_u5_pct.length>1?{n:"Stunting",pts:S.stunting_u5_pct,c:"var(--s2)"}:null,
+    S.wasting_u5_pct&&S.wasting_u5_pct.length>1?{n:"Wasting",pts:S.wasting_u5_pct,c:"var(--s1)",area:true}:null,
+    S.undernourishment_pct&&S.undernourishment_pct.length>1?{n:"Undernourished",pts:S.undernourishment_pct,c:"var(--s3)"}:null,
+  ].filter(Boolean);
+  out+=card(`${esc(nm)}: two decades`,
+    "Has this country's child nutrition actually improved? Survey years only — nothing interpolated.",
+    trendSeries.length?lineChart(trendSeries,{h:210,pr:104,yfmt:v=>v.toFixed(0)+"%",alt:"trend"})
+      :`<p style="color:var(--ink-3);font-size:12.5px;padding:16px 0">Not enough survey points to plot a trend.</p>`,
+    trendSeries.length>1?"Where the lines diverge, chronic and acute undernutrition are responding to different things.":"",
+    "sel");
+
+  /* ---- SELECTED: 2. position in the paradox ---- */
+  const me=(dash.paradox||[]).find(p=>p.iso3===iso);
+  out+=card(`${esc(nm)} in the food paradox`,
+    "Every dot is a country. The shaded zone has a calorie surplus <em>and</em> severe child wasting — where food supply cannot be the explanation.",
+    scatter(dash.paradox,{highlight:iso,y1:24,x0:-400,x1:1300,quad:8,h:250,
+      xlab:"calorie surplus (kcal/person/day) â†’",alt:"calorie surplus versus child wasting"}),
+    me?(me.x>0&&me.y>8
+        ? `<strong style="color:var(--crit)">${esc(nm)} sits inside the paradox zone</strong> — ${Math.round(me.x)} ${KCAL} surplus with ${me.y}% child wasting.`
+        : `${esc(nm)}: ${Math.round(me.x)} ${KCAL} surplus, ${me.y}% child wasting.`)
+      : `No calorie-surplus reading for ${esc(nm)}; the cloud shows all other countries.`,
+    "sel");
+
+  /* ---- SELECTED: 3. share of global burden ---- */
+  const burden=(dash.burden||[]).slice();
+  const inTop=burden.some(b=>b.n===nm);
+  const mine=f.ind&&f.ind.wasted_children_millions;
+  if(!inTop&&mine)burden.push({n:nm,v:mine.v,s:null});
+  out+=card("Where the children actually are",
+    "Rate rankings put small countries on top. Counting children tells a different story.",
+    groupedBars(burden.sort((a,b)=>b.v-a.v).map(b=>({k:b.n,
+      vals:[{v:+b.v.toFixed(1),c:b.n===nm?"var(--crit)":"var(--s2)",n:b.n}]})),
+      {rh:24,pl:120,fmt:v=>v.toFixed(1)+"M",alt:"wasted children by country"}),
+    mine?`${esc(nm)}: <strong class="num">${mine.v.toFixed(1)} million</strong> wasted children.`
+        :`No headcount available for ${esc(nm)}.`,
+    "sel");
+
+  /* ---- SELECTED: 4. seasonality — only shown when THIS country has prices.
+         WFP collects retail prices in 7 food-insecure countries; for anyone
+         else the card was showing India, which read as a broken control. ---- */
+  const seasCountries=Object.keys(dash.seasonality||{}).sort();
+  const hasSeas=seasCountries.includes(nm);
+  if(hasSeas){
+    out+=card("Calories protected, nutrition not",
+      `Monthly food prices in ${esc(nm)}, each series rebased to its own long-run average.`,
+      `<div id="seasChart">${seasChartFor(nm)}</div>`,
+      "Cereals are price-stabilised by state procurement. Vegetables are not — so in the lean season a poor family can still afford rice, and cannot afford vegetables.",
+      "sel");
+  }
+
+  /* ---- GLOBAL: 5. world reversal ---- */
+  const t=dash.world_trend, low=t.reduce((a,b)=>b[1]<a[1]?b:a);
+  const peak=t.filter(p=>p[0]>=low[0]).reduce((a,b)=>b[1]>a[1]?b:a);
+  out+=card("World hunger reversed in 2017",
+    "Sixteen years of progress, then the line turned. The world is moving away from Zero Hunger, not toward it.",
+    lineChart([{n:"",pts:t,c:"var(--s1)",area:true,label:false}],
+      {h:205,y0:500,y1:900,shade:[low[0],peak[0]],yfmt:v=>v.toFixed(0)+"M",
+       marks:[{x:low[0],y:low[1],c:"var(--good)",t:low[1]+"M"},{x:peak[0],y:peak[1],c:"var(--crit)",t:peak[1]+"M"}],
+       alt:"world undernourished over time"}),
+    `<strong class="num" style="color:var(--crit)">+${(peak[1]-low[1]).toFixed(0)} million</strong> more undernourished people since the ${low[0]} low point.`,
+    "glob");
+
+  /* ---- GLOBAL: 6. drivers ---- */
+  const dr=dash.drivers.map(d=>({k:d.k,vals:[
+    {v:+d.wasting.toFixed(2),c:"var(--s1)",n:"wasting"},
+    {v:+d.stunting.toFixed(2),c:"var(--s2)",n:"stunting"}]}));
+  const lo=Math.min(...dash.drivers.map(d=>Math.min(d.wasting,d.stunting)))*1.25;
+  const hi=Math.max(...dash.drivers.map(d=>Math.max(d.wasting,d.stunting)))*1.35;
+  out+=card("Two diseases, two causes",
+    "The same four drivers tested against stunting and wasting separately. Negative bars mean protective.",
+    `<div class="legend-row"><span class="swatch"><i style="background:var(--s1)"></i>Wasting (acute)</span><span class="swatch"><i style="background:var(--s2)"></i>Stunting (chronic)</span></div>`+
+    groupedBars(dr,{rh:36,pl:116,min:lo,max:hi,labelAll:true,fmt:v=>v.toFixed(2),alt:"regression coefficients"}),
+    "GDP and sanitation are highly significant for stunting and <strong>not significant at all</strong> for wasting (p=0.24, p=0.38). n=125.",
+    "glob");
+
+  /* ---- GLOBAL: 7. what separates winners ---- */
+  out+=card("What separates the winners",
+    "Countries beating their predicted wasting vs those falling short, across eight characteristics.",
+    `<div class="legend-row"><span class="swatch"><i style="background:var(--s2)"></i>Over-performers</span><span class="swatch"><i style="background:var(--s1)"></i>Under-performers</span></div>`+
+    dumbbell(dash.performers.slice().sort((a,b)=>a.p-b.p),{alt:"over vs under performers"}),
+    "Only anaemia separates them. Not poverty, not literacy, not diet composition.",
+    "glob");
+
+  g.innerHTML=out;
+}
+
+/* Init is wrapped so a single failure can never take the whole page down
+   silently, and so the reason is visible on screen instead of only in console.
+   (A missing <datalist> once killed every line after it with no visible clue.) */
+function boot(){
+  resize(); paintLegend();
+  buildDash(selected); render(selected); renderHero(selected); setBadge(selected);
+  flyTo(selected,true); resetBtn.hidden=false;
+  (function loop(){ if(spinning&&!dragging)lam+=0.12; draw(); requestAnimationFrame(loop); })();
+}
+try{ boot(); }
+catch(err){
+  console.error("Hunger Atlas failed to start:",err);
+  readout.innerHTML='<div style="padding:20px 0"><strong style="color:var(--crit)">'
+    +'This page failed to load.</strong><p style="color:var(--ink-2);font-size:13px">'
+    +esc(err&&err.message||String(err))+'</p></div>';
+}
+})();
+</script>

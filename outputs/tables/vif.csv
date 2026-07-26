@@ -1,0 +1,5 @@
+predictor,VIF
+log_gdp,3.57
+basic_sanitation_pct,2.71
+rural_population_pct,1.87
+low_birthweight_pct,1.39

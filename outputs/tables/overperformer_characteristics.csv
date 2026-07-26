@@ -1,0 +1,16 @@
+characteristic,over_performers,under_performers,difference,p_value,verdict
+anemia_women_nonpreg_pct,22.2,32.25,-10.05,0.0003,SIGNIFICANT
+anemia_pregnant_pct,27.99,36.5,-8.51,0.0024,SIGNIFICANT
+antenatal_care_pct,94.83,90.73,4.1,0.068,ns
+female_literacy_pct,85.01,75.04,9.97,0.0806,ns
+exclusive_breastfeeding_pct,40.54,48.94,-8.4,0.1011,ns
+female_secondary_enrollment_pct,90.32,80.3,10.02,0.1043,ns
+births_attended_skilled_pct,93.01,88.15,4.86,0.1451,ns
+maternal_mortality_per_100k,105.17,152.3,-47.13,0.2192,ns
+cereal_share_of_energy_pct,46.0,50.85,-4.85,0.2535,ns
+fertility_rate,2.51,2.81,-0.3,0.3163,ns
+adolescent_fertility_per_1000,53.57,46.71,6.86,0.4522,ns
+caloric_consumption_cv,0.27,0.26,0.01,0.521,ns
+poverty_215_pct,18.33,21.01,-2.68,0.7026,ns
+women_married_by_18_pct,21.91,20.87,1.04,0.7962,ns
+animal_protein_share_pct,43.82,43.86,-0.04,0.992,ns

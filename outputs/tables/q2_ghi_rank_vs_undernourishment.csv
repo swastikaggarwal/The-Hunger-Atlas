@@ -1,0 +1,31 @@
+rank_by_ghi,country_name,region,year,ghi_score,undernourishment_pct,wasting_pct,rank_by_undernourishment,rank_disagreement
+1,"Somalia, Fed. Rep.",Sub-Saharan Africa ,2021,50.8,52.1,,1,0
+2,"Yemen, Rep.","Middle East, North Africa, Afghanistan & Pakistan",2021,45.1,,10.0,123,121
+3,Central African Republic,Sub-Saharan Africa ,2021,43.0,29.2,5.2,11,8
+4,South Sudan,Sub-Saharan Africa ,2021,42.5,21.4,,23,19
+4,Syrian Arab Republic,"Middle East, North Africa, Afghanistan & Pakistan",2021,42.5,33.2,,7,3
+4,Comoros,Sub-Saharan Africa ,2021,42.5,15.6,,35,31
+4,Burundi,Sub-Saharan Africa ,2021,42.5,,5.7,123,119
+8,Chad,Sub-Saharan Africa ,2021,39.6,30.1,10.2,10,2
+9,"Congo, Dem. Rep.",Sub-Saharan Africa ,2021,39.0,36.6,6.4,5,-4
+10,Madagascar,Sub-Saharan Africa ,2021,36.3,39.9,7.2,3,-7
+11,Liberia,Sub-Saharan Africa ,2021,33.3,37.7,3.4,4,-7
+12,Haiti,Latin America & Caribbean ,2021,32.8,47.8,3.7,2,-10
+13,Timor-Leste,East Asia & Pacific,2021,32.4,18.0,8.3,31,18
+14,Mozambique,Sub-Saharan Africa ,2021,31.3,22.8,3.9,19,5
+14,Sierra Leone,Sub-Saharan Africa ,2021,31.3,26.3,6.3,15,1
+16,"Congo, Rep.",Sub-Saharan Africa ,2021,30.3,27.2,,14,-2
+17,Afghanistan,"Middle East, North Africa, Afghanistan & Pakistan",2021,28.3,28.8,5.1,12,-5
+17,Nigeria,Sub-Saharan Africa ,2021,28.3,17.6,11.6,32,15
+19,Papua New Guinea,East Asia & Pacific,2021,27.8,27.9,,13,-6
+20,Guinea-Bissau,Sub-Saharan Africa ,2021,27.5,19.5,7.8,27,7
+20,Zimbabwe,Sub-Saharan Africa ,2021,27.5,24.8,2.9,17,-3
+20,Uganda,Sub-Saharan Africa ,2021,27.5,25.6,3.6,16,-4
+20,Zambia,Sub-Saharan Africa ,2021,27.5,35.7,4.2,6,-14
+20,India,South Asia,2021,27.5,14.3,18.7,38,18
+20,Niger,Sub-Saharan Africa ,2021,27.5,11.4,11.5,50,30
+20,Guinea,Sub-Saharan Africa ,2021,27.5,10.4,9.2,52,32
+27,Djibouti,"Middle East, North Africa, Afghanistan & Pakistan",2021,27.4,12.2,10.6,46,19
+27,Lesotho,Sub-Saharan Africa ,2021,27.4,,2.1,123,96
+29,Rwanda,Sub-Saharan Africa ,2021,26.4,31.0,1.1,9,-20
+30,Angola,Sub-Saharan Africa ,2021,26.0,22.6,4.9,20,-10

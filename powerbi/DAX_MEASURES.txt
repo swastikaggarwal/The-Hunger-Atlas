@@ -1,0 +1,284 @@
+================================================================================
+HungerAnalytics - DAX measures
+================================================================================
+Paste each block into Power BI as a NEW MEASURE (Modeling > New Measure).
+Put them all in a dedicated table called "_Measures" to keep the model tidy:
+  Home > Enter Data > name it "_Measures" > one dummy column > Load
+  then hide the dummy column.
+
+The fact table is LONG (one row per country-year-indicator), so almost every
+measure follows the same shape: filter dim_indicator to the indicator you want,
+then aggregate fact_hunger[value].
+================================================================================
+
+
+-- ============================================================
+-- SECTION 1 - Core indicator measures
+-- ============================================================
+
+Wasting % =
+CALCULATE(
+    AVERAGE( fact_hunger[value] ),
+    dim_indicator[indicator_code] = "wasting_u5_pct"
+)
+
+Stunting % =
+CALCULATE(
+    AVERAGE( fact_hunger[value] ),
+    dim_indicator[indicator_code] = "stunting_u5_pct"
+)
+
+Undernourishment % =
+CALCULATE(
+    AVERAGE( fact_hunger[value] ),
+    dim_indicator[indicator_code] = "undernourishment_pct"
+)
+
+Women Anaemic % =
+CALCULATE(
+    AVERAGE( fact_hunger[value] ),
+    dim_indicator[indicator_code] = "anemia_women_nonpreg_pct"
+)
+
+Children Anaemic % =
+CALCULATE(
+    AVERAGE( fact_hunger[value] ),
+    dim_indicator[indicator_code] = "anemia_children_pct"
+)
+
+Low Birthweight % =
+CALCULATE(
+    AVERAGE( fact_hunger[value] ),
+    dim_indicator[indicator_code] = "low_birthweight_pct"
+)
+
+GDP per capita =
+CALCULATE(
+    AVERAGE( fact_hunger[value] ),
+    dim_indicator[indicator_code] = "gdp_per_capita_ppp"
+)
+
+Population =
+CALCULATE(
+    SUM( fact_hunger[value] ),
+    dim_indicator[indicator_code] = "population_total"
+)
+
+Calorie Surplus =
+CALCULATE(
+    AVERAGE( fact_hunger[value] ),
+    dim_indicator[indicator_code] = "calorie_surplus_kcal"
+)
+
+
+-- ============================================================
+-- SECTION 2 - Headcounts (the numbers that communicate)
+-- ============================================================
+
+Undernourished People =
+CALCULATE(
+    SUM( fact_hunger[value] ),
+    dim_indicator[indicator_code] = "undernourished_people_calc"
+)
+
+Undernourished (Millions) = DIVIDE( [Undernourished People], 1000000 )
+
+Wasted Children (M) =
+CALCULATE(
+    SUM( fact_hunger[value] ),
+    dim_indicator[indicator_code] = "wasted_children_millions"
+)
+
+Stunted Children (M) =
+CALCULATE(
+    SUM( fact_hunger[value] ),
+    dim_indicator[indicator_code] = "stunted_children_millions"
+)
+
+Anaemic Women (M) =
+CALCULATE(
+    SUM( fact_hunger[value] ),
+    dim_indicator[indicator_code] = "anemic_women_millions"
+)
+
+-- share of the GLOBAL total, ignoring the country filter in the denominator
+Share of Global Wasted Children =
+DIVIDE(
+    [Wasted Children (M)],
+    CALCULATE( [Wasted Children (M)], REMOVEFILTERS( dim_country ) )
+)
+
+
+-- ============================================================
+-- SECTION 3 - Data freshness (never hide a stale survey)
+-- ============================================================
+
+Data Age (yrs) =
+CALCULATE(
+    MAX( fact_hunger[data_age_yrs] ),
+    dim_indicator[indicator_code] = "wasting_u5_pct"
+)
+
+Freshness Label =
+VAR Age = [Data Age (yrs)]
+RETURN
+SWITCH(
+    TRUE(),
+    ISBLANK( Age ), "no survey data",
+    Age = 0,        "measured this year",
+    Age = 1,        "1 year old",
+    FORMAT( Age, "0" ) & " years old"
+)
+
+-- drives conditional formatting: grey out stale numbers
+Freshness Colour =
+VAR Age = [Data Age (yrs)]
+RETURN
+SWITCH(
+    TRUE(),
+    ISBLANK( Age ), "#898781",
+    Age = 0,        "#0ca30c",   -- measured
+    Age <= 2,       "#fab219",   -- getting old
+                    "#d03b3b"    -- stale, treat with caution
+)
+
+
+-- ============================================================
+-- SECTION 4 - Time intelligence
+-- ============================================================
+
+Latest Year With Data =
+CALCULATE(
+    MAX( fact_hunger[year_key] ),
+    dim_indicator[indicator_code] = "wasting_u5_pct"
+)
+
+-- NOTE: dim_year is a plain INTEGER table, not a Power BI date table, so the
+-- usual DATEADD / SAMEPERIODLASTYEAR time-intelligence functions do NOT work
+-- here. Use the explicit year-offset pattern below instead.
+
+Wasting % Prev Year =
+VAR Y = SELECTEDVALUE( dim_year[year_key] )
+RETURN CALCULATE( [Wasting %], dim_year[year_key] = Y - 1 )
+
+Wasting YoY Change =
+[Wasting %] - [Wasting % Prev Year]
+
+Wasting vs 2000 =
+VAR Base = CALCULATE( [Wasting %], dim_year[year_key] = 2000 )
+RETURN [Wasting %] - Base
+
+
+-- ============================================================
+-- SECTION 5 - Benchmarking
+-- ============================================================
+
+World Median Wasting =
+MEDIANX(
+    CALCULATETABLE( VALUES( dim_country[iso3] ), REMOVEFILTERS( dim_country ) ),
+    [Wasting %]
+)
+
+Gap vs World Median = [Wasting %] - [World Median Wasting]
+
+Region Avg Wasting =
+CALCULATE( [Wasting %], REMOVEFILTERS( dim_country[country_name] ) )
+
+Wasting Rank =
+RANKX(
+    ALLSELECTED( dim_country[country_name] ),
+    [Wasting %],
+    ,
+    DESC,
+    DENSE
+)
+
+Headcount Rank =
+RANKX(
+    ALLSELECTED( dim_country[country_name] ),
+    [Wasted Children (M)],
+    ,
+    DESC,
+    DENSE
+)
+
+-- the whole point of the project in one measure:
+-- a country can rank low by RATE and #1 by HEADCOUNT
+Rank Divergence = [Wasting Rank] - [Headcount Rank]
+
+
+-- ============================================================
+-- SECTION 6 - Dynamic indicator selector
+-- ============================================================
+-- Lets ONE chart show any of the 75 indicators via a slicer on
+-- dim_indicator[indicator_name].
+
+Selected Indicator Value =
+IF(
+    HASONEVALUE( dim_indicator[indicator_code] ),
+    AVERAGE( fact_hunger[value] ),
+    BLANK()
+)
+
+Selected Indicator Title =
+"" & SELECTEDVALUE( dim_indicator[indicator_name], "Select an indicator" ) &
+IF(
+    ISBLANK( SELECTEDVALUE( dim_indicator[unit] ) ),
+    "",
+    "  (" & SELECTEDVALUE( dim_indicator[unit] ) & ")"
+)
+
+-- flips the colour scale when low values are the bad ones
+Selected Indicator Direction =
+IF( SELECTEDVALUE( dim_indicator[higher_is_worse] ) = TRUE(), 1, -1 )
+
+
+-- ============================================================
+-- SECTION 7 - Food prices / seasonality
+-- ============================================================
+
+Avg USD Price =
+AVERAGE( fact_food_prices[usd_price] )
+
+Price Index (own mean = 100) =
+VAR MeanPrice =
+    CALCULATE(
+        AVERAGE( fact_food_prices[usd_price] ),
+        REMOVEFILTERS( fact_food_prices[month_num] ),
+        REMOVEFILTERS( fact_food_prices[year_key] )
+    )
+RETURN DIVIDE( [Avg USD Price], MeanPrice ) * 100
+
+Seasonal Deviation % = [Price Index (own mean = 100)] - 100
+
+Seasonal Swing (pp) =
+VAR ByMonth =
+    ADDCOLUMNS(
+        VALUES( fact_food_prices[month_num] ),
+        "@idx", [Price Index (own mean = 100)]
+    )
+RETURN MAXX( ByMonth, [@idx] ) - MINX( ByMonth, [@idx] )
+
+
+-- ============================================================
+-- SECTION 8 - Narrative / KPI cards
+-- ============================================================
+
+KPI Headline =
+VAR W = [Wasting %]
+VAR N = [Wasted Children (M)]
+VAR C = SELECTEDVALUE( dim_country[country_name], "the world" )
+RETURN
+IF(
+    ISBLANK( W ),
+    "No survey data for " & C,
+    FORMAT( W, "0.0" ) & "% of children in " & C & " are wasted" &
+    IF( ISBLANK( N ), "", " — " & FORMAT( N, "0.0" ) & " million children" )
+)
+
+Paradox Flag =
+IF(
+    [Calorie Surplus] > 0 && [Wasting %] > 8,
+    "PARADOX: enough food, hungry children",
+    "consistent"
+)

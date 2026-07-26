@@ -1,0 +1,8 @@
+term,coef_pp,p_value,verdict
+East Asia & Pacific,1.5,0.0304,SIGNIFICANTLY WORSE than Africa
+Europe & Central Asia,0.34,0.6339,no significant difference
+Latin America & Caribbean ,-1.47,0.0279,significantly better
+"Middle East, North Africa, Afghanistan & Pakistan",-0.35,0.6483,no significant difference
+North America,-2.19,0.2778,no significant difference
+South Asia,2.88,0.0099,SIGNIFICANTLY WORSE than Africa
+Sub-Saharan Africa ,-1.23,0.087,no significant difference

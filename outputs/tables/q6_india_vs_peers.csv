@@ -1,0 +1,13 @@
+country_name,year,wasting_pct,survey_age_yrs,stunting_pct,anemia_children_pct,gdp_ppp,calorie_surplus,wasting_rank_in_peer_group
+India,2025,18.7,5.0,35.5,53.4,10039,,1
+Nigeria,2025,11.6,4.0,33.8,68.9,8145,,2
+Bangladesh,2025,10.7,3.0,23.6,43.1,8676,,3
+Sri Lanka,2025,9.3,1.0,10.5,25.1,14582,,4
+Indonesia,2025,8.4,2.0,22.0,38.4,15091,,5
+Pakistan,2024,7.1,6.0,37.6,53.0,5502,272.0,6
+Nepal,2025,7.0,3.0,24.8,44.6,5276,,7
+Ethiopia,2025,6.8,6.0,36.8,52.1,3094,,8
+Philippines,2025,5.4,4.0,26.7,13.5,10747,,9
+Viet Nam,2025,4.4,2.0,18.2,22.9,15457,,10
+Brazil,2025,3.4,6.0,8.0,11.6,20024,,11
+China,2023,1.9,6.0,4.8,18.8,22687,1067.0,12

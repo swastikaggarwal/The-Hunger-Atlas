@@ -1,0 +1,49 @@
+model,target,n,r_squared,predictor,std_coef,std_err,t,p_value,significant
+M1 wasting ~ core,wasting_u5_pct,125,0.475,low_birthweight_pct,1.652,0.251,6.58,0.0,*** p<.01
+M1 wasting ~ core,wasting_u5_pct,125,0.475,rural_population_pct,1.134,0.291,3.89,0.0002,*** p<.01
+M1 wasting ~ core,wasting_u5_pct,125,0.475,log_gdp,0.478,0.402,1.19,0.2362,    ns
+M1 wasting ~ core,wasting_u5_pct,125,0.475,basic_sanitation_pct,-0.306,0.35,-0.87,0.3841,    ns
+M1 stunting ~ core (same predictors),stunting_u5_pct,124,0.696,basic_sanitation_pct,-3.889,1.026,-3.79,0.0002,*** p<.01
+M1 stunting ~ core (same predictors),stunting_u5_pct,124,0.696,log_gdp,-3.822,1.174,-3.26,0.0015,*** p<.01
+M1 stunting ~ core (same predictors),stunting_u5_pct,124,0.696,low_birthweight_pct,2.904,0.733,3.96,0.0001,*** p<.01
+M1 stunting ~ core (same predictors),stunting_u5_pct,124,0.696,rural_population_pct,1.67,0.85,1.97,0.0517,*   p<.10
+M2 wasting ~ core + maternal,wasting_u5_pct,125,0.566,anemia_women_nonpreg_pct,1.36,0.275,4.94,0.0,*** p<.01
+M2 wasting ~ core + maternal,wasting_u5_pct,125,0.566,low_birthweight_pct,1.324,0.24,5.53,0.0,*** p<.01
+M2 wasting ~ core + maternal,wasting_u5_pct,125,0.566,rural_population_pct,1.17,0.272,4.31,0.0,*** p<.01
+M2 wasting ~ core + maternal,wasting_u5_pct,125,0.566,fertility_rate,-0.791,0.417,-1.9,0.0602,*   p<.10
+M2 wasting ~ core + maternal,wasting_u5_pct,125,0.566,log_gdp,0.614,0.403,1.52,0.1299,    ns
+M2 wasting ~ core + maternal,wasting_u5_pct,125,0.566,basic_sanitation_pct,-0.401,0.403,-1.0,0.3213,    ns
+M2 stunting ~ core + maternal,stunting_u5_pct,124,0.71,log_gdp,-3.48,1.261,-2.76,0.0067,*** p<.01
+M2 stunting ~ core + maternal,stunting_u5_pct,124,0.71,low_birthweight_pct,3.372,0.752,4.49,0.0,*** p<.01
+M2 stunting ~ core + maternal,stunting_u5_pct,124,0.71,basic_sanitation_pct,-2.928,1.275,-2.3,0.0235,**  p<.05
+M2 stunting ~ core + maternal,stunting_u5_pct,124,0.71,fertility_rate,2.356,1.315,1.79,0.0758,*   p<.10
+M2 stunting ~ core + maternal,stunting_u5_pct,124,0.71,rural_population_pct,1.786,0.851,2.1,0.0381,**  p<.05
+M2 stunting ~ core + maternal,stunting_u5_pct,124,0.71,anemia_women_nonpreg_pct,-1.751,0.863,-2.03,0.0446,**  p<.05
+M3 wasting ~ core + FOOD PRODUCTION,wasting_u5_pct,102,0.472,low_birthweight_pct,1.824,0.297,6.15,0.0,*** p<.01
+M3 wasting ~ core + FOOD PRODUCTION,wasting_u5_pct,102,0.472,rural_population_pct,0.818,0.33,2.48,0.0149,**  p<.05
+M3 wasting ~ core + FOOD PRODUCTION,wasting_u5_pct,102,0.472,log_gdp,0.457,0.475,0.96,0.3379,    ns
+M3 wasting ~ core + FOOD PRODUCTION,wasting_u5_pct,102,0.472,basic_sanitation_pct,-0.409,0.416,-0.98,0.3276,    ns
+M3 wasting ~ core + FOOD PRODUCTION,wasting_u5_pct,102,0.472,food_production_index,-0.235,0.269,-0.88,0.3836,    ns
+M4 wasting ~ core + female literacy,wasting_u5_pct,93,0.424,low_birthweight_pct,1.862,0.321,5.81,0.0,*** p<.01
+M4 wasting ~ core + female literacy,wasting_u5_pct,93,0.424,female_literacy_pct,-0.575,0.429,-1.34,0.1832,    ns
+M4 wasting ~ core + female literacy,wasting_u5_pct,93,0.424,log_gdp,0.372,0.472,0.79,0.4326,    ns
+M4 wasting ~ core + female literacy,wasting_u5_pct,93,0.424,basic_sanitation_pct,-0.255,0.496,-0.51,0.6084,    ns
+M4 stunting ~ core + female literacy,stunting_u5_pct,92,0.655,log_gdp,-4.656,1.369,-3.4,0.001,*** p<.01
+M4 stunting ~ core + female literacy,stunting_u5_pct,92,0.655,basic_sanitation_pct,-3.922,1.448,-2.71,0.0081,*** p<.01
+M4 stunting ~ core + female literacy,stunting_u5_pct,92,0.655,low_birthweight_pct,3.299,0.926,3.56,0.0006,*** p<.01
+M4 stunting ~ core + female literacy,stunting_u5_pct,92,0.655,female_literacy_pct,0.096,1.238,0.08,0.9383,    ns
+M5 wasting ~ MATERNAL PATHWAY,wasting_u5_pct,89,0.59,anemia_pregnant_pct,1.687,0.379,4.46,0.0,*** p<.01
+M5 wasting ~ MATERNAL PATHWAY,wasting_u5_pct,89,0.59,low_birthweight_pct,1.668,0.306,5.46,0.0,*** p<.01
+M5 wasting ~ MATERNAL PATHWAY,wasting_u5_pct,89,0.59,adolescent_fertility_per_1000,-0.863,0.363,-2.38,0.0196,**  p<.05
+M5 wasting ~ MATERNAL PATHWAY,wasting_u5_pct,89,0.59,female_secondary_enrollment_pct,-0.232,0.4,-0.58,0.5639,    ns
+M5 wasting ~ MATERNAL PATHWAY,wasting_u5_pct,89,0.59,log_gdp,0.123,0.484,0.25,0.7995,    ns
+M5 stunting ~ MATERNAL PATHWAY,stunting_u5_pct,88,0.629,low_birthweight_pct,4.492,0.937,4.79,0.0,*** p<.01
+M5 stunting ~ MATERNAL PATHWAY,stunting_u5_pct,88,0.629,log_gdp,-3.322,1.486,-2.23,0.0282,**  p<.05
+M5 stunting ~ MATERNAL PATHWAY,stunting_u5_pct,88,0.629,female_secondary_enrollment_pct,-1.324,1.234,-1.07,0.2865,    ns
+M5 stunting ~ MATERNAL PATHWAY,stunting_u5_pct,88,0.629,adolescent_fertility_per_1000,1.105,1.11,1.0,0.3224,    ns
+M5 stunting ~ MATERNAL PATHWAY,stunting_u5_pct,88,0.629,anemia_pregnant_pct,-0.278,1.159,-0.24,0.811,    ns
+M6 LOW BIRTHWEIGHT ~ maternal,low_birthweight_pct,88,0.403,female_secondary_enrollment_pct,-1.66,0.704,-2.36,0.0208,**  p<.05
+M6 LOW BIRTHWEIGHT ~ maternal,low_birthweight_pct,88,0.403,basic_sanitation_pct,-0.774,0.759,-1.02,0.3106,    ns
+M6 LOW BIRTHWEIGHT ~ maternal,low_birthweight_pct,88,0.403,anemia_pregnant_pct,0.537,0.735,0.73,0.4674,    ns
+M6 LOW BIRTHWEIGHT ~ maternal,low_birthweight_pct,88,0.403,adolescent_fertility_per_1000,0.403,0.766,0.53,0.6007,    ns
+M6 LOW BIRTHWEIGHT ~ maternal,low_birthweight_pct,88,0.403,log_gdp,-0.278,0.879,-0.32,0.7523,    ns

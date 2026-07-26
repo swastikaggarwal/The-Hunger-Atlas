@@ -1,0 +1,39 @@
+# ---------------------------------------------------------------------------
+# Raw and intermediate data (187 MB) is NOT committed.
+# Every byte of it is re-downloadable from public APIs by running the ingest
+# scripts in src/ — that reproducibility is the point of the pipeline.
+#   python ingest_worldbank.py / ingest_owid.py / ingest_faostat.py
+#   python ingest_wfp.py / ingest_maternal.py / clean_integrate.py
+# ---------------------------------------------------------------------------
+data/raw/
+data/interim/
+
+# Large processed panel — regenerate with clean_integrate.py
+data/processed/master_panel.csv
+data/processed/aggregates_panel.csv
+
+# NOTE: data/processed/globe_data.json IS committed on purpose — the website
+# needs it, and it doubles as a small public JSON endpoint.
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Scratch
+outputs/_check.js
+src/_*.py
+*.log
+*.tmp
+
+# Power BI working files (the .pbix is a binary you rebuild from the guide)
+*.pbix
