@@ -17,27 +17,49 @@ AI that answers questions about its own findings.
 
 [![The Hunger Atlas](docs/images/01-overview.png)](https://the-hunger-atlas.vercel.app)
 
-### 🎬 Watch the walkthrough — 7:19
+## 🎬 &nbsp;Watch the walkthrough
 
-[![Watch the walkthrough](docs/images/video-poster.png)](docs/video/The-Hunger-Atlas.mp4)
+[![Watch the walkthrough — 7 minutes 19 seconds](docs/images/video-thumb.png)](https://github.com/swastikaggarwal/The-Hunger-Atlas/blob/main/docs/video/The-Hunger-Atlas.mp4)
 
-**[▶ Play the video](docs/video/The-Hunger-Atlas.mp4)** — the whole story: the contradiction,
-the analysis, every finding, and a live tour of the site including country comparison and the
-AI answering questions about its own results.
+### ▶ &nbsp;[**Click to play — 7:19**](https://github.com/swastikaggarwal/The-Hunger-Atlas/blob/main/docs/video/The-Hunger-Atlas.mp4)
 
-<sub>Also here: the [slide deck](docs/video/video-slides.html) it was built from, the
+The whole story: the contradiction, the analysis, every finding, and a live tour of the site —
+country comparison, the globe, and the AI answering questions about its own results.
+
+> **Note:** GitHub can't embed a video player inside a README, so the thumbnail above links to
+> the file page, where it plays inline. Or
+> [download it directly](https://raw.githubusercontent.com/swastikaggarwal/The-Hunger-Atlas/main/docs/video/The-Hunger-Atlas.mp4)
+> (16.7 MB, 720p).
+
+<sub>Also in the repo: the [slide deck](docs/video/video-slides.html) it was built from, the
 [timed narration script](docs/video/VOICEOVER-SCRIPT.md), and
 [`timeline.py`](docs/video/timeline.py) — the single source of truth that keeps picture and
 voice in sync.</sub>
 
-### 📘 Interview guide — 21 pages
+---
 
-**[The Hunger Atlas — Interview Guide (PDF)](docs/The-Hunger-Atlas-Interview-Guide.pdf)**
+## 📘 &nbsp;Interview guide — 21 pages
 
-Every technique with *what it is, why it was used here, and how to explain it*. All nine
-data-quality problems, all eleven findings **with their interpretation**, the six
-recommendations traced to the evidence behind each, eleven likely interview questions with
-written answers, and the limitations stated plainly.
+[![Interview Guide PDF](docs/images/guide-thumb.png)](https://github.com/swastikaggarwal/The-Hunger-Atlas/blob/main/docs/The-Hunger-Atlas-Interview-Guide.pdf)
+
+### 📄 &nbsp;[**Read the guide (PDF, 21 pages)**](https://github.com/swastikaggarwal/The-Hunger-Atlas/blob/main/docs/The-Hunger-Atlas-Interview-Guide.pdf)
+
+Every technique with **what it is, why it was used here, and how to explain it out loud**:
+
+| Section | Contents |
+|---|---|
+| **The pitch** | A 30-second version and the 7 beats of a 2-minute one |
+| **Data sources** | All five, and *why* each — not just which |
+| **Statistics** | OLS, standardised coefficients, VIF, residuals, region fixed effects, k-means, Welch's t-test, NTILE, population weighting |
+| **SQL** | Every window function with what it was for, plus the hand-rolled Pearson correlation |
+| **Data quality** | All nine problems with diagnosis and fix |
+| **Findings** | All eleven, each with the numbers **and what they show** |
+| **Recommendations** | Six, each traced to the finding it follows from |
+| **Interview Q&A** | Eleven likely questions with written answers |
+| **Weaknesses** | Six, with framing — say them *before* you're asked |
+| **Key numbers** | Fifteen figures worth memorising |
+
+[⬇ Direct download](https://raw.githubusercontent.com/swastikaggarwal/The-Hunger-Atlas/main/docs/The-Hunger-Atlas-Interview-Guide.pdf)
 
 ### Try it straight away
 
