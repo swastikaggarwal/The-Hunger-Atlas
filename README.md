@@ -9,6 +9,7 @@ AI that answers questions about its own findings.
 ## 🌍 &nbsp;[Open the live site → the-hunger-atlas.vercel.app](https://the-hunger-atlas.vercel.app)
 
 [![Live site](https://img.shields.io/badge/Live-the--hunger--atlas.vercel.app-000000?logo=vercel&logoColor=white)](https://the-hunger-atlas.vercel.app)
+[![Watch](https://img.shields.io/badge/Watch-7%3A19%20walkthrough-FF0000?logo=youtube&logoColor=white)](https://youtu.be/EuPPeJAjxm8)
 [![AI](https://img.shields.io/badge/AI-Llama%203.3%20via%20Groq-F55036?logo=meta&logoColor=white)](https://console.groq.com)
 [![Made with Python](https://img.shields.io/badge/Python-3.14-3776AB?logo=python&logoColor=white)](https://python.org)
 [![SQL Server](https://img.shields.io/badge/SQL%20Server-2022-CC2927?logo=microsoftsqlserver&logoColor=white)](https://www.microsoft.com/sql-server)
@@ -17,21 +18,25 @@ AI that answers questions about its own findings.
 
 [![The Hunger Atlas](docs/images/01-overview.png)](https://the-hunger-atlas.vercel.app)
 
-## 🎬 &nbsp;Watch the walkthrough
+## 🎬 &nbsp;[Watch the walkthrough → youtu.be/EuPPeJAjxm8](https://youtu.be/EuPPeJAjxm8)
 
-[![Watch the walkthrough — 7 minutes 19 seconds](docs/images/video-thumb.png)](https://github.com/swastikaggarwal/The-Hunger-Atlas/blob/main/docs/video/The-Hunger-Atlas.mp4)
+[![Watch the walkthrough — 7 minutes 19 seconds](docs/images/video-thumb.png)](https://youtu.be/EuPPeJAjxm8)
 
-### ▶ &nbsp;[**Click to play — 7:19**](https://github.com/swastikaggarwal/The-Hunger-Atlas/blob/main/docs/video/The-Hunger-Atlas.mp4)
+The whole story in 7 minutes: the contradiction, the analysis, every finding, and a live tour of
+the site — country comparison, the globe, and the AI answering questions about its own results.
 
-The whole story: the contradiction, the analysis, every finding, and a live tour of the site —
-country comparison, the globe, and the AI answering questions about its own results.
+| | |
+|---|---|
+| **00:00** | The paradox — 19 countries with surplus food and starving children |
+| **00:47** | What the site does |
+| **01:16** | Two diseases, two causes |
+| **02:29** | It's the mother, not the food |
+| **04:11** | Poorer countries doing better |
+| **05:44** | How it was built |
+| **06:12** | Compare anything — and ask the AI |
 
-> **Note:** GitHub can't embed a video player inside a README, so the thumbnail above links to
-> the file page, where it plays inline. Or
-> [download it directly](https://raw.githubusercontent.com/swastikaggarwal/The-Hunger-Atlas/main/docs/video/The-Hunger-Atlas.mp4)
-> (16.7 MB, 720p).
-
-<sub>Also in the repo: the [slide deck](docs/video/video-slides.html) it was built from, the
+<sub>Also in the repo: a [720p copy](docs/video/The-Hunger-Atlas.mp4), the
+[slide deck](docs/video/video-slides.html) it was built from, the
 [timed narration script](docs/video/VOICEOVER-SCRIPT.md), and
 [`timeline.py`](docs/video/timeline.py) — the single source of truth that keeps picture and
 voice in sync.</sub>
