@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>The Hunger Atlas — video slides</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'Segoe UI', system-ui, sans-serif; background:#000; }
+  .slide { width:1920px; height:1080px; position:relative; overflow:hidden; display:none; }
+  .slide:target { display:block; }
+  .mono { font-family:'Cascadia Mono',Consolas,ui-monospace,monospace; }
+
+  /* ============ ACT 1 · THE PROBLEM (dark) ============ */
+  .dark { background:#05080c; color:#f2f5f8; }
+  .dark .eyebrow { font-size:26px; letter-spacing:.34em; text-transform:uppercase; color:#7d8b97; font-weight:600; }
+  .dark h1 { font-size:86px; font-weight:800; line-height:1.08; color:#fff; letter-spacing:-.02em; }
+  .hot { color:#f26a15; }
+  .crit { color:#ff5c4d; }
+  .mapbox { position:absolute; inset:0; }
+  svg.world { position:absolute; left:50%; top:52%; transform:translate(-50%,-50%); }
+  .country { fill:#1b2836; stroke:#33475a; stroke-width:.7; }
+  .footline { position:absolute; bottom:52px; left:0; right:0; text-align:center; font-size:25px; color:#7d8b97; letter-spacing:.05em; }
+
+  .center { display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; height:100%; padding:0 170px; }
+  .stat { font-size:280px; font-weight:900; color:#fff; line-height:1; letter-spacing:-.03em; }
+  .statsub { font-size:50px; color:#9fb0bd; margin-top:20px; font-weight:600; line-height:1.35; }
+
+  /* backdrop so labels stay legible wherever they land on the map */
+  .mlabel { position:absolute; width:460px; background:rgba(5,8,12,.82);
+    border-radius:14px; padding:22px 24px; backdrop-filter:blur(3px); }
+  .mlabel .dotp { width:20px; height:20px; border-radius:50%; background:#f26a15;
+    box-shadow:0 0 0 10px rgba(242,106,21,.20), 0 0 34px rgba(242,106,21,.85); margin-bottom:13px; }
+  .mlabel h3 { font-size:33px; color:#fff; font-weight:800; letter-spacing:.02em; }
+  .mlabel p { font-size:22px; color:#9fb0bd; line-height:1.35; margin-top:6px; }
+
+  .whygrid { display:grid; grid-template-columns:1fr 1fr; gap:24px; margin-top:52px; }
+  .wcard { border:1px solid #22303c; border-radius:20px; padding:32px 36px; background:#0a1119; text-align:left; }
+  .wcard h3 { font-size:32px; color:#fff; margin-bottom:10px; }
+  .wcard p { font-size:23px; color:#9fb0bd; line-height:1.42; }
+
+  /* ============ ACT 2 · THE ANALYSIS (light) ============ */
+  .lite { background:#f4f7f9; color:#0f171e; padding:88px 118px; }
+  .lite .eyebrow { font-size:23px; letter-spacing:.28em; text-transform:uppercase; color:#b25a10; font-weight:700; margin-bottom:16px; }
+  .lite h1 { font-size:74px; font-weight:800; color:#00707f; line-height:1.1; letter-spacing:-.02em; }
+  .lite .lead { font-size:31px; color:#4a5a67; line-height:1.45; margin-top:20px; max-width:1520px; }
+  .teal { background:#00707f; color:#fff; }
+  .teal .eyebrow { font-size:26px; letter-spacing:.3em; text-transform:uppercase; font-weight:700; color:#9fe8f2; }
+  .teal h1 { color:#fff; }
+  .teal .lead { color:#cfeef3; }
+  .shot { border-radius:18px; border:1px solid #d8e0e6; box-shadow:0 26px 70px rgba(0,112,127,.18); }
+  .chip { display:inline-block; border:2.5px solid rgba(0,112,127,.35); color:#00707f; border-radius:999px;
+    font-size:25px; font-weight:700; padding:11px 26px; margin:8px 10px 0 0; background:rgba(224,244,247,.6); }
+
+  /* coefficient table */
+  table.coef { width:100%; border-collapse:collapse; margin-top:40px; font-size:30px; }
+  table.coef th { text-align:left; font-size:20px; letter-spacing:.14em; text-transform:uppercase;
+    color:#8b9aa6; font-weight:600; padding:0 20px 14px; border-bottom:2px solid #d8e0e6; }
+  table.coef td { padding:19px 20px; border-bottom:1px solid #e6ecf0; }
+  table.coef .num { font-family:'Cascadia Mono',Consolas,monospace; font-weight:700; }
+  .good { color:#0a7a2f; } .bad { color:#c0271c; } .ns { color:#8b9aa6; }
+
+  .bignum { font-size:170px; font-weight:900; line-height:1; letter-spacing:-.03em; }
+  .chain { font-family:'Cascadia Mono',Consolas,monospace; font-size:29px; line-height:2.0; color:#22303c; }
+  .chain b { color:#c0271c; }
+  .chain .r { color:#00707f; font-weight:700; }
+
+  .twocol { display:flex; gap:32px; margin-top:48px; }
+  .impcard { flex:1; background:#fff; border:1px solid #dde5ea; border-radius:22px; padding:40px 44px; }
+  .impcard h3 { font-size:36px; color:#00707f; margin-bottom:14px; }
+  .impcard p { font-size:26px; color:#4a5a67; line-height:1.48; }
+  .bullets li { list-style:none; font-size:29px; line-height:1.5; margin-bottom:20px; display:flex; gap:15px; }
+  .caption-side { display:flex; gap:60px; align-items:center; margin-top:40px; }
+  .urlline { font-size:34px; font-weight:700; margin-top:44px; }
+  .stackrow { display:flex; gap:20px; margin-top:44px; flex-wrap:wrap; }
+  .stackcard { background:#fff; border:1px solid #dde5ea; border-radius:18px; padding:26px 30px; flex:1; min-width:330px; }
+  .stackcard h4 { font-size:26px; color:#00707f; margin-bottom:12px; }
+  .stackcard p { font-size:22px; color:#4a5a67; line-height:1.45; }
+</style>
+<script src="world-data.js"></script>
+<script src="hunger-data.js"></script>
+</head>
+<body>
+
+<!-- ============================ ACT 1 · THE PROBLEM ============================ -->
+
+<!-- S01 · HOOK — the paradox on a map -->
+<div class="slide dark" id="s01">
+  <div class="mapbox"><svg class="world" id="map1" width="1790" height="960" viewBox="0 0 1790 960"></svg></div>
+  <div style="position:absolute;top:60px;left:0;right:0;text-align:center;">
+    <div class="eyebrow">Nineteen countries grow more food than they need</div>
+  </div>
+  <div class="mlabel" style="left:150px;top:250px;">
+    <div class="dotp"></div>
+    <h3>THE ASSUMPTION</h3>
+    <p>Hunger means there isn't enough food. Grow more, feed more.</p>
+  </div>
+  <div class="mlabel" style="right:110px;top:790px;width:540px;text-align:right;">
+    <div class="dotp" style="margin-left:auto;"></div>
+    <h3>THE REALITY</h3>
+    <p>These nineteen have a calorie surplus <em>and</em> severe child wasting.<br>
+      <b style="color:#f26a15;">India is the darkest of them all.</b></p>
+  </div>
+  <div class="footline">Every highlighted country grows a food surplus — and still cannot feed its children</div>
+</div>
+
+<!-- S02 · THE CONTRADICTION -->
+<div class="slide dark" id="s02">
+  <div class="center">
+    <h1 style="font-size:74px;line-height:1.2;">India grows <span class="hot">more food than its people need.</span></h1>
+    <h1 style="font-size:74px;line-height:1.2;margin-top:26px;">India has <span class="hot">more malnourished children<br>than any country on Earth.</span></h1>
+    <p style="font-size:42px;color:#9fb0bd;margin-top:52px;font-weight:600;">Both are true at the same time.</p>
+  </div>
+</div>
+
+<!-- S03 · THE NUMBER -->
+<div class="slide dark" id="s03">
+  <div class="center">
+    <div class="stat">22.2<span class="hot">M</span></div>
+    <div class="statsub">children in India are <b style="color:#fff;">wasted</b> — too thin for their height<br>
+      <span style="font-size:38px;color:#f26a15;font-weight:700;">38% of every wasted child on the planet</span></div>
+    <p style="font-size:28px;color:#66757f;margin-top:44px;" class="mono">Nigeria, the next highest, has 3.9M</p>
+  </div>
+</div>
+
+<!-- S04 · WHY EVERYONE GETS IT WRONG -->
+<div class="slide dark" id="s04">
+  <div style="padding:100px 140px;">
+    <div class="eyebrow">Why the world keeps solving it wrong</div>
+    <h1 style="font-size:62px;margin-top:14px;">Four assumptions the data does not support.</h1>
+    <div class="whygrid">
+      <div class="wcard"><h3>"Grow more food"</h3><p>Food production correlates <b style="color:#f26a15;">−0.028</b> with child wasting. Effectively zero.</p></div>
+      <div class="wcard"><h3>"It's poverty"</h3><p>Bangladesh, Rwanda and Malawi are all poorer than India — and all do better.</p></div>
+      <div class="wcard"><h3>"Stunting and wasting are the same"</h3><p>They are different diseases with <b style="color:#fff;">completely different drivers.</b></p></div>
+      <div class="wcard"><h3>"The index tells us who's worst"</h3><p>The Global Hunger Index ranks by rate — hiding where the children actually are.</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================ ACT 2 · THE ANALYSIS ============================ -->
+
+<!-- S05 · REVEAL -->
+<div class="slide teal" id="s05">
+  <div class="center">
+    <div style="font-size:150px;">🌍</div>
+    <h1 style="font-size:132px;font-weight:900;margin-top:20px;letter-spacing:-.03em;">The Hunger Atlas</h1>
+    <p style="font-size:44px;color:#cfeef3;margin-top:18px;font-weight:600;">987,000 records. Five sources. 165 countries.</p>
+    <p style="font-size:34px;color:#9fe8f2;margin-top:34px;" class="mono">one question — if a country grows enough food, why are its children starving?</p>
+  </div>
+</div>
+
+<!-- S06 · TWO DISEASES -->
+<div class="slide lite" id="s06">
+  <div class="eyebrow">Finding 01 · the distinction everything rests on</div>
+  <h1>Stunting and wasting are different diseases.</h1>
+  <p class="lead">The same four drivers, tested against each separately. 125 countries, standardised OLS coefficients.</p>
+  <table class="coef">
+    <thead><tr><th>Driver</th><th>→ Stunting <span style="text-transform:none;letter-spacing:0;">(chronic)</span></th><th>→ Wasting <span style="text-transform:none;letter-spacing:0;">(acute)</span></th></tr></thead>
+    <tbody>
+      <tr><td>GDP per capita</td><td class="num good">−3.82 &nbsp;p&lt;0.01</td><td class="num ns">+0.48 &nbsp;not significant</td></tr>
+      <tr><td>Sanitation access</td><td class="num good">−3.89 &nbsp;p&lt;0.01</td><td class="num ns">−0.31 &nbsp;not significant</td></tr>
+      <tr><td>Low birthweight</td><td class="num bad">+2.90 &nbsp;p&lt;0.01</td><td class="num bad">+1.65 &nbsp;p&lt;0.01</td></tr>
+      <tr><td>Rural population</td><td class="num bad">+1.67 &nbsp;p=0.05</td><td class="num bad">+1.13 &nbsp;p&lt;0.01</td></tr>
+    </tbody>
+  </table>
+  <p class="lead" style="margin-top:34px;"><b style="color:#c0271c;">Income and sanitation fix stunting and do nothing for wasting.</b>
+     India proves it: GDP grew 79%, stunting fell 26%, wasting fell 7%.</p>
+</div>
+
+<!-- S07 · FOOD PRODUCTION IS IRRELEVANT -->
+<div class="slide lite" id="s07">
+  <div class="eyebrow">Finding 02 · the answer everyone reaches for first</div>
+  <h1>Growing more food does not fix this.</h1>
+  <div style="display:flex;gap:80px;align-items:center;margin-top:56px;">
+    <div style="text-align:center;">
+      <div class="bignum" style="color:#c0271c;">−0.028</div>
+      <p style="font-size:27px;color:#4a5a67;margin-top:18px;max-width:520px;line-height:1.45;">
+        correlation between <b>food production</b> and <b>child wasting</b>, across 165 countries</p>
+    </div>
+    <div style="flex:1;">
+      <ul class="bullets">
+        <li><span>📉</span><span>Added to the regression: <b class="mono">p = 0.384</b> — not significant.</span></li>
+        <li><span>⬇️</span><span>Adjusted R² <b>falls</b> from 0.458 to 0.445. The model gets <b>worse</b>.</span></li>
+        <li><span>🍚</span><span>India: <b>+327 kcal/day</b> more than its people need — a surplus that grew <b>8× since 2015</b>.</span></li>
+        <li><span>⚠️</span><span><b>19 countries</b> have a calorie surplus <i>and</i> wasting above 8%.</span></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- S08 · THE REAL CAUSE -->
+<div class="slide lite" id="s08">
+  <div class="eyebrow">Finding 03 · what the data actually points at</div>
+  <h1>It isn't the food. It's the mother.</h1>
+  <p class="lead">Adding maternal indicators lifts the model from R² 0.475 to <b>0.590</b> — and income vanishes entirely.</p>
+  <table class="coef" style="max-width:1400px;">
+    <thead><tr><th>Predictor of child wasting</th><th>Coefficient</th><th>p-value</th></tr></thead>
+    <tbody>
+      <tr><td><b>Anaemia in pregnancy</b></td><td class="num bad">+1.687</td><td class="num bad">&lt;0.001</td></tr>
+      <tr><td><b>Low birthweight</b></td><td class="num bad">+1.668</td><td class="num bad">&lt;0.001</td></tr>
+      <tr><td>Female secondary enrolment</td><td class="num ns">−0.232</td><td class="num ns">0.564</td></tr>
+      <tr><td><b>GDP per capita</b></td><td class="num ns">+0.123</td><td class="num ns" style="font-size:34px;">0.800</td></tr>
+    </tbody>
+  </table>
+  <p class="lead" style="margin-top:30px;">27.4% of Indian babies are born underweight — world median 10.6% — because
+     <b>52.6% of Indian women are anaemic.</b></p>
+</div>
+
+<!-- S09 · INHERITED -->
+<div class="slide lite" id="s09">
+  <div class="eyebrow">Finding 04 · it doesn't stop at one generation</div>
+  <h1>Hunger is inherited.</h1>
+  <div class="chain" style="margin-top:50px;background:#fff;border:1px solid #dde5ea;border-radius:20px;padding:44px 54px;">
+    teen pregnancy &nbsp;&rarr;&nbsp; maternal anaemia &nbsp;&nbsp;<span class="r">r = +0.637</span><br>
+    child marriage &nbsp;&rarr;&nbsp; low birthweight &nbsp;&nbsp;<span class="r">r = +0.512</span><br>
+    maternal anaemia &nbsp;&rarr;&nbsp; low birthweight &nbsp;&nbsp;<span class="r">r = +0.517</span><br>
+    low birthweight &nbsp;&rarr;&nbsp; child wasting &nbsp;&nbsp;<span class="r">r = +0.622</span><br>
+    child anaemia &nbsp;&rarr;&nbsp; child wasting &nbsp;&nbsp;<span class="r">r = +0.551</span><br>
+    <b>women anaemic &nbsp;&rarr;&nbsp; children anaemic &nbsp;&nbsp;<span class="r">r = +0.817</span></b>
+  </div>
+  <p class="lead" style="margin-top:34px;"><b>Every link holds at p &lt; 0.001.</b> An undernourished girl becomes an undernourished
+     mother, delivers a small baby, and that baby becomes a wasted child.</p>
+</div>
+
+<!-- S10 · NOT POVERTY -->
+<div class="slide lite" id="s10">
+  <div class="eyebrow">Finding 05 · the test that settles it</div>
+  <h1>Poorer countries are doing better.</h1>
+  <div class="twocol">
+    <div class="impcard">
+      <h3>India</h3>
+      <p style="font-size:30px;"><b class="mono">$10,039</b> GDP per capita<br>
+      <b class="mono" style="color:#c0271c;font-size:44px;">18.7%</b> child wasting</p>
+    </div>
+    <div class="impcard">
+      <h3>Bangladesh</h3>
+      <p style="font-size:30px;"><b class="mono">$8,676</b> GDP per capita — <i>poorer</i><br>
+      <b class="mono" style="color:#0a7a2f;font-size:44px;">10.7%</b> child wasting</p>
+    </div>
+    <div class="impcard">
+      <h3>Rwanda</h3>
+      <p style="font-size:30px;">Far poorer still<br>
+      <b class="mono" style="color:#0a7a2f;font-size:44px;">1.1%</b> child wasting</p>
+    </div>
+  </div>
+  <p class="lead" style="margin-top:40px;">Comparing countries that beat their predicted wasting against those that fall short, across
+     <b>fifteen characteristics — thirteen showed no significant difference.</b> Not poverty. Not literacy. Not diet.
+     <b style="color:#c0271c;">Only anaemia in women</b> (p = 0.0003).</p>
+</div>
+
+<!-- S11 · INDEPENDENT CONFIRMATION -->
+<div class="slide lite" id="s11">
+  <div class="eyebrow">Finding 06 · a completely separate dataset says the same thing</div>
+  <h1>Calories are protected. Nutrition is not.</h1>
+  <p class="lead">495,000 monthly food prices, each series rebased to its own long-run average.</p>
+  <div style="display:flex;gap:26px;margin-top:46px;">
+    <div class="impcard" style="background:#eef7f9;"><h3 style="font-size:30px;">Cereals &amp; tubers</h3>
+      <div class="bignum" style="font-size:96px;color:#00707f;">4 pp</div>
+      <p style="font-size:24px;margin-top:10px;">swing across the year — the state procures them</p></div>
+    <div class="impcard" style="background:#fdf0e9;"><h3 style="font-size:30px;color:#b25a10;">Vegetables &amp; fruit</h3>
+      <div class="bignum" style="font-size:96px;color:#c0271c;">56 pp</div>
+      <p style="font-size:24px;margin-top:10px;">−28% in April → +28% in November</p></div>
+    <div class="impcard" style="background:#fdf0e9;"><h3 style="font-size:30px;color:#b25a10;">Tomatoes</h3>
+      <div class="bignum" style="font-size:96px;color:#c0271c;">91 pp</div>
+      <p style="font-size:24px;margin-top:10px;">onions 61 pp, potatoes 43 pp</p></div>
+  </div>
+  <p class="lead" style="margin-top:38px;">In the lean season a poor family can still afford rice. It cannot afford vegetables.
+     <b>They get calories. They don't get nutrition.</b></p>
+</div>
+
+<!-- S12 · HOW IT WAS BUILT -->
+<div class="slide lite" id="s12">
+  <div class="eyebrow">How it was built</div>
+  <h1>987,000 records. Nothing hand-entered.</h1>
+  <div class="stackrow">
+    <div class="stackcard"><h4>🗄️ Five public sources</h4><p>World Bank WDI · FAOSTAT · Our World in Data · WFP HungerMap · WFP food prices. All fetched programmatically.</p></div>
+    <div class="stackcard"><h4>🧹 Nine data-quality issues</h4><p>FAO censoring small values · surveys every 3–5 years · region names with trailing whitespace that silently broke every grouping.</p></div>
+    <div class="stackcard"><h4>🔢 SQL Server 2022</h4><p>Star schema, 757,732 rows. CTEs, window functions, NTILE, and Pearson correlation computed in pure SQL.</p></div>
+  </div>
+  <div class="stackrow">
+    <div class="stackcard"><h4>📊 Python</h4><p>Multivariate OLS with standardised coefficients, VIF checks, k-means clustering, Welch's t-test, residual analysis.</p></div>
+    <div class="stackcard"><h4>📈 Power BI</h4><p>40+ DAX measures over the same star schema, with a matching theme.</p></div>
+    <div class="stackcard"><h4>✅ Six test suites</h4><p>194/194 on the AI training set. 165-country synchronisation. 13,910 label positions checked for overlap.</p></div>
+  </div>
+</div>
+
+<!-- S13 · THE PRODUCT -->
+<div class="slide teal" id="s13">
+  <div class="center">
+    <div class="eyebrow">Enough slides.</div>
+    <h1 style="font-size:108px;font-weight:900;margin-top:18px;">See it live.</h1>
+    <p style="font-size:36px;color:#cfeef3;margin-top:24px;max-width:1400px;line-height:1.5;">
+      Click any of 165 countries and the whole page rebuilds. Compare two countries — or two continents —
+      and it writes you a verdict. And an AI trained on the findings answers anything you ask.</p>
+  </div>
+</div>
+
+<!-- S14 · RECOMMENDATIONS -->
+<div class="slide lite" id="s14">
+  <div class="eyebrow">What this means</div>
+  <h1>Six things that follow from the data.</h1>
+  <div class="twocol" style="margin-top:44px;">
+    <div class="impcard">
+      <p style="font-size:27px;line-height:1.9;">
+      <b>1.</b> Stop treating hunger as a production problem.<br>
+      <b>2.</b> Target women <i>before</i> pregnancy, not children after birth.<br>
+      <b>3.</b> Separate stunting policy from wasting policy.</p>
+    </div>
+    <div class="impcard">
+      <p style="font-size:27px;line-height:1.9;">
+      <b>4.</b> Extend price stabilisation beyond cereals.<br>
+      <b>5.</b> Add anaemia to hunger indices — the GHI omits it.<br>
+      <b>6.</b> Report headcounts alongside rates.</p>
+    </div>
+  </div>
+  <p class="lead" style="margin-top:40px;font-size:27px;color:#8b9aa6;">
+    Correlational, not causal — strong association under extensive controls. Establishing cause needs trials, not a panel.
+    India's 18.7% is a 2020 survey; every figure on the site carries its measurement year.</p>
+</div>
+
+<!-- S15 · CLOSE -->
+<div class="slide teal" id="s15">
+  <div class="center">
+    <h1 style="font-size:82px;font-weight:900;line-height:1.2;">We keep treating hunger as a food problem.<br>
+      <span style="color:#9fe8f2;">The data says it's a mothers problem.</span></h1>
+    <div class="urlline">🌍 the-hunger-atlas.vercel.app</div>
+    <p style="font-size:27px;color:#cfeef3;margin-top:12px;" class="mono">github.com/swastikaggarwal/The-Hunger-Atlas</p>
+    <p style="font-size:30px;margin-top:38px;font-weight:700;">The Hunger Atlas — 987,000 records, one question.</p>
+  </div>
+</div>
+
+<script>
+// Equirectangular world map. Countries in the "paradox" set (calorie surplus
+// AND child wasting above 8%) are lit in the heat colour; everything else
+// recedes. The set is computed from the project's own data, not hand-picked.
+(function(){
+  if(!window.WORLD) return;
+  function build(svgId){
+    var svg=document.getElementById(svgId); if(!svg) return;
+    var W=1790,H=960, LON0=-180,LON1=180,LAT0=84,LAT1=-58;
+    function px(lon,lat){ return [ (lon-LON0)/(LON1-LON0)*W, (LAT0-lat)/(LAT0-LAT1)*H ]; }
+    var H2=window.HUNGER||{}, out=[];
+    window.WORLD.features.forEach(function(f){
+      var geoms=f.geometry.coordinates, d="";
+      geoms.forEach(function(poly){
+        poly.forEach(function(ring){
+          ring.forEach(function(pt,i){
+            var p=px(pt[0],pt[1]);
+            d+=(i===0?"M":"L")+p[0].toFixed(1)+" "+p[1].toFixed(1);
+          });
+          d+="Z";
+        });
+      });
+      var r=H2[f.id], style="";
+      if(r && r.sur>0 && r.w>8){
+        // hotter fill the worse the wasting. INLINE style, not a fill=
+        // attribute — the stylesheet's .country{fill} would win otherwise.
+        var t=Math.min(1,(r.w-8)/14.7);
+        var fill=["#ffc85a","#ff9c2b","#f26a15","#d33a0e","#9c1608"][Math.floor(t*4.99)];
+        style=' style="fill:'+fill+';stroke:#ffe0b0;stroke-width:1.1"';
+      }
+      out.push('<path class="country" d="'+d+'"'+style+'/>');
+    });
+    svg.innerHTML=out.join("");
+  }
+  build("map1");
+})();
+
+// Arrow keys / click to advance — easier than typing #s07 while recording
+(function(){
+  var n=15;
+  function go(i){ if(i>=1&&i<=n) location.hash="s"+String(i).padStart(2,"0"); }
+  function cur(){ return parseInt((location.hash||"#s01").replace("#s",""),10)||1; }
+  addEventListener("keydown",function(e){
+    if(e.key==="ArrowRight"||e.key===" "||e.key==="PageDown") go(cur()+1);
+    if(e.key==="ArrowLeft"||e.key==="PageUp") go(cur()-1);
+    if(e.key==="Home") go(1);
+    if(e.key==="End") go(n);
+  });
+  addEventListener("click",function(){ go(cur()+1); });
+  if(!location.hash) location.hash="s01";
+})();
+</script>
+</body>
+</html>

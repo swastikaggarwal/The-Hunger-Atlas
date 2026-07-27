@@ -6,7 +6,7 @@ An end-to-end data analytics project — **987,000 records**, **five public sour
 **165 countries**, SQL Server, Python, Power BI, and an interactive website with an
 AI that answers questions about its own findings.
 
-## ### 🌍 &nbsp;[**Open the live site → the-hunger-atlas.vercel.app**](https://the-hunger-atlas.vercel.app)
+## 🌍 &nbsp;[Open the live site → the-hunger-atlas.vercel.app](https://the-hunger-atlas.vercel.app)
 
 [![Live site](https://img.shields.io/badge/Live-the--hunger--atlas.vercel.app-000000?logo=vercel&logoColor=white)](https://the-hunger-atlas.vercel.app)
 [![AI](https://img.shields.io/badge/AI-Llama%203.3%20via%20Groq-F55036?logo=meta&logoColor=white)](https://console.groq.com)
@@ -16,6 +16,28 @@ AI that answers questions about its own findings.
 [![Licence: MIT](https://img.shields.io/badge/Licence-MIT-blue.svg)](LICENSE)
 
 [![The Hunger Atlas](docs/images/01-overview.png)](https://the-hunger-atlas.vercel.app)
+
+### 🎬 Watch the walkthrough — 7:19
+
+[![Watch the walkthrough](docs/images/video-poster.png)](docs/video/The-Hunger-Atlas.mp4)
+
+**[▶ Play the video](docs/video/The-Hunger-Atlas.mp4)** — the whole story: the contradiction,
+the analysis, every finding, and a live tour of the site including country comparison and the
+AI answering questions about its own results.
+
+<sub>Also here: the [slide deck](docs/video/video-slides.html) it was built from, the
+[timed narration script](docs/video/VOICEOVER-SCRIPT.md), and
+[`timeline.py`](docs/video/timeline.py) — the single source of truth that keeps picture and
+voice in sync.</sub>
+
+### 📘 Interview guide — 21 pages
+
+**[The Hunger Atlas — Interview Guide (PDF)](docs/The-Hunger-Atlas-Interview-Guide.pdf)**
+
+Every technique with *what it is, why it was used here, and how to explain it*. All nine
+data-quality problems, all eleven findings **with their interpretation**, the six
+recommendations traced to the evidence behind each, eleven likely interview questions with
+written answers, and the limitations stated plainly.
 
 ### Try it straight away
 
